@@ -1,0 +1,17 @@
+# Publish only the app, documentation, release metadata and demo images.
+/*
+!/.gitignore
+!/.gitattributes
+!/CapMetrics-v*.html
+/*-Share.html
+!/README.md
+!/PATCH_NOTES.md
+!/CHANGELOG.md
+!/images/
+!/images/*.png
+!/.github/
+*.csv
+*.CSV
+*.sav
+*.SAV
+*.zip

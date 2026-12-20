@@ -1,0 +1,31 @@
+name: Publish CapMetrics 1.22
+on:
+  push:
+    branches: [main]
+    paths: ['CapMetrics-v1.22.html']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'VelTraher/CapMetrics' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish the downloadable HTML
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test -s CapMetrics-v1.22.html
+          if gh release view v1.22 >/dev/null 2>&1; then
+            echo 'Release v1.22 already exists. Leaving it unchanged.'
+            exit 0
+          fi
+          gh release create v1.22 CapMetrics-v1.22.html \
+            --target "$GITHUB_SHA" --title "CapMetrics 1.22" \
+            --notes-file .github/release-1.22.md

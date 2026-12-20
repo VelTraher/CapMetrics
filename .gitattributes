@@ -1,0 +1,4 @@
+*.html -text
+*.md text eol=lf
+*.yml text eol=lf
+*.png binary
