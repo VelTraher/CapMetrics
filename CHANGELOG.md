@@ -1,124 +1,115 @@
-# CapMetrics · Полный журнал изменений
+# CapMetrics changelog
 
-История выпусков с 1.10. До версии 1.20 проект назывался CapAudit. Для публикации среди игроков есть отдельный файл [PATCH_NOTES.md](PATCH_NOTES.md).
+Changes to the dashboard, report imports and calculations since version 1.10.
 
-## 1.22 · Аудит данных и история мест
+## 1.22 · Data audit and rank history
 
-### Новая вкладка «Аудит»
+### Audit
 
-- **Сводка.** Отдельно показаны состав папки, число компаний и дат, доля доступных отчётов и результаты проверок. Диаграмма по датам открывает карту полноты на выбранную дату.
-- **Полнота.** Матрица компаний и дат показывает наличие Balance Sheet, Income Statement и Cash Flow Statement. Есть поиск, фильтр по виду отчёта и просмотр имён файлов. Отсутствие компании на дату и пропущенная выгрузка обозначаются по-разному.
-- **Сверка периодов.** Для восьми показателей сравниваются квартал с тремя месяцами и год с четырьмя кварталами или двенадцатью месяцами. Если исходных данных недостаточно, сверка учитывается отдельно. Из результата можно открыть каждую составляющую и её источник.
-- **Расхождения.** На одну дату сверяются баланс, чистая прибыль, сумма денежных потоков по видам деятельности, конечный остаток и совпадение денег в двух отчётах. Разница до $1 включительно допускается из-за округления. Для каждой проверки доступны исходные строки.
-- **Источники.** Для 85 показателей компании доступны расчёт, имена CSV, строки, колонки и значения из файлов. В «Обзоре» на вкладке «Показатели» нажми на текущее значение со стрелкой ↗.
-- **Журнал.** Собраны ошибки чтения и формата, повторные файлы, конфликты, пропуски и расхождения. Ошибки импорта относятся ко всей папке, остальные события учитывают диапазон дат. Журнал формируется заново при успешной загрузке.
+- **Summary** shows the contents of the export folder, company and date counts, report coverage and check results. Select a date in the chart to open its coverage map.
+- **Coverage** shows which balance sheets, income statements and cash flow statements are available for each company and date. Search by company, filter by report type or inspect file names. The grid distinguishes a missing report from a company that was absent on that date.
+- **Reconciliation** compares eight metrics across reporting periods. It checks each quarter against its three months and each year against four quarters or twelve months. Checks with insufficient data appear separately. Open a result to inspect each component and its source.
+- **Discrepancies** checks the balance sheet, net profit, cash flows by activity and closing cash balance for each reporting date. It also compares cash balances across two statements. Differences of up to $1 are allowed for rounding. Each check links to the underlying rows.
+- **Sources** shows calculations, CSV file names, rows, columns and values for 85 company metrics. In **Overview → Metrics**, select a current value marked with ↗.
+- **Log** lists read and format errors, duplicates, conflicts, gaps and discrepancies. Import errors cover the entire folder. Other entries follow the selected date range. Each successful import rebuilds the log.
 
-### Импорт и совместимость
+### Import and compatibility
 
-- Одинаковые копии отчёта учитываются один раз. При первой загрузке конфликтующие версии исключаются из расчётов. При ошибке чтения, формата или конфликте во время обновления сохраняется предыдущий набор данных.
-- Основные отчёты, дополнительные банковские и страховые файлы, прочие CSV и исключённые файлы подсчитываются отдельно. Исходные файлы игры остаются без изменений.
-- Все разделы добавлены на русском и английском языках. Сборка Share по-прежнему открывается без встроенных игровых данных.
+- Identical copies of a report count once. On the first import, CapMetrics excludes conflicting versions from calculations. If a refresh encounters a read error, format error or conflict, it keeps the previous dataset.
+- The folder summary counts core reports, additional banking and insurance reports, other CSV files and excluded files separately. CapMetrics leaves the original game files unchanged.
+- All new sections are available in English and Russian.
+- Use **Check for updates** in the header to find the latest release. The version dialog and page footer link to the project. CapMetrics contacts GitHub only when you follow a link.
 
-- Для скачивания на GitHub подготовлен один файл `CapMetrics-v1.22.html`. В шапке появилась кнопка проверки обновлений. В окне версии и внизу страницы есть ссылка на проект. Ссылки открываются вручную, фоновых запросов к GitHub нет.
+### Rank history
 
-### Исправления и проверки
+- Fixed rows disappearing below the table in **Rankings → Rank history**. You can now scroll vertically and horizontally, keep dates and company names in view, see the visible row range and move between pages.
 
-- В «Рейтинге» → «История мест» устранено скрытие строк за нижней границей таблицы. Доступны вертикальная и горизонтальная прокрутка, закреплённые даты и названия компаний, счётчик видимых строк и кнопки перелистывания.
-- Проверены переходы по семи вкладкам в трёх режимах и на обоих языках. Отдельно проверены прокрутка до последней компании, открытие источников, пропуск даты, повреждённый CSV, одинаковые копии и конфликт версий.
+## 1.21 · Monthly and quarterly analysis
 
-## 1.21 · Месячная и квартальная аналитика
+### Reporting periods and imports
 
-### Периоды и импорт
+- The **Month / Quarter / Year** control in the header applies to all six tabs. The header shows both the completed period and the CSV date. For example, an export dated January 1, 1984 closes December 1983, Q4 1983 and the full year 1983.
+- CapMetrics accepts reports dated the first day of a month and keeps each export date for a game separate. Monthly reports support quarterly and annual totals. Quarterly reports also support annual totals.
+- Available ranges include 3, 6, 12, 24 or 36 months, 2, 4, 8, 12 or 20 quarters, annual ranges up to 30 years and the full history. Comparisons with the start of a range require a baseline export.
+- Unavailable reporting modes are disabled. The header lists missing dates. A dash indicates that a calculation lacks sufficient data.
 
-- Переключатель «Месяц / Квартал / Год» в шапке управляет всеми шестью вкладками. Рядом видны закрытый период и дата CSV. Например, выгрузка от 01.01.1984 завершает декабрь, IV квартал и весь 1983 год.
-- Импорт принимает отчёты на первое число месяца. Все даты одной партии сохраняются отдельно. Из ежемесячных выгрузок можно получить квартальные и годовые итоги, из квартальных — годовые.
-- Доступны интервалы в 3, 6, 12, 24 и 36 месяцев, в 2, 4, 8, 12 и 20 кварталов, а также годовые интервалы до 30 лет и вся история. Для сравнения с началом интервала нужна базовая дата.
-- Недоступные режимы отключаются. Пропущенные даты можно посмотреть в шапке. Если для расчёта не хватает данных, на месте результата стоит прочерк.
+### Calculations and changes since 1.20
 
-### Расчёты и сопоставимость с версией 1.20
+- Profit and its components use year-to-date totals from the income statement. January, Q1 and full-year results use the closing total. For other months and quarters, CapMetrics subtracts the opening cumulative total from the closing total. If year-to-date figures are missing, it uses the difference between lifetime totals when both endpoints are available.
+- Revenue now comes from operating revenue in the income statement for the selected period. Version 1.20 used trailing 12-month revenue from the Corporations report, so revenue and margins may differ between versions.
+- Operating and net margins use profit and revenue from the same period. Operating profit already includes banking and insurance profit.
+- Cash flows use cumulative figures from the cash flow statement and account for the start of each year. Cash balances, assets and market capitalization are measured on the reporting date. Asset growth is the difference between two balance sheet totals.
+- P/E uses net profit over the trailing 12 months. The ratio is unavailable when history is insufficient or profit is zero or negative.
 
-- Для прибыли и её составляющих используется накопленный итог Year-to-date из Income Statement. Для января, первого квартала и года берётся итог на конец периода. Для остальных месяцев и кварталов вычитается итог на начало периода. При отсутствии этих данных используется разность Lifetime, если доступны обе границы.
-- Источник выручки изменился. Вместо выручки за скользящие 12 месяцев из Corporations используется операционная выручка из Income Statement за выбранный период. Поэтому выручка и маржинальность могут отличаться от значений в 1.20.
-- Операционная и чистая маржа рассчитываются по прибыли и выручке за один период. Банковская и страховая прибыль уже входят в операционную.
-- Денежные потоки рассчитываются по накопленным суммам Cash Flow Statement с учётом начала года. Денежные остатки, активы и капитализация берутся на дату. Прирост активов равен разности двух балансов.
-- Для P/E используется положительная чистая прибыль за последние 12 месяцев. При недостаточной истории или неположительной прибыли коэффициент не рассчитывается.
+### Calendar and forecasts
 
-### Календарь и прогнозы
+- **Overview → Calendar** adds monthly, quarterly and annual heat maps for eight metrics. These cover net, operating, other, banking and insurance profit, operating revenue, net cash flow and asset growth.
+- Cards show month-over-month (MoM), quarter-over-quarter (QoQ) and year-over-year (YoY) changes, along with year-to-date (YTD) and trailing 12-month (TTM) totals.
+- The seasonality chart shows the average for each month or quarter over the selected range and marks the highest and lowest values. Select a calendar cell to inspect the calculation and compare metrics.
+- Forecast horizons include 1, 3, 6 or 12 months, 1, 2, 4 or 8 quarters, and 1, 3, 5 or 10 years. The browser stores a separate forecast log for each reporting mode.
 
-- В «Обзоре» появился «Календарь» с тепловой картой по месяцам, кварталам и годам. Доступны восемь показателей — чистая, операционная, прочая, банковская и страховая прибыль, операционная выручка, чистый денежный поток и прирост активов.
-- Карточки показывают изменение к предыдущему месяцу (MoM), кварталу (QoQ) и тому же периоду прошлого года (YoY), итог с начала года (YTD) и за последние 12 месяцев (TTM).
-- Диаграмма сезонности показывает среднее для каждого месяца или квартала за выбранный интервал. Отмечены максимум и минимум. Нажатие на ячейку открывает расчёт и сравнение показателей.
-- Горизонты прогнозов составляют 1, 3, 6 или 12 месяцев, 1, 2, 4 или 8 кварталов, 1, 3, 5 или 10 лет. Журналы прогнозов для разных режимов хранятся раздельно в браузере.
+## 1.20 · Start with your own game
 
-### Проверки выпуска
+- Open CapMetrics in your browser and select your game's EXPORT folder. The HTML file contains no preloaded game data.
 
-- Проверены 48 месяцев, 16 кварталов и 4 года. В 3 833 сверках суммы доступных полных месячных или квартальных рядов совпали с годовыми итогами.
-- Проверены все шесть вкладок на русском и английском языках, отдельные наборы годовых и квартальных отчётов, пропуск месяца и запуск HTML без встроенных игровых данных.
+## 1.19 · English interface and project support
 
-## 1.20 · Переименование в CapMetrics
+- Added an RU / EN switch in the header. The browser remembers the selected language.
+- The **Say thanks** button opens the project's DonationAlerts page in a new tab.
 
-- Название CapAudit заменено на CapMetrics. Сохранены шесть вкладок, расчёты и выбор языка.
-- Подготовлена отдельная сборка Share без встроенной партии. При открытии пользователь выбирает свою папку EXPORT.
-- Подготовлены руководство и два комплекта по 10 снимков интерфейса в Full HD на русском и английском языках.
+## 1.18 · Forecasts
 
-## 1.19 · Английский интерфейс и поддержка проекта
+- Added six sections covering the company and scenarios, competition, analysis, market and indices, forecast accuracy and the forecast log.
+- Pessimistic, base and optimistic scenarios project company metrics, rankings, the market and indices over 1, 3, 5 or 10 years.
+- Four models use the last observed value, a three-year average, a three-year trend or a damped trend. CapMetrics tests their accuracy against historical data.
+- Save forecasts in a local log and compare them with actual results after refreshing reports.
 
-- В шапке появился переключатель RU / EN. Браузер запоминает выбор языка.
-- Кнопка «Поблагодарить» открывает страницу проекта на DonationAlerts в новой вкладке.
+## 1.17 · Rankings and rank history
 
-## 1.18 · Прогнозы
+- Compare the ranks of up to five companies on one chart. Select a year to see all rank changes or a company to see its ranks and metric values.
+- Filter gainers and losers by change in rank, absolute amount or percentage, either over one year or since the start of the selected range.
+- The color-coded history table includes companies that dropped out of the rankings. Search results preserve each company's overall rank.
 
-- Добавлены шесть разделов — «Компания и сценарии», «Конкуренция», «Аналитика», «Рынок и индексы», «Точность» и «Журнал».
-- Пессимистичный, базовый и оптимистичный сценарии охватывают 1, 3, 5 или 10 лет. Прогнозируются показатели компании, позиции в рейтинге, рынок и индексы.
-- Доступны четыре модели — последнее значение, среднее за три года, трёхлетний тренд и затухающий тренд. Точность оценивается на прошлых датах.
-- Прогноз можно сохранить в локальном журнале и сопоставить с фактическими результатами после обновления отчётов.
+## 1.16 · Indices and market concentration
 
-## 1.17 · Рейтинг и история мест
+- The summary compares the full market, the top 5, the top 10 and companies outside the top 10. Select a metric in the table, toggle chart lines in the legend or open a market cap card to see group members.
+- Charts show market cap concentration and how three distinct groups contributed to growth. The groups cover ranks 1–5, ranks 6–10 and all remaining companies.
+- Added a history of group membership and highlighted periods when companies outside the top 10 grew faster than the top 10.
 
-- На графике можно сравнить позиции до пяти компаний. Нажатие на год открывает все перемещения, на компанию — её места и значения показателя.
-- Лидеров роста и падения можно отбирать по изменению места, суммы или темпа в процентах за год либо с начала интервала.
-- Цветовая таблица истории включает выбывшие компании. Поиск сохраняет место компании в общем рейтинге.
+## 1.15 · Company and market comparison
 
-## 1.16 · Индексы и концентрация рынка
+- Added charts for growth rates and gaps in percentage points. Compare consecutive years or measure changes from the start date.
+- Highlighted periods when the company grew while the market declined. Comparisons support up to five companies.
+- The market benchmark can exclude the main company. Market share still uses the entire market. A separate figure compares the company with the rest of the market.
+- Added market shares, efficiency comparisons and competitor results.
 
-- Сводка сопоставляет весь рынок, ТОП-5, ТОП-10 и компании за пределами десятки. В таблице можно выбрать показатель, в легенде — скрыть линии, в карточке капитализации — открыть состав группы.
-- Диаграммы показывают концентрацию капитализации и вклад трёх непересекающихся групп в рост — первой пятёрки, мест с 6-го по 10-е и остальных компаний.
-- Добавлена история состава групп и периодов, когда остальной рынок рос быстрее ТОП-10.
+## 1.14 · Folder selection and refresh
 
-## 1.15 · Сравнение компании с рынком
+- Moved the date and range controls to the sticky header.
+- Select the EXPORT folder for one game and choose **Refresh** to reread its CSV files. The browser may ask for access again.
+- Refresh preserves the active tab and applicable settings. If you were viewing the latest export, the view advances to the newest one. A selected historical date stays in view while its reports remain available.
 
-- Добавлены графики темпов роста и разницы в процентных пунктах. Можно сравнивать соседние годы или изменения от начальной даты.
-- Отмечены периоды, когда компания росла на фоне падения рынка. В сравнении могут участвовать до пяти компаний.
-- Основную компанию можно исключить из рыночной базы сравнения. Рыночная доля по-прежнему считается от полного рынка. Отдельно показано отношение к остальным компаниям.
-- Добавлены доли рынка, сравнение эффективности и результаты конкурентов.
+## 1.13 · Market overview
 
-## 1.14 · Выбор папки и обновление
+- Five charts track operating, net, banking and insurance profit across companies, plus total asset growth. Hover to compare figures for the same year or select a chart for details.
+- Added the five largest changes in balance sheet items and a full breakdown under **All items**.
+- The **Company** panel now shows operating margin and its change in percentage points. Shares outstanding remain available under **Shares**.
+- Chart tooltips now use the same font size for a value and its change.
 
-- Период и дата перенесены в закреплённую шапку.
-- Добавлены выбор папки EXPORT одной партии и повторное чтение CSV по кнопке «Обновить». Браузер может запросить доступ повторно.
-- При обновлении сохраняются вкладка и доступные настройки. Если была выбрана последняя дата, открывается новая последняя выгрузка. Выбранная историческая дата сохраняется, пока она есть в отчётах.
+## 1.12 · Company overview
 
-## 1.13 · Сводка рынка
+- Added equity, return on equity and charts for financial results, assets and cash flows to the overview. Select a chart to explore its details.
+- Added annual trends, funding sources, operating and net margins, and estimates of earnings, payouts and book value per share.
+- Enlarged the annual change in chart tooltips. It always compares with the previous year, even over long ranges.
 
-- Пять отдельных графиков показывают операционную, чистую, банковскую и страховую прибыль всех компаний и суммарный прирост активов. Наведение сопоставляет суммы за один год, нажатие открывает подробности.
-- Показаны пять крупнейших изменений по статьям баланса и полная разбивка по кнопке «Все статьи».
-- В блоке «Компания» появилась операционная маржинальность с изменением в процентных пунктах. Количество акций осталось в разделе «Акции».
-- В подсказках графиков выровнен размер шрифта для значения и его изменения.
+## 1.11 · Reporting losses
 
-## 1.12 · Обзор компании
+- Percentage changes in losses use the magnitude of the initial loss as the baseline. Heat map sorting treats a smaller loss as an improvement.
+- Breaking even counts as a 100% reduction in loss. A return to profit has a separate label. Hover to see both amounts and the dollar difference.
 
-- На главную добавлены собственный капитал, его рентабельность, диаграммы финансовых результатов, активов и денежных потоков. Из диаграмм можно перейти к подробным графикам.
-- В разделах появились годовая динамика, структура финансирования, операционная и чистая маржа, оценки прибыли, выплат и балансовой стоимости на акцию.
-- В подсказке увеличена строка годового изменения. Даже при длинном интервале она показывает разницу с предыдущим годом.
+## 1.10 · Navigation, tables and date ranges
 
-## 1.11 · Отображение убытков
-
-- Изменение убытка в процентах рассчитывается от его начальной величины. Сокращение убытка учитывается как улучшение при сортировке тепловой карты.
-- Выход в ноль соответствует сокращению убытка на 100 %. Переход к прибыли отмечается отдельно. При наведении видны обе суммы и разница в долларах.
-
-## 1.10 · Навигация, таблицы и интервалы
-
-- Добавлены подвкладки, фильтр по группам показателей и настройка порядка и направления сортировки тепловой карты.
-- Сводка рынка и индексов разделяет рост, падение, отсутствие изменений и случаи без сопоставимой пары дат. Для лидеров доступны период, показатель и сортировка.
-- На графиках можно переключаться между изменением за год в долларах и в процентах. Точные значения доступны при наведении.
-- Добавлены интервалы 15, 20, 25 и 30 лет. Для выбора интервала нужна выгрузка на начальную дату.
+- Added subtabs, a metric group filter and controls for heat map sort order and direction.
+- Market and index summaries distinguish gains, declines, unchanged values and cases without two comparable dates. The leaders view supports period, metric and sort controls.
+- Charts can show annual changes in dollars or percentages. Hover for exact values.
+- Added 15, 20, 25 and 30-year ranges. Each range requires an export for its starting date.

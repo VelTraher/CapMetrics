@@ -4,7 +4,7 @@
 
 ## [↓ Download CapMetrics 1.22 · HTML](https://github.com/VelTraher/CapMetrics/releases/download/v1.22/CapMetrics-v1.22.html)
 
-[Latest release](https://github.com/VelTraher/CapMetrics/releases/latest) · [Screenshots](#screenshots) · [Инструкция на русском](#по-русски) · [Report an issue](https://github.com/VelTraher/CapMetrics/issues) · [Support the project](https://www.donationalerts.com/r/vitaliivanilla)
+[Latest release](https://github.com/VelTraher/CapMetrics/releases/latest) · [Changelog](CHANGELOG.md) · [Screenshots](#screenshots) · [Инструкция на русском](#по-русски) · [Report an issue](https://github.com/VelTraher/CapMetrics/issues) · [Support the project](https://www.donationalerts.com/r/vitaliivanilla)
 
 [![Hexaturn Rotor market cap and financial metrics from 1980 to 1983](images/overview.png)](images/overview.png)
 
@@ -68,6 +68,6 @@ Your CSVs stay on your device. CapMetrics works offline after download. Use the 
 
 Чтобы найти обновление, нажми на номер версии в шапке. Для работы нужен только HTML и твои CSV. Устанавливать программу или отправлять игровые файлы на сервер не нужно.
 
-[Скриншоты из партии 1980–1983 годов](#screenshots) · [Что нового](PATCH_NOTES.md) · [Полный журнал изменений](CHANGELOG.md) · [Все выпуски](https://github.com/VelTraher/CapMetrics/releases)
+[Скриншоты из партии 1980–1983 годов](#screenshots) · [Журнал изменений (EN)](CHANGELOG.md) · [Все выпуски](https://github.com/VelTraher/CapMetrics/releases)
 
 CapMetrics is an independent fan project for Capitalism Lab.
