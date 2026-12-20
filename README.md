@@ -4,9 +4,9 @@
 
 ## [↓ Download CapMetrics 1.22 · HTML](https://github.com/VelTraher/CapMetrics/releases/download/v1.22/CapMetrics-v1.22.html)
 
-[Latest release](https://github.com/VelTraher/CapMetrics/releases/latest) · [Инструкция на русском](#по-русски) · [Report an issue](https://github.com/VelTraher/CapMetrics/issues) · [Support the project](https://www.donationalerts.com/r/vitaliivanilla)
+[Latest release](https://github.com/VelTraher/CapMetrics/releases/latest) · [Screenshots](#screenshots) · [Инструкция на русском](#по-русски) · [Report an issue](https://github.com/VelTraher/CapMetrics/issues) · [Support the project](https://www.donationalerts.com/r/vitaliivanilla)
 
-![Company overview with a ten-year market cap chart and company metrics](images/overview.png)
+[![Hexaturn Rotor market cap and financial metrics from 1980 to 1983](images/overview.png)](images/overview.png)
 
 ## Quick start
 
@@ -29,11 +29,33 @@ The folder should include **Corporations** CSV files. For detailed metrics, incl
 | Forecasts | Explore three scenarios and compare saved projections with actual results. |
 | Audit | Locate missing reports and duplicates, reconcile totals and inspect the CSV rows behind a metric. |
 
-| Compare | Rankings |
-| --- | --- |
-| [![Company vs. market](images/compare.png)](images/compare.png) | [![Company rankings](images/rankings.png)](images/rankings.png) |
+## Screenshots
 
-Screenshots use fictional companies and sample data. Your CSVs stay on your device. CapMetrics works offline after download. Use the version number in the header to find the project and check for updates. Forecasts and preferences are stored locally in the browser and may not transfer to a new file.
+All 11 screenshots use reports from the same Capitalism Lab game, covering January 1980 through December 1983. Follow Hexaturn Rotor as it climbs the rankings alongside Blue Spade and Shining Star. Click any image for the full 1920 × 1080 view.
+
+| Company vs. market | Company rankings |
+| --- | --- |
+| [![Monthly market cap growth of Hexaturn Rotor compared with the rest of the market](images/compare.png)](images/compare.png) | [![Monthly positions of the five leading companies and the top 10 by market cap](images/rankings.png)](images/rankings.png) |
+
+| Profit calendar | Financial results |
+| --- | --- |
+| [![Profit after tax by month across four years](images/calendar.png)](images/calendar.png) | [![Operating profit, other profit, taxes and margins for Hexaturn Rotor](images/profit.png)](images/profit.png) |
+
+| Asset breakdown | Market overview |
+| --- | --- |
+| [![Asset mix, changes by item and liquidity](images/assets.png)](images/assets.png) | [![Operating, net, banking and insurance profit and total asset growth across companies](images/market.png)](images/market.png) |
+
+| Quarterly indices | Rank history |
+| --- | --- |
+| [![Market cap growth for the full market, top 5, top 10 and companies outside the top 10](images/indices.png)](images/indices.png) | [![Monthly ranking changes for Hexaturn Rotor and its competitors](images/history.png)](images/history.png) |
+
+| Six-month forecast | Data audit |
+| --- | --- |
+| [![Three net profit scenarios for Hexaturn Rotor through June 1984](images/forecasts.png)](images/forecasts.png) | [![Report coverage and statement checks across 48 months](images/audit.png)](images/audit.png) |
+
+## Offline use and updates
+
+Your CSVs stay on your device. CapMetrics works offline after download. Use the version number in the header to find the project and check for updates. Forecasts and preferences are stored locally in the browser and may not transfer to a new file.
 
 ## По-русски
 
@@ -46,6 +68,6 @@ Screenshots use fictional companies and sample data. Your CSVs stay on your devi
 
 Чтобы найти обновление, нажми на номер версии в шапке. Для работы нужен только HTML и твои CSV. Устанавливать программу или отправлять игровые файлы на сервер не нужно.
 
-[Что нового](PATCH_NOTES.md) · [Полный журнал изменений](CHANGELOG.md) · [Все выпуски](https://github.com/VelTraher/CapMetrics/releases)
+[Скриншоты из партии 1980–1983 годов](#screenshots) · [Что нового](PATCH_NOTES.md) · [Полный журнал изменений](CHANGELOG.md) · [Все выпуски](https://github.com/VelTraher/CapMetrics/releases)
 
 CapMetrics is an independent fan project for Capitalism Lab.
