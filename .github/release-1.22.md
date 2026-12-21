@@ -2,4 +2,4 @@
 
 **Скачай [CapMetrics-v1.22.html](https://github.com/VelTraher/CapMetrics/releases/download/v1.22/CapMetrics-v1.22.html)** и открой в Chrome или Edge. Нажми «Выбрать папку» и укажи CSV одной партии из EXPORT.
 
-[Changelog](https://github.com/VelTraher/CapMetrics/blob/main/CHANGELOG.md)
+[View the changelog](https://github.com/VelTraher/CapMetrics/blob/main/CHANGELOG.md)
