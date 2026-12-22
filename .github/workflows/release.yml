@@ -1,8 +1,8 @@
-name: Publish CapMetrics 1.22.4
+name: Publish CapMetrics
 on:
   push:
     branches: [main]
-    paths: ['CapMetrics-v1.22.4.html', '.github/release-1.22.4.md']
+    paths: ['CapMetrics.html', '.github/release.md']
   workflow_dispatch:
 
 permissions:
@@ -16,16 +16,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Publish the HTML or update the release description
+      - name: Publish a versioned HTML download for new releases
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          set -eu
-          test -s CapMetrics-v1.22.4.html
-          if gh release view v1.22.4 >/dev/null 2>&1; then
-            gh release edit v1.22.4 --notes-file .github/release-1.22.4.md
+          set -euo pipefail
+          version=$(sed -nE 's|^<title>CapMetrics ([0-9]+\.[0-9]+(\.[0-9]+)?) .*|\1|p' CapMetrics.html)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          tag="v$version"
+          asset="CapMetrics-$tag.html"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists. Leaving it unchanged."
             exit 0
           fi
-          gh release create v1.22.4 CapMetrics-v1.22.4.html \
-            --target "$GITHUB_SHA" --title "CapMetrics 1.22.4" \
-            --notes-file .github/release-1.22.4.md
+          grep -Fq "releases/download/$tag/$asset" .github/release.md
+          cp CapMetrics.html "$asset"
+          gh release create "$tag" "$asset" \
+            --target "$GITHUB_SHA" --title "CapMetrics $version" \
+            --notes-file .github/release.md

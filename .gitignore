@@ -2,7 +2,7 @@
 /*
 !/.gitignore
 !/.gitattributes
-!/CapMetrics-v*.html
+!/CapMetrics.html
 /*-Share.html
 !/README.md
 /PATCH_NOTES.md
@@ -10,6 +10,7 @@
 !/images/
 !/images/*.png
 !/.github/
+/.github/release-*.md
 *.csv
 *.CSV
 *.sav
