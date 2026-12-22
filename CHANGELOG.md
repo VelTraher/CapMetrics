@@ -2,6 +2,11 @@
 
 Changes to the dashboard, report imports and calculations since version 1.10.
 
+## 1.22.4 · Net profit reconciliation
+
+- Audit now checks NET PROFIT against operating profit plus other profit when the Income Statement has no separate tax row. For reports with a Profit Tax row, Audit still subtracts tax.
+- The check details show the formula and source rows used for each company and date.
+
 ## 1.22.3 · Income Statement imports and error logs
 
 - CapMetrics now reads Income Statements that end with NET PROFIT and have no separate tax breakdown. The tax amount stays blank when the report does not include it.
