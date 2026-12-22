@@ -2,6 +2,12 @@
 
 Changes to the dashboard, report imports and calculations since version 1.10.
 
+## 1.22.3 · Income Statement imports and error logs
+
+- CapMetrics now reads Income Statements that end with NET PROFIT and have no separate tax breakdown. The tax amount stays blank when the report does not include it.
+- The import window lists every skipped report and identifies missing rows, empty cells and unreadable amounts by field.
+- Download a text log from the import window or **Audit → Log**. It includes file names and reasons for skipped reports, without folder paths or financial amounts.
+
 ## 1.22.2 · Automatic update checks
 
 - CapMetrics checks GitHub for the latest stable release when you first open it, then once a day while it is open. Your CSVs stay on your device.

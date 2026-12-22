@@ -2,7 +2,7 @@
 
 **A local dashboard for Capitalism Lab.** Track your company, compare rivals and see how fast the rest of the market is growing. Open one HTML file in your browser and choose your game's CSV export folder.
 
-## [↓ Download CapMetrics 1.22.2 · HTML](https://github.com/VelTraher/CapMetrics/releases/download/v1.22.2/CapMetrics-v1.22.2.html)
+## [↓ Download CapMetrics 1.22.3 · HTML](https://github.com/VelTraher/CapMetrics/releases/download/v1.22.3/CapMetrics-v1.22.3.html)
 
 [Latest release](https://github.com/VelTraher/CapMetrics/releases/latest) · [Changelog](CHANGELOG.md) · [Screenshots](#screenshots) · [Инструкция на русском](#по-русски) · [Report an issue](https://github.com/VelTraher/CapMetrics/issues) · [Support the project](https://www.donationalerts.com/r/vitaliivanilla)
 
@@ -10,7 +10,7 @@
 
 ## Quick start
 
-1. Download **CapMetrics-v1.22.2.html** above and open it in a recent desktop version of Chrome or Edge. Use **EN** in the header to switch to English.
+1. Download **CapMetrics-v1.22.3.html** above and open it in a recent desktop version of Chrome or Edge. Use **EN** in the header to switch to English.
 2. Enable report exports in Capitalism Lab. Monthly exports give you monthly, quarterly and annual views. If you already have quarterly or annual reports, you can start with those.
 3. Click **Open folder** and select the subfolder for **one game** inside `Documents\My Games\Capitalism Lab\EXPORT`. Allow read access when prompted.
 4. Choose your company, date and time range. After the game exports more reports, click **Refresh**.
@@ -61,7 +61,7 @@ Your CSVs stay on your device. CapMetrics works offline. By default, it checks G
 
 **CapMetrics** помогает анализировать игровые отчёты Capitalism Lab, сравнивать компании с рынком и проверять, как меняются прибыль, активы и позиции в рейтинге.
 
-1. [Скачай CapMetrics-v1.22.2.html](https://github.com/VelTraher/CapMetrics/releases/download/v1.22.2/CapMetrics-v1.22.2.html) и открой файл в Chrome или Edge на компьютере.
+1. [Скачай CapMetrics-v1.22.3.html](https://github.com/VelTraher/CapMetrics/releases/download/v1.22.3/CapMetrics-v1.22.3.html) и открой файл в Chrome или Edge на компьютере.
 2. Включи экспорт отчётов в Capitalism Lab. Ежемесячный экспорт даёт доступ ко всем трём режимам.
 3. Нажми **«Выбрать папку»** и укажи папку одной партии внутри `Documents\My Games\Capitalism Lab\EXPORT`.
 4. Выбери компанию и период. После следующей выгрузки нажми **«Обновить»**. Если отчёта не хватает, открой **«Аудит» → «Полнота»**.

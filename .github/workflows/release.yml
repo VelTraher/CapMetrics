@@ -1,8 +1,8 @@
-name: Publish CapMetrics 1.22.2
+name: Publish CapMetrics 1.22.3
 on:
   push:
     branches: [main]
-    paths: ['CapMetrics-v1.22.2.html', '.github/release-1.22.2.md']
+    paths: ['CapMetrics-v1.22.3.html', '.github/release-1.22.3.md']
   workflow_dispatch:
 
 permissions:
@@ -21,11 +21,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          test -s CapMetrics-v1.22.2.html
-          if gh release view v1.22.2 >/dev/null 2>&1; then
-            gh release edit v1.22.2 --notes-file .github/release-1.22.2.md
+          test -s CapMetrics-v1.22.3.html
+          if gh release view v1.22.3 >/dev/null 2>&1; then
+            gh release edit v1.22.3 --notes-file .github/release-1.22.3.md
             exit 0
           fi
-          gh release create v1.22.2 CapMetrics-v1.22.2.html \
-            --target "$GITHUB_SHA" --title "CapMetrics 1.22.2" \
-            --notes-file .github/release-1.22.2.md
+          gh release create v1.22.3 CapMetrics-v1.22.3.html \
+            --target "$GITHUB_SHA" --title "CapMetrics 1.22.3" \
+            --notes-file .github/release-1.22.3.md
