@@ -2,6 +2,11 @@
 
 Changes to the dashboard, report imports and calculations since version 1.10.
 
+## 1.22.2 · Automatic update checks
+
+- CapMetrics checks GitHub for the latest stable release when you first open it, then once a day while it is open. Your CSVs stay on your device.
+- The update button turns green when a newer release is available. Select it to open the release page, check again or turn off automatic checks. Downloads stay manual.
+
 ## 1.22.1 · CSV import fixes
 
 - Each report can use a semicolon, comma, tab or vertical bar as its delimiter. CapMetrics detects the delimiter for each file.
