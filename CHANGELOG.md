@@ -2,6 +2,12 @@
 
 Changes to the dashboard, report imports and calculations since version 1.10.
 
+## 1.22.1 · CSV import fixes
+
+- Each report can use a semicolon, comma, tab or vertical bar as its delimiter. CapMetrics detects the delimiter for each file.
+- Added support for UTF-16 exports. For older files, CapMetrics uses the text to distinguish Windows-1251 from Windows-1252. Names with very few accented or Cyrillic letters can be ambiguous.
+- Import errors now appear under the file name without horizontal scrolling. If a Corporations report is present but cannot be imported, its error appears first.
+
 ## 1.22 · Data audit and rank history
 
 ### Audit
