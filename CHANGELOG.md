@@ -2,6 +2,12 @@
 
 Changes to the dashboard, report imports and calculations since version 1.10.
 
+## 1.22.5 · Audit coverage and rounding
+
+- Audit checks net profit against the Lifetime column when an Income Statement has no Year-to-date column. The details show which figures were used.
+- Statement and period checks allow rounding differences of up to $2, including exactly $2.
+- A separate History start filter identifies checks that need data from before a company’s first report. These checks do not count as passes or mismatches.
+
 ## 1.22.4 · Net profit reconciliation
 
 - Audit now checks NET PROFIT against operating profit plus other profit when the Income Statement has no separate tax row. For reports with a Profit Tax row, Audit still subtracts tax.

@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src https://api.github.com/repos/VelTraher/CapMetrics/releases/latest;base-uri 'none';form-action 'none'">
-<title>CapMetrics 1.22.4 · Graphite
+<title>CapMetrics 1.22.5 · Graphite
 </title><style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}button,input,select{font:inherit;font-weight:500;cursor:pointer;color:inherit;background:none;border:0;padding:0;outline-offset:3px}input{cursor:text}button:hover{filter:brightness(1.13)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent,#8ac9ff)}
 h1,h2,h3,p{margin:0}button,select{white-space:nowrap}button{transition:background .15s,color .15s}svg{display:block;flex-shrink:0}small,.muted{color:var(--muted);font-size:12px}b,strong{font-weight:650}h1{font-size:26px;letter-spacing:-.7px;line-height:1.2}h2{font-size:16px;letter-spacing:-.2px;font-weight:650}h3{font-size:14px}a{color:inherit}.bar,.row,.between,.actions,.segments,.identity,.heading,.caplogo,.choice,.labinner,.firm,.pill,.brand,.tick,.task{display:flex;align-items:center;gap:10px}.between,.heading,.labinner,.bar{justify-content:space-between}.row,.between,.actions,.heading,.bar{flex-wrap:wrap}.lab{position:sticky;top:0;z-index:40;color:#e9ecf6;background:#10131a;border-bottom:1px solid #2a303a;box-shadow:0 2px 6px #0000000c}.labinner{min-height:60px;margin:auto;padding:8px clamp(14px,2.4vw,48px);max-width:1980px}.brand{font-size:18px;font-weight:700;letter-spacing:-.6px;gap:8px}.brand>i{background:linear-gradient(130deg,#d9fdf1,#6addbb);color:#082521;padding:5px;border-radius:8px}.brand em{font-size:10px;font-style:normal;letter-spacing:1.1px;color:#a8b2c4;padding:2px 7px;border:1px solid #444d61;border-radius:5px;margin-left:4px}
@@ -1037,7 +1037,7 @@ const uiStrings=[
 ["Динамика за выбранные годы","Trend over selected years"],
 ["Период","Period"],
 ["Дата выгрузки","Report date"],
-["Что нового в 1.22.4","What’s new in 1.22.4"],
+["Что нового в 1.22.5","What’s new in 1.22.5"],
 ["Выбрать папку","Open folder"],
 ["Выбрать папку с отчётами CSV","Choose a CSV report folder"],
 ["Обновить данные из папки «","Refresh data from “"],
@@ -2118,7 +2118,7 @@ function decode(bytes){
  return /[a-z][À-ÿ]|[À-ÿ][a-z]/i.test(west)?west:ru
 }
 const wanted=n=>/^(Corporations|.+ (Balance Sheet|Income Statement|Cash Flow Statement)) \d{4}-(?:0[1-9]|1[0-2])-01\.csv$/i.test(n);
-// CapMetrics 1.22.4 · Import diagnostics and read-only reconciliation
+// CapMetrics 1.22.5 · Import diagnostics and read-only reconciliation
 const L22=tr21,auTypes=['balance','income','flow'],auNames={market:'Corporations',balance:'Balance Sheet',income:'Income Statement',flow:'Cash Flow Statement'};
 const auTabs=()=>[['aHome',L22('Сводка','Summary')],['aMap',L22('Полнота','Coverage')],['aPeriods',L22('Сверка периодов','Reconciliation')],['aDiff',L22('Расхождения','Discrepancies')],['aSource',L22('Источники','Sources')],['aLog',L22('Журнал','Log')]];
 let audit=null,auCache=null,auField='net',auIssue='',auFilter='all',auResult='all',auSearch='',auLogSearch='',auDiffSearch='',auPeriodSearch='',auMapType='all',auOffset=0,auFocus=null;
@@ -2210,7 +2210,7 @@ function auDownloadButton(failed=false){
 }
 function auImportText(batch){
  const clean=s=>String(s).replace(/[\r\n\t]+/g,' ');
- const lines=['CapMetrics 1.22.4 · '+L22('Журнал импорта','Import log'),batch.importedAt,
+ const lines=['CapMetrics 1.22.5 · '+L22('Журнал импорта','Import log'),batch.importedAt,
   batch.failure||L22('Загружено отчётов','Reports loaded')+' · '+batch.used,
   L22('Всего CSV','Total CSV files')+' · '+batch.total,
   L22('Пропущено с предупреждениями','Skipped with warnings')+' · '+batch.log.length,''];
@@ -2225,7 +2225,7 @@ function auDownloadImport(failed){
  if(!batch)return;
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob(['\uFEFF',auImportText(batch)],{type:'text/plain;charset=utf-8'}));
- a.download='CapMetrics-1.22.4-import-'+batch.importedAt.slice(0,19).replace(/:/g,'-')+'.txt';
+ a.download='CapMetrics-1.22.5-import-'+batch.importedAt.slice(0,19).replace(/:/g,'-')+'.txt';
  document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
@@ -2258,14 +2258,21 @@ function auRules(netOnly=false){
  ]
 }
 function auUsesLifetime(x){
- return x?.docs.income?.netOnly&&!good(x.ytd.net)
+ const doc=x?.docs.income;
+ return !!doc&&!doc.head.some(c=>norm(c).startsWith('year-to-date'))&&doc.head.some(c=>norm(c).startsWith('lifetime'))
 }
+const auMismatch=delta=>Math.abs(delta)>2.000001;
 function auCalculate(){
  const end=stampOf(y),from=span?stampOf(start()):timeline[0],id=[end,from,grain].join('/');
  if(auCache?.id===id)return auCache;
  const names=new Map(),dates=[],stats=new Map(),checks=[],periods=[],issues=[],rules=auRules(),netRules=auRules(true);
  const totals=rules.map(()=>[0,0,0]),counts={market:0,balance:0,income:0,flow:0};
  let pairs=0,full=0;
+ // Use the full ledger even when the header shows a shorter range.
+ const firstSeen=new Map();
+ for(const date of timeline)for(const key of ledger.get(date)?.keys()||[]){
+  if(!firstSeen.has(key))firstSeen.set(key,date)
+ }
  for(let s=from;s<=end;s+=nativeStep){
   dates.push(s);
   const rows=ledger.get(s),q={ok:0,total:0,market:audit.markets.has(s),broken:0};stats.set(s,q);
@@ -2288,7 +2295,7 @@ function auCalculate(){
     const a=raw(left),vals=fields.map(raw);
     if(!good(a)||!vals.every(good)){totals[i][2]++;return}
     const b=vals.reduce((sum,z,j)=>sum+z*signs[j],0),delta=a-b;
-    const bad=Math.abs(delta)>1.000001;
+    const bad=auMismatch(delta);
     totals[i][bad?1:0]++;
     if(bad)q.broken++;
     checks.push({n,s,i,a,b,delta,bad})
@@ -2299,8 +2306,11 @@ function auCalculate(){
      for(const f of calendarFields){
       const a=periodValue(s,g,f,n),arr=Array.from({length:g/part},(_,j)=>periodValue(s-g+(j+1)*part,part,f,n));
       const b=arr.every(good)?sum(arr):null,delta=sub(a,b);
-      const status=!good(delta)?'na':Math.abs(delta)>1.000001?'bad':'ok';
-      periods.push({n,s,f,g,part,a,b,delta,status})
+      const first=firstSeen.get(key);
+      // A gap after a company's first observation is still missing data.
+      const early=!good(delta)&&s-g<first&&arr.every((v,j)=>good(v)||s-g+j*part<first);
+      const status=early?'history':!good(delta)?'na':auMismatch(delta)?'bad':'ok';
+      periods.push({n,s,f,g,part,a,b,delta,status,first})
      }
     }
    }
@@ -2414,7 +2424,8 @@ function auDetail(r){
    const s=r.s-r.g+(j+1)*r.part;
    return tr([periodName(s,r.part),money(periodValue(s,r.part,r.f,r.n),'',true),cmd('auSlice',JSON.stringify([r.n,s,r.part,r.f]),L22('Источник ↗','Source ↗'),'more')])
   }).join('');
-  return modal(E(r.n)+' · '+metrics[r.f],'<p>'+periodName(r.s,r.g)+' · '+money(r.a,'',true)+' / Σ '+money(r.b,'',true)+'</p>'+table([L22('Период','Period'),'USD',''],data)+cmd('auSlice',JSON.stringify([r.n,r.s,r.g,r.f]),L22('Источник итога ↗','Total source ↗'),'more'))
+  const reason=r.status==='history'?'<p>'+L22('Для расчёта нужна дата раньше первого отчёта компании. Первая выгрузка компании','The check needs a date before the company’s first report. First company export')+' · '+csvDate(r.first)+'</p>':'';
+  return modal(E(r.n)+' · '+metrics[r.f],reason+'<p>'+periodName(r.s,r.g)+' · '+money(r.a,'',true)+' / Σ '+money(r.b,'',true)+'</p>'+table([L22('Период','Period'),'USD',''],data)+cmd('auSlice',JSON.stringify([r.n,r.s,r.g,r.f]),L22('Источник итога ↗','Total source ↗'),'more'))
  }
  const [label,key,items,signs]=auRules(snapshot(r.s,r.n)?.docs.income?.netOnly)[r.i],rows=[key,...items].flatMap(f=>auLines(r.n,r.s,1,f,true).sources);
  modal(label+' · '+csvDate(r.s),'<div class="auTrace"><p>'+E(r.n)+' · '+L22('Значения из одной выгрузки','Values from one export')+'</p><div class="auEquation">'+(key==='net'?label:metrics[key])+' = '+items.map((f,i)=>(i?signs[i]===1?' + ':' − ':'')+metrics[f]).join('')+'<strong>'+money(r.a,'',true)+' − '+money(r.b,'',true)+' = '+money(r.delta,'',true)+'</strong></div>'+auRawTable(rows)+'</div>')
@@ -2435,10 +2446,10 @@ function auTop(){
 }
 function auHome(a){
  const t=L22,total=a.pairs*3,received=a.counts.balance+a.counts.income+a.counts.flow;
- const passed=a.periods.filter(r=>r.status==='ok').length,bad=a.periods.filter(r=>r.status==='bad').length,na=a.periods.length-passed-bad,miss=a.issues.length;
+ const passed=a.periods.filter(r=>r.status==='ok').length,bad=a.periods.filter(r=>r.status==='bad').length,history=a.periods.filter(r=>r.status==='history').length,na=a.periods.length-passed-bad-history,miss=a.issues.length;
  const diff=a.checks.filter(r=>r.bad).length;
  const card=(to,label,value,hint,col='accent')=>cmd('sub',to,'<small>'+label+' ↗</small><strong style="color:var(--'+col+')">'+value+'</strong><small>'+hint+'</small>','cmKpi');
- const kpis=card('aLog',t('CSV в папке','Folder CSVs'),auNum(audit.total),t('Загружено основных','Core files used')+' · '+auNum(audit.used))+card('aMap',t('Компании','Companies'),auNum(a.names.size),t('На последнюю дату','At cutoff')+' · '+db.get(y).rows.length,'ink')+card('aMap',t('Даты выгрузок','Export dates'),a.counts.market+' / '+a.dates.length,'Corporations · '+auPct(a.counts.market,a.dates.length),'ink')+card('aPeriods',t('Сверки периодов','Period checks'),auNum(passed)+' / '+auNum(passed+bad),t('Недостаточно данных','Insufficient data')+' · '+auNum(na),bad?'down':'up')+card('aDiff',t('Расхождения в отчётах','Statement discrepancies'),auNum(diff),t('Проверено','Checked')+' · '+auNum(a.checks.length),diff?'down':'up');
+ const kpis=card('aLog',t('CSV в папке','Folder CSVs'),auNum(audit.total),t('Загружено основных','Core files used')+' · '+auNum(audit.used))+card('aMap',t('Компании','Companies'),auNum(a.names.size),t('На последнюю дату','At cutoff')+' · '+db.get(y).rows.length,'ink')+card('aMap',t('Даты выгрузок','Export dates'),a.counts.market+' / '+a.dates.length,'Corporations · '+auPct(a.counts.market,a.dates.length),'ink')+card('aPeriods',t('Сверки периодов','Period checks'),auNum(passed)+' / '+auNum(passed+bad),t('Начало истории','History start')+' · '+auNum(history)+' · '+t('Нет данных','Incomplete')+' · '+auNum(na),bad?'down':'up')+card('aDiff',t('Расхождения в отчётах','Statement discrepancies'),auNum(diff),t('Проверено','Checked')+' · '+auNum(a.checks.length),diff?'down':'up');
  const ring='<div class="auRing" style="--pct:'+100*received/Math.max(1,total)+'%"><div><strong>'+auPct(received,total)+'</strong><small>'+t('отчётов','reports')+'</small></div></div>';
  const progress=auTypes.map(k=>'<div class="auProgress"><div class="between"><b>'+auNames[k]+'</b><small>'+auNum(a.counts[k])+' / '+auNum(a.pairs)+'</small></div><div><i style="width:'+100*a.counts[k]/Math.max(1,a.pairs)+'%"></i></div></div>').join('');
  const coverage=auPanel(t('Полнота отчётов','Report coverage'),'<div class="auCover">'+ring+'<div>'+progress+'</div></div><small>'+t('Полные комплекты по компаниям и датам','Complete company-date sets')+' · '+auNum(a.full)+' / '+auNum(a.pairs)+'</small>',auGo('aMap',t('Карта','Map')));
@@ -2475,7 +2486,7 @@ function auList(a){
  if(period){
   data=a.periods.filter(r=>(auResult==='all'||r.status===auResult)&&norm(r.n).includes(norm(auPeriodSearch)));
   headers=[t('Компания','Company'),t('Период','Period'),uiText(271),t('Состав','Inputs'),t('Итог','Total'),t('Сумма','Sum'),'Δ USD',t('Статус','Status')];
-  format=r=>[E(r.n),periodName(r.s,r.g),metrics[r.f],r.g/r.part+' × '+(r.part===1?t('мес.','mo'):t('кв.','qtr')),money(r.a,'',true),money(r.b,'',true),money(r.delta,'',true),cmd('auRecord',r.id,(r.status==='ok'?t('Совпало','Passed'):r.status==='bad'?t('Разница','Mismatch'):t('Нет данных','Incomplete'))+' ↗','more')]
+  format=r=>[E(r.n),periodName(r.s,r.g),metrics[r.f],r.g/r.part+' × '+(r.part===1?t('мес.','mo'):t('кв.','qtr')),money(r.a,'',true),money(r.b,'',true),money(r.delta,'',true),cmd('auRecord',r.id,(r.status==='ok'?t('Совпало','Passed'):r.status==='bad'?t('Разница','Mismatch'):r.status==='history'?t('Начало истории','History start'):t('Нет данных','Incomplete'))+' ↗','more')]
  }else if(log){
   data=a.log.filter(r=>(!auIssue||r.code===auIssue)&&norm((r.n||'')+' '+(r.file||'')).includes(norm(auLogSearch)));
   headers=[t('Дата CSV','CSV date'),t('Событие','Event'),t('Компания','Company'),t('Файл или проверка','File or check'),t('Подробности','Details')];
@@ -2503,11 +2514,11 @@ function auContent(){
   tools=auSearchBox('auSearch',auSearch)+auSelect('auMapType',[['all',t('Все отчёты','All reports')],...auTypes.map(k=>[k,auNames[k]])],auMapType)+(auFocus?cmd('auAt','',t('Все даты','All dates')+' ×','action'):'');
   note=t('Ячейка показывает число доступных отчётов компании. Нажми, чтобы увидеть имена файлов.','Cells count available company reports. Select a cell to see the file names.')
  }else if(kind==='aPeriods'){
-  tools=auSearchBox('auPeriodSearch',auPeriodSearch)+auSelect('auResult',[['all',t('Все сверки','All checks')],['ok',t('Совпало','Passed')],['bad',t('Разница','Mismatch')],['na',t('Нет данных','Incomplete')]],auResult);
-  note=t('Сравниваем закрытые итоги с суммой трёх месяцев, четырёх кварталов или двенадцати месяцев. В шапке выбирается диапазон конечных дат.','Compare closed totals with three months, four quarters or twelve months. Header dates bound the closing dates.')
+  tools=auSearchBox('auPeriodSearch',auPeriodSearch)+auSelect('auResult',[['all',t('Все сверки','All checks')],['ok',t('Совпало','Passed')],['bad',t('Разница','Mismatch')],['history',t('Начало истории','History start')],['na',t('Нет данных','Incomplete')]],auResult);
+  note=t('Сравниваем закрытые итоги с суммой трёх месяцев, четырёх кварталов или двенадцати месяцев. «Начало истории» означает, что для сверки нужна дата до первого отчёта компании. Допуск округления — $2.','Compare closed totals with three months, four quarters or twelve months. History start means the check needs data from before the company’s first report. Rounding tolerance is $2.')
  }else if(kind==='aDiff'){
   tools=auSearchBox('auDiffSearch',auDiffSearch)+auSelect('auFilter',[['all',t('Только расхождения','Mismatches only')],['any',t('Все проверки','All checks')],...auRules().map(([v],i)=>[i,v])],auFilter);
-  note=t('Сверяем исходные суммы на дату CSV. Разницу до $1 включительно считаем округлением. Нажми на разницу, чтобы увидеть строки отчётов.','Checks use original amounts on the CSV date. Differences up to $1 count as rounding. Select a difference to see the source rows.')
+  note=t('Сверяем исходные суммы на дату CSV. При отсутствии Year-to-date прибыль сверяем по Lifetime. Допуск округления — $2 включительно. Нажми на разницу, чтобы увидеть строки отчётов.','Checks use original amounts on the CSV date. When Year-to-date is absent, profit is checked using Lifetime. Differences up to $2 count as rounding. Select a difference to see the source rows.')
  }else{
   tools=auSearchBox('auLogSearch',auLogSearch)+auSelect('auIssue',[['',t('Все события','All events')],...[...new Set(a.log.map(x=>x.code))].map(x=>[x,auMessage(x)])],auIssue);
   tools+=auDownloadButton();
@@ -2516,7 +2527,7 @@ function auContent(){
  return auPanel(title,'<small>'+note+'</small><div id="auBody">'+auList(a)+'</div>',tools)
 }
 function auHelp(){
- modal(L22('Как работает аудит','How the audit works'),'<p>'+L22('Для каждой известной компании на дату проверяем баланс, прибыль и движение денег. Пропущенная выгрузка отмечается отдельно. При смешанной частоте ожидаем шаг самой частой серии.','For every company known on a date we expect a balance sheet, income statement and cash flow statement. Missing exports are flagged separately. Mixed histories use the finest frequency.')+'</p><p>'+L22('В балансе сопоставляем активы с суммой обязательств и капитала. Складываем операционную и прочую прибыль. Если в отчёте есть строка Profit Tax, вычитаем налог. Результат сравниваем с чистой прибылью. Денежные потоки проверяем по видам деятельности, остаткам и балансу.','Assets are checked against liabilities plus equity. We add operating and other profit, subtract tax if the report includes a Profit Tax row, then compare the result with net profit. Cash is checked against activity totals, opening and closing amounts and the balance sheet.')+'</p><p>'+L22('Разницу до $1 включительно допускаем из-за округления. Пропуски исключаются из числа успешных сверок. Совпадение сумм за периоды проверяет согласованность расчёта. Оно не подтверждает правильность исходных данных игры.','Rounding tolerance is $1. Missing values never count as passes. Matching period sums confirm internal consistency only. The game’s underlying data may still contain errors.')+'</p>')
+ modal(L22('Как работает аудит','How the audit works'),'<p>'+L22('Для каждой известной компании на дату проверяем баланс, прибыль и движение денег. Пропущенная выгрузка отмечается отдельно. При смешанной частоте ожидаем шаг самой частой серии.','For every company known on a date we expect a balance sheet, income statement and cash flow statement. Missing exports are flagged separately. Mixed histories use the finest frequency.')+'</p><p>'+L22('В балансе сопоставляем активы с суммой обязательств и капитала. Складываем операционную и прочую прибыль. Если в отчёте есть строка Profit Tax, вычитаем налог. Результат сравниваем с чистой прибылью. Денежные потоки проверяем по видам деятельности, остаткам и балансу.','Assets are checked against liabilities plus equity. We add operating and other profit, subtract tax if the report includes a Profit Tax row, then compare the result with net profit. Cash is checked against activity totals, opening and closing amounts and the balance sheet.')+'</p><p>'+L22('При отсутствии Year-to-date сверяем прибыль по Lifetime. Разницу до $2 включительно допускаем из-за округления. Пропуски исключаются из числа успешных сверок. Совпадение сумм за периоды проверяет согласованность расчёта. Оно не подтверждает правильность исходных данных игры.','Profit uses Lifetime when Year-to-date is absent. Rounding tolerance is $2. Missing values never count as passes. Matching period sums confirm internal consistency only. The game’s underlying data may still contain errors.')+'</p>')
 }
 function makeData(docs){
  const seen=new Set(),out={};
@@ -2669,7 +2680,7 @@ function startScreen(brand,misc){
  const actions=(directory?cmd('refresh','',icon('refresh')+uiText(108),'action cmLoad'):'')+cmd('folder','',icon('folder')+uiText(103),directory?'action':'action cmLoad');
  $('root').className='C';
  $('root').innerHTML='<section class="cmWelcome panel"><div class="cmIntro"><span class="over">CAPITALISM LAB · CSV</span><h1>'+title+'</h1><p>'+intro+'</p>'+(directory?'<b>'+E(directory.name)+'</b>':'')+'<div class="row">'+actions+'</div><small>'+t('Файлы читаются на этом устройстве. Встроенных игровых данных нет.','Your files are read locally. No game data is bundled.')+'</small></div><div class="cmFiles"><h2>'+t('Какие файлы нужны','Report files')+'</h2>'+rows+'<small>'+t('Формат имени файла','Filename format')+'<br><code>Corporations YYYY-MM-01.csv</code></small></div></section>';
- $('foot').innerHTML='<span>CapMetrics · 1.22.4</span>'+projectLink(false,true)+cmd('help','',uiText(114),'more');
+ $('foot').innerHTML='<span>CapMetrics · 1.22.5</span>'+projectLink(false,true)+cmd('help','',uiText(114),'more');
 }
 function unloadReports(){
  auReset();ledger.clear();timeline=[];grain=nativeStep=12;labelUpdates.forEach(fn=>fn());external=false;setDirectory(null);importSummary=null;notice='';src='';
@@ -2679,7 +2690,7 @@ function unloadReports(){
 
 function toolbar(){
  document.body.dataset.theme=theme;
- const brand='<div class="brand"><i>'+icon('logo')+'</i><span>CapMetrics</span>'+cmd('version','','1.22.4','version',('title="'+uiText(102)+'"'))+'</div>';
+ const brand='<div class="brand"><i>'+icon('logo')+'</i><span>CapMetrics</span>'+cmd('version','','1.22.5','version',('title="'+uiText(102)+'"'))+'</div>';
  const nav='<nav>'+pages.map((p,i)=>cmd('page',i,p,i===page?'active':'')).join('')+'</nav>';
  const pick=cmd('folder','',icon('folder')+('<span>'+uiText(103)+'</span>'),'action pickFolder',('title="'+uiText(104)+'" aria-label="'+uiText(104)+'"'));
  const label=directory?uiText(105)+directory.name+(english?'”':'»'):external?uiText(106):uiText(107);
@@ -3322,7 +3333,7 @@ for(const type of ['pointerout','focusout'])document.addEventListener(type,e=>{
  if(e.target.closest('[data-cmp-index],[data-cmp-year]')){clearCmp();$('tip').hidden=true}
 });
 
-const appVersion='1.22.4',releaseKey='CapMetrics.releases.v1',releaseDay=86400000;
+const appVersion='1.22.5',releaseKey='CapMetrics.releases.v1',releaseDay=86400000;
 const releaseState={auto:true,latest:'',checked:0,busy:false,failed:false};
 let releaseTimer;
 function releaseNumber(tag){
@@ -3411,7 +3422,7 @@ async function checkRelease(){
 }
 
 function versionNotes(){
- modal('CapMetrics · 1.22.4','<p>'+L22('В отчётах с итогом NET PROFIT без строки налога «Аудит» сверяет чистую прибыль с суммой операционной и прочей прибыли. Если есть строка Profit Tax, налог по-прежнему вычитается.','For reports ending in NET PROFIT without a tax row, Audit checks net profit against operating profit plus other profit. If a Profit Tax row is present, Audit still subtracts tax.')+'</p><div class="cmProjectActions">'+projectLink(false)+projectLink(true)+'</div>')
+ modal('CapMetrics · 1.22.5','<p>'+L22('Аудит сверяет прибыль по Lifetime, если нет Year-to-date. Допуск округления теперь $2. Начало истории показано отдельно от пропусков.','Audit uses Lifetime when Year-to-date is absent. The rounding tolerance is now $2. Checks before the start of available history are listed separately from missing data.')+'</p><div class="cmProjectActions">'+projectLink(false)+projectLink(true)+'</div>')
 }
 
 // Прогнозы. Модели видят только закрытую часть годового ряда.
