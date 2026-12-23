@@ -2,7 +2,7 @@
 
 **A local dashboard for Capitalism Lab.** Track your company, compare rivals and see how fast the rest of the market is growing. Open one HTML file in your browser and choose your game's CSV export folder.
 
-## [↓ Download CapMetrics 1.22.5 · HTML](https://github.com/VelTraher/CapMetrics/releases/download/v1.22.5/CapMetrics-v1.22.5.html)
+## [↓ Download CapMetrics 1.24 · HTML](https://github.com/VelTraher/CapMetrics/releases/download/v1.24/CapMetrics-v1.24.html)
 
 [Latest release](https://github.com/VelTraher/CapMetrics/releases/latest) · [Changelog](CHANGELOG.md) · [Screenshots](#screenshots) · [Инструкция на русском](#по-русски) · [Report an issue](https://github.com/VelTraher/CapMetrics/issues) · [Support the project](https://www.donationalerts.com/r/vitaliivanilla)
 
@@ -10,7 +10,7 @@
 
 ## Quick start
 
-1. Download **CapMetrics-v1.22.5.html** above and open it in a recent desktop version of Chrome or Edge. Use **EN** in the header to switch to English.
+1. Download **CapMetrics-v1.24.html** above and open it in a recent desktop version of Chrome or Edge. Use **EN** in the header to switch to English.
 2. Enable report exports in Capitalism Lab. Monthly exports give you monthly, quarterly and annual views. If you already have quarterly or annual reports, you can start with those.
 3. Click **Open folder** and select the subfolder for **one game** inside `Documents\My Games\Capitalism Lab\EXPORT`. Allow read access when prompted.
 4. Choose your company, date and time range. After the game exports more reports, click **Refresh**.
@@ -22,7 +22,8 @@ The folder should include **Corporations** CSV files. For detailed metrics, incl
 | Tab | What you can do |
 | --- | --- |
 | Overview | Check margins, asset growth and cash flow. Open Calendar to spot seasonal changes. |
-| Compare | Compare up to five companies or exclude your company from the market benchmark. |
+| Analysis | Trace changes in profit, expenses, assets and cash flow. Compare ratios and open a period to inspect its signals. |
+| Compare | Compare up to five companies, track competitors on a watchlist and see who is closing the gap in market cap, profit or assets. |
 | Market | Follow operating, net, banking and insurance profit across companies. |
 | Indices | Compare the top 5, top 10, the whole market and companies outside the top 10. |
 | Rankings | Trace position changes and find the biggest gainers and losers. |
@@ -31,7 +32,7 @@ The folder should include **Corporations** CSV files. For detailed metrics, incl
 
 ## Screenshots
 
-All 11 screenshots use reports from the same Capitalism Lab game, covering January 1980 through December 1983. Follow Hexaturn Rotor as it climbs the rankings alongside Blue Spade and Shining Star. Click any image for the full 1920 × 1080 view.
+These screenshots show the earlier 1.22 interface. All 11 use reports from the same Capitalism Lab game, covering January 1980 through December 1983. Follow Hexaturn Rotor as it climbs the rankings alongside Blue Spade and Shining Star. Click any image for the full 1920 × 1080 view.
 
 | Company vs. market | Company rankings |
 | --- | --- |
@@ -61,10 +62,12 @@ Your CSVs stay on your device. CapMetrics works offline. By default, it checks G
 
 **CapMetrics** помогает анализировать игровые отчёты Capitalism Lab, сравнивать компании с рынком и проверять, как меняются прибыль, активы и позиции в рейтинге.
 
-1. [Скачай CapMetrics-v1.22.5.html](https://github.com/VelTraher/CapMetrics/releases/download/v1.22.5/CapMetrics-v1.22.5.html) и открой файл в Chrome или Edge на компьютере.
+1. [Скачай CapMetrics-v1.24.html](https://github.com/VelTraher/CapMetrics/releases/download/v1.24/CapMetrics-v1.24.html) и открой файл в Chrome или Edge на компьютере.
 2. Включи экспорт отчётов в Capitalism Lab. Ежемесячный экспорт даёт доступ ко всем трём режимам.
 3. Нажми **«Выбрать папку»** и укажи папку одной партии внутри `Documents\My Games\Capitalism Lab\EXPORT`.
 4. Выбери компанию и период. После следующей выгрузки нажми **«Обновить»**. Если отчёта не хватает, открой **«Аудит» → «Полнота»**.
+
+В **«Анализе»** нажми на столбец сигналов, чтобы увидеть изменения за период. В **«Сравнении»** добавь конкурентов в избранное и открой «Гонку компаний», чтобы проследить разрыв по капитализации, прибыли или активам.
 
 При первом открытии и затем раз в сутки, пока страница открыта, CapMetrics проверяет версию на GitHub. Если есть обновление, кнопка в шапке станет зелёной. Нажми её, чтобы перейти к скачиванию или отключить автопроверку. CSV остаются на устройстве. С отчётами можно работать без интернета.
 

@@ -2,6 +2,13 @@
 
 Changes to the dashboard, report imports and calculations since version 1.10.
 
+## 1.24 · Financial analysis and competitor tracking
+
+- **Analysis** breaks down changes in profit, expenses, assets and cash flow. Compare financial ratios with another company and select a bar in Signals to see what changed during that period.
+- **Compare** now includes Competitors, Watchlist, Events and Competitive race. Star companies for each game, filter events by company or date and track gaps in market cap, net profit and assets.
+- Explore charts as lines or bars, compare changes across periods and open the underlying values.
+- Audit filters are easier to read on narrow screens.
+
 ## 1.22.5 · Audit coverage and rounding
 
 - Audit checks net profit against the Lifetime column when an Income Statement has no Year-to-date column. The details show which figures were used.

@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src https://api.github.com/repos/VelTraher/CapMetrics/releases/latest;base-uri 'none';form-action 'none'">
-<title>CapMetrics 1.22.5 · Graphite
+<title>CapMetrics 1.24 · Graphite
 </title><style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}button,input,select{font:inherit;font-weight:500;cursor:pointer;color:inherit;background:none;border:0;padding:0;outline-offset:3px}input{cursor:text}button:hover{filter:brightness(1.13)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent,#8ac9ff)}
 h1,h2,h3,p{margin:0}button,select{white-space:nowrap}button{transition:background .15s,color .15s}svg{display:block;flex-shrink:0}small,.muted{color:var(--muted);font-size:12px}b,strong{font-weight:650}h1{font-size:26px;letter-spacing:-.7px;line-height:1.2}h2{font-size:16px;letter-spacing:-.2px;font-weight:650}h3{font-size:14px}a{color:inherit}.bar,.row,.between,.actions,.segments,.identity,.heading,.caplogo,.choice,.labinner,.firm,.pill,.brand,.tick,.task{display:flex;align-items:center;gap:10px}.between,.heading,.labinner,.bar{justify-content:space-between}.row,.between,.actions,.heading,.bar{flex-wrap:wrap}.lab{position:sticky;top:0;z-index:40;color:#e9ecf6;background:#10131a;border-bottom:1px solid #2a303a;box-shadow:0 2px 6px #0000000c}.labinner{min-height:60px;margin:auto;padding:8px clamp(14px,2.4vw,48px);max-width:1980px}.brand{font-size:18px;font-weight:700;letter-spacing:-.6px;gap:8px}.brand>i{background:linear-gradient(130deg,#d9fdf1,#6addbb);color:#082521;padding:5px;border-radius:8px}.brand em{font-size:10px;font-style:normal;letter-spacing:1.1px;color:#a8b2c4;padding:2px 7px;border:1px solid #444d61;border-radius:5px;margin-left:4px}
@@ -186,6 +186,12 @@ nav{display:flex;align-self:stretch;gap:clamp(14px,1.7vw,40px);margin-right:auto
 .heatSort{display:inline-flex;gap:6px;align-items:center}.heatSort>span{font-size:12px;color:var(--muted)}.heatSort select{font-size:13px}.heatSort button{font-size:16px;padding:5px 12px}.tiles .tile{position:relative}.tile .num{font-size:10px;color:var(--muted)}
 .C .hero .strip .sheet{scrollbar-width:thin}
 .C .hero .strip td:first-child,.C .hero .strip th:first-child{position:sticky;background:var(--panel)}
+[data-theme=light] .C .hero .strip :is(th,td):first-child{background:#113770;color:var(--ink)}
+[data-theme=light] .C .hero{--gold:#ffcf74}
+.trendGapRows{margin-top:16px;display:grid;gap:4px}
+.trendGapRows button{padding:10px 0;border-top:1px solid var(--line);font-size:13px;text-align:left}
+.trendGapRows button:hover{color:var(--accent)}
+.trendGapRows b{margin-left:auto}
 @media(max-width:1300px){.C .bar .ranges button{font-size:11px;padding:6px 7px}.subnav button{padding:8px 13px}.source{max-width:12vw}.C .bar .actions{gap:7px}}
 @media(max-width:1150px){.C .bar .actions{max-width:100%}.mLeader{grid-template-columns:20px minmax(0,1fr) 92px 75px}.mLeader .movSpark{display:none}.movement{padding:11px 12px}.subnav button{padding:8px 10px}.C .bar .ranges{border-radius:12px}.C .bar .ranges button{padding-inline:9px}}
 @media(max-width:850px){.moveCards{grid-template-columns:repeat(2,minmax(0,1fr))}.mLeader{grid-template-columns:20px minmax(0,1fr) 16% 95px 76px}.mLeader .movSpark{display:block}.C .bar .actions{width:100%;justify-content:space-between}.C .bar .ranges{order:4;flex:0 0 100%;justify-content:flex-start}.C .bar .ranges button{flex:auto}.subnav button{font-size:12px;padding:7px 9px}.C .hero .segments{flex-wrap:wrap;border-radius:14px}.C .hero .segments button{flex:auto}}
@@ -846,6 +852,11 @@ body[data-theme="light"] .lab .thanks svg{color:#df345c}
 .auKpis .cmKpi{min-height:113px;gap:8px}.auPanel{padding:var(--pad);min-width:0;font-variant-numeric:tabular-nums}
 .auPanel .sheet{max-width:100%;margin-top:12px}.auPanel td,.auPanel th{padding:9px 10px}
 .auHead,.auHead .row{flex-wrap:wrap;gap:10px}.auHead{margin-bottom:14px}.auHead select,.auHead input,.auHead button{max-width:100%;height:34px;font-size:13px}.auHead .row{min-width:0}
+.auHead>.row{width:max-content;max-width:100%}
+.auHead select{height:auto;min-height:34px;padding-block:5px;line-height:1.4;flex-shrink:0}
+.auHead select:is(#auResult,#auFilter){width:12em;padding-inline:12px}
+.auHead select#auFilter{width:17em}
+@media(max-width:600px){.auHead>.row,.auHead input[type=search],.auHead select:is(#auResult,#auFilter){width:100%}}
 .auCover{display:flex;align-items:center;gap:clamp(20px,3vw,56px);margin:14px 0 18px}.auCover>div+div{flex:1}
 .auRing{width:clamp(128px,9vw,162px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--up) var(--pct),var(--soft) 0);padding:11px}
 .auRing>div{border-radius:50%;height:100%;background:var(--panel);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px}.auRing strong{font-size:clamp(20px,1.42vw,29px)}
@@ -888,6 +899,119 @@ body[data-theme="light"] .lab .thanks svg{color:#df345c}
 .importErrors li{padding:10px 0;border-top:1px solid var(--line)}
 .importErrors strong,.importErrors span{display:block;font-size:14px}
 .importErrors span{color:var(--down);margin-top:3px}
+
+/* Financial analysis */
+.lab .labinner:has(.cmTimeline) nav{overflow-x:auto;min-width:0;scrollbar-width:thin}
+.lab .labinner:has(.cmTimeline) nav button{flex:none}
+@media(min-width:1101px) and (max-width:1760px){.lab .labinner:has(.cmTimeline){column-gap:12px}.lab .labinner:has(.cmTimeline) nav{gap:12px;font-size:13px}.lab .pickFolder span,.lab .refreshFolder span{display:none}}
+@media(min-width:1101px) and (max-width:1380px){.lab .labinner:has(.cmTimeline) .actions .thanks span,.lab .labinner:has(.cmTimeline) .actions .cmProject span{display:none}.lab .labinner:has(.cmTimeline) nav{gap:10px;font-size:12px}}
+.faPair,.faCards{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.faCards{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+.faCard{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;align-content:space-between}
+.faCard>div{justify-content:space-between;font-size:12px}.faCard>div span{width:32%;height:28px}.faCard svg,.faMini svg{width:100%;height:100%}
+.faPanel{min-width:0;padding:var(--pad);font-variant-numeric:tabular-nums}
+.faPanel .sheet,.faHistory{overflow:auto;max-height:62vh;margin-top:12px}
+.faPanel .sheet td,.faPanel .sheet th{padding:10px 12px}
+.faPanel .sheet td:first-child,.faPanel .sheet th:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
+.faPanel .sheet th{position:sticky;top:0;background:var(--panel);z-index:2}
+.faPanel .sheet th:first-child{z-index:3}
+.faLink{white-space:normal;text-align:left;overflow-wrap:anywhere;line-height:1.4;padding:2px 0}
+.faHead,.faControls,.faHead>.row,.faControls>.row,.faHead .segments,.faControls .segments{flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
+.faHead{margin-bottom:14px}.faHead select{max-width:min(100%,285px)}
+.faNote{color:var(--muted);font-size:13px;line-height:1.6;margin:8px 0 0}
+.faPanel .faNote+.faNote{margin-top:14px}
+.faMini{width:90px;height:29px;margin-left:auto}
+.faScroll{max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.faBridge{display:grid;grid-template-columns:repeat(var(--n),minmax(116px,1fr));padding-top:2px}
+.faAxis{height:clamp(195px,16vw,280px);position:relative}
+.faAxis i,.faAxis u,.faAxis span,.faAxis b{position:absolute;display:block}
+.faAxis i{left:0;right:0;border-bottom:1px solid var(--line)}
+.faAxis u{left:78%;width:44%;border-bottom:1px dashed var(--muted);opacity:.62}
+.faAxis span{left:22%;right:22%;min-height:2px;background:linear-gradient(to bottom,var(--tone),color-mix(in srgb,var(--tone) 55%,transparent));border-radius:5px}
+.faAxis b{font-size:13px;left:0;right:0;text-align:center;transform:translateY(calc(-100% - 5px))}
+.faStep{border-radius:10px}.faStep:hover,.faStep:focus-visible,.faColumn:hover{background:var(--tint)}
+.faStep small{display:block;text-align:center;padding:8px 5px;line-height:1.4}
+.faInsights{display:flex;align-items:center;gap:10px 19px;flex-wrap:wrap}
+.faInsights{margin:12px 0 18px}.faInsights>div{display:grid;gap:6px;min-width:0;max-width:100%}.faInsights strong{font-size:24px;letter-spacing:-.7px}.faInsights b{font-size:14px}
+.faItem,.faRank{font-size:13px;margin:14px 0 8px}.faItem b,.faRank b{white-space:nowrap}
+.faItem>div+div,.faRank>div+div{background:var(--soft);height:7px;position:relative;margin-top:6px;border-radius:6px}
+.faItem i,.faRank i{display:block;height:100%;border-radius:6px;position:absolute;background:var(--accent)}
+.faRank>div+div:before{content:'';position:absolute;left:50%;height:13px;top:-3px;border-left:1px solid var(--muted)}
+.faSignal{padding:14px 4px;display:grid;grid-template-columns:25px 1fr 16px;text-align:left;align-items:center;gap:8px;border-top:1px solid var(--line);font-size:14px;white-space:normal;width:100%;line-height:1.5}
+.faSignal small{display:block;margin-top:4px}.faSignal span{font-size:19px;text-align:center}.faSignal i{color:var(--accent)}.faSignal:hover{background:var(--tint)}
+.faHeat{min-width:66px;background:color-mix(in srgb,var(--accent) var(--mix),var(--soft));padding:8px;border-radius:7px}
+.faHeat:hover{outline:1px solid var(--accent)}
+.faAsset{display:grid;grid-template-columns:1fr auto 68px;gap:10px;padding-block:9px;align-items:center;border-bottom:1px solid var(--line);font-size:13px}.faAsset small{text-align:right}
+.faComposition{display:flex;height:18px;border-radius:7px;overflow:hidden;margin-bottom:12px}
+.faSelected{border-color:var(--accent);background:var(--tint)}
+.faHistogram{display:flex;gap:5px}.faColumn{flex:1;display:grid;gap:5px;align-content:end;text-align:center;min-width:62px;padding:8px 3px;border-radius:7px}
+.faColumn>div{display:flex;flex-direction:column-reverse;border-bottom:1px solid var(--line);align-items:center}.faColumn i{width:60%;max-width:50px}
+@media(max-width:1100px){.faPair{grid-template-columns:1fr}.faCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:690px){.faCards{grid-template-columns:repeat(2,minmax(0,1fr))}.faHead select{max-width:100%}.faControls .segments{border-radius:10px}.faControls .segments button{font-size:11px}.faPanel .sheet td:first-child{max-width:145px;white-space:normal}.faAsset{font-size:12px;gap:5px}.faSignal{font-size:13px}.faCard>div span{display:none}}
+#cvListPanel,.stack:has(.cvKpi) > *{min-width:0}
+.stack:has(.cvKpi){grid-template-columns:minmax(0,1fr)}
+.cvKpi>div b{min-width:0;flex:1;overflow-wrap:anywhere;line-height:1.35}
+.cvMix{display:flex;align-items:center;gap:clamp(14px,2vw,40px);margin:18px 0 24px}
+.cvRing{width:clamp(120px,10vw,190px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.cvRing>div{display:grid;place-content:center;text-align:center;width:78%;height:78%;background:var(--panel);border-radius:50%;gap:3px}
+.cvRing strong{font-size:clamp(24px,2vw,38px)}.cvMix>div+div{flex:1}.cvMix .between{gap:9px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.cvMix .between span{flex:1}.cvMix .between small{width:54px;text-align:right}
+.cvBar{display:grid;grid-template-columns:minmax(92px,1fr) minmax(40px,1fr) auto minmax(112px,auto);align-items:center;gap:12px;font-size:13px;padding:11px 0;border-bottom:1px solid var(--line)}
+.cvBar small{text-align:right}.cvTrack{height:8px;background:var(--soft);border-radius:8px;overflow:hidden}.cvTrack i{display:block;height:100%;border-radius:8px}
+.cvStar{font-size:21px;color:var(--muted);padding:3px;line-height:1.1}.cvStar:hover,.cvStar[aria-pressed=true]{color:var(--gold)}
+.cvFirm,.cvChips,.cvChips>div,.cvTools{display:flex;gap:9px;align-items:center}
+.cvFirm{min-width:138px}.cvChips,.cvTools{flex-wrap:wrap;max-width:100%}.cvChips>div{border-radius:22px;border:1px solid var(--line);padding:4px 14px 4px 8px;font-size:13px;background:var(--panel);max-width:100%;overflow-wrap:anywhere}
+.cvSort:hover{color:var(--accent)}.cvTools input,.cvTools select{max-width:100%;padding-block:6px;min-height:36px;font-size:13px}
+.cvPickerList{display:grid;max-height:53vh;overflow-y:auto;margin-top:12px}
+.cvPickRow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;width:100%;padding:12px;border-bottom:1px solid var(--line);font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.cvPickRow:hover,.cvPickRow[aria-pressed=true]{background:var(--tint)}
+.cvPickRow span{font-size:20px;color:var(--muted)}.cvPickRow[aria-pressed=true] span{color:var(--gold)}
+.cvPickerTop,.cvFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cvPickerTop input{flex:1;min-width:120px}.cvFoot{margin-top:14px}.cvFoot .action{color:var(--accent);background:var(--tint)}
+.cvChooser{display:flex;align-items:center;gap:10px;max-width:100%;flex-wrap:wrap}.cvChooser .more{font-size:13px}
+.cvHelp{color:var(--muted);font-size:12px;line-height:1.55;margin-bottom:8px}
+.cvBack{margin:0 0 14px}
+.cvPager{display:flex;gap:14px;align-items:center;justify-content:end;font-size:13px;margin:12px 0}
+.cvPager button:disabled{opacity:.42;cursor:default}
+.faDetail .cmKpi>div:empty,.faDetail .cmKpi>div:has(b:empty){display:none}
+.cvKpi[aria-pressed=true]{border-color:var(--accent);background:var(--tint)}
+@media(max-width:690px){.faCards:has(.cvKpi)>.cvKpi:nth-child(odd):last-child{grid-column:1/-1}}
+.faColumn small{font-size:11px}
+.faColumn:hover,.faColumn[aria-pressed=true]{background:var(--tint)}.faColumn[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent)}
+.cvScroll .faColumn{min-width:44px}.cvScroll{scrollbar-color:var(--muted) var(--soft)}
+.dialog:has(.cvTools,.faDetail){width:min(820px,94vw)}
+.dialog .faDetail .trendWidget .canvas{height:175px}.dialog .faDetail .sheet{max-height:40vh}
+.faDetail .faMini{width:78px}.faDetail .sheet td:first-child{white-space:normal}
+.faDetail .faCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.faDetail .cmKpi{padding:13px;gap:8px}.faDetail .cmKpi strong{font-size:clamp(15px,1.2vw,21px)}
+.faDetail h3{margin:18px 0 8px}.faDetail .faSignal{cursor:default}
+.faDetail .faSignal:hover{background:transparent}
+@media(max-width:690px){.cvBar{grid-template-columns:1fr 1fr}.cvBar small{text-align:right}.cvMix{flex-wrap:wrap}.cvMix>div+div{min-width:min(100%,210px)}.faDetail .faCards{grid-template-columns:1fr}.cvTools input,.cvTools select{width:100%}.faHead .cvTools{width:100%}.cvFirm{min-width:105px}.cvFirm .more{font-size:12px}}
+/* Keep financial and competitor charts on the Overview card and plot grid. */
+.trendGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);min-width:0}
+.trendWidget{min-width:0}.trendWidget .canvas{position:relative;height:clamp(210px,14vw,295px);margin-top:16px}
+.trendWidget .legend,.trendPeers .legend,.faPanel .legend{font-size:12px;color:var(--muted);gap:8px 14px}
+.trendWidget .legend b{color:var(--ink)}.trendWidget .segments button{font-size:12px;padding:5px 10px}
+.plot .hit[data-a]{cursor:pointer}.plot .hit[data-a]:focus-visible{stroke:var(--accent)}
+.trendGrid .faPanel:has(.faSignal){max-height:430px;overflow:auto}
+.trendSide .quick{grid-template-columns:minmax(0,1fr) minmax(64px,23%) minmax(88px,27%)}
+.trendSide .quick .trendDelta{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.trendPeers .cvMix{margin:4px 0 15px;gap:16px;flex-wrap:wrap}
+.trendPeers .cvRing{width:clamp(112px,9vw,184px);margin:auto}
+.trendPeers .cvMix>div+div{min-width:min(100%,165px)}
+.trendPeers .cvMix .between{gap:5px;font-size:13px}.trendPeers .faNote{margin:6px 0 0}
+.trendPeers .quick small{overflow-wrap:anywhere}
+.C .trendFeature .faHead{margin:0}.trendFeature .faScroll{width:100%;margin-top:8px}
+.trendFeature .faAxis,.trendFeature .faHistogram{background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 25%)}
+.faColumn i,.cvTrack i,.faRank i{box-shadow:inset 0 1px 0 #ffffff35;border-radius:3px;mask-image:linear-gradient(to bottom,#000,#0009)}
+.faColumn{gap:9px}.faColumn>b{font-size:14px}.faColumn>div{border:0}.faHistogram{padding-top:12px}
+@media(min-width:821px){.C .trendCards:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){.C .trendCards:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.C .trendCards .cvKpi .pair{font-size:12px;font-weight:600;white-space:normal}
+@media(min-width:1051px) and (max-width:1370px){.trendPeers .cvRing{width:94px}.trendSide .quick b{font-size:13px}.trendSide .quick .trendDelta{font-size:12px}}
+@media(max-width:1230px){.trendGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.trendGrid>.faPanel:last-child{grid-column:1/-1}}
+@media(max-width:820px){.trendGrid{grid-template-columns:100%}.C .trendCards:has(>.cvKpi:nth-child(3):last-child){grid-template-columns:100%}}
+@media(max-width:480px){.trendSide .quick{grid-template-columns:1fr 64px 78px}.trendSide .quick .trendDelta{font-size:11px}.trendSide .quick b{font-size:13px}.trendWidget .canvas{height:190px}}
+
 </style></head>
 <body data-v="C" data-theme="dark"><header class="lab" id="lab"></header><main id="root"></main><footer id="foot"></footer><dialog class="dialog" id="dlg"></dialog>
 <input id="folder" type="file" webkitdirectory multiple hidden><div id="feedback" role="status" hidden></div><div id="tip" hidden></div><script>
@@ -1037,7 +1161,7 @@ const uiStrings=[
 ["Динамика за выбранные годы","Trend over selected years"],
 ["Период","Period"],
 ["Дата выгрузки","Report date"],
-["Что нового в 1.22.5","What’s new in 1.22.5"],
+["Что нового в 1.24","What’s new in 1.24"],
 ["Выбрать папку","Open folder"],
 ["Выбрать папку с отчётами CSV","Choose a CSV report folder"],
 ["Обновить данные из папки «","Refresh data from “"],
@@ -1991,7 +2115,7 @@ function spark(arr,clr='var(--accent)'){
 }
 function modal(title,body,close=true){
  const dlg=$('dlg');dlg.innerHTML=periodHTML('<div class="heading"><h2 id="modalHeading">'+title+'</h2>'+(close?cmd('close','',icon('close'),'close',('aria-label="'+uiText(3)+'"')):'')+'</div>'+body);
- dlg.setAttribute('aria-labelledby','modalHeading');if(!dlg.open)dlg.showModal();dlg.scrollTop=0
+ dlg.setAttribute('aria-labelledby','modalHeading');if(!dlg.open)dlg.showModal();dlg.scrollTop=0;drawTrends(dlg)
 }
 const themeKey='CapMetrics.Share.Fintech.Graphite.theme.v1';
 let theme='dark';
@@ -2118,7 +2242,7 @@ function decode(bytes){
  return /[a-z][À-ÿ]|[À-ÿ][a-z]/i.test(west)?west:ru
 }
 const wanted=n=>/^(Corporations|.+ (Balance Sheet|Income Statement|Cash Flow Statement)) \d{4}-(?:0[1-9]|1[0-2])-01\.csv$/i.test(n);
-// CapMetrics 1.22.5 · Import diagnostics and read-only reconciliation
+// CapMetrics 1.24 · Import diagnostics and read-only reconciliation
 const L22=tr21,auTypes=['balance','income','flow'],auNames={market:'Corporations',balance:'Balance Sheet',income:'Income Statement',flow:'Cash Flow Statement'};
 const auTabs=()=>[['aHome',L22('Сводка','Summary')],['aMap',L22('Полнота','Coverage')],['aPeriods',L22('Сверка периодов','Reconciliation')],['aDiff',L22('Расхождения','Discrepancies')],['aSource',L22('Источники','Sources')],['aLog',L22('Журнал','Log')]];
 let audit=null,auCache=null,auField='net',auIssue='',auFilter='all',auResult='all',auSearch='',auLogSearch='',auDiffSearch='',auPeriodSearch='',auMapType='all',auOffset=0,auFocus=null;
@@ -2210,7 +2334,7 @@ function auDownloadButton(failed=false){
 }
 function auImportText(batch){
  const clean=s=>String(s).replace(/[\r\n\t]+/g,' ');
- const lines=['CapMetrics 1.22.5 · '+L22('Журнал импорта','Import log'),batch.importedAt,
+ const lines=['CapMetrics 1.24 · '+L22('Журнал импорта','Import log'),batch.importedAt,
   batch.failure||L22('Загружено отчётов','Reports loaded')+' · '+batch.used,
   L22('Всего CSV','Total CSV files')+' · '+batch.total,
   L22('Пропущено с предупреждениями','Skipped with warnings')+' · '+batch.log.length,''];
@@ -2225,7 +2349,7 @@ function auDownloadImport(failed){
  if(!batch)return;
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob(['\uFEFF',auImportText(batch)],{type:'text/plain;charset=utf-8'}));
- a.download='CapMetrics-1.22.5-import-'+batch.importedAt.slice(0,19).replace(/:/g,'-')+'.txt';
+ a.download='CapMetrics-1.24-import-'+batch.importedAt.slice(0,19).replace(/:/g,'-')+'.txt';
  document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
@@ -2555,7 +2679,7 @@ function makeData(docs){
 
 let view,pages,bench,colors,metrics;
 localizedLabels(()=>{
-view='C',pages=[uiText(51),uiText(52),uiText(53),uiText(54),uiText(55),uiText(56),L22('Аудит','Audit')],bench=[uiText(57),uiText(58),uiText(59),uiText(60)],colors=['var(--accent)','var(--gold)','var(--up)','#fa8196','#35c9de','#a2c864'];
+view='C',pages=[uiText(51),uiText(52),uiText(53),uiText(54),uiText(55),uiText(56),L22('Аудит','Audit'),tr21('Анализ','Analysis')],bench=[uiText(57),uiText(58),uiText(59),uiText(60)],colors=['var(--accent)','var(--gold)','var(--up)','#fa8196','#35c9de','#a2c864'];
 metrics={c:uiText(61),p:uiText(62),r:uiText(63),op:uiText(64),other:uiText(65),before:uiText(25),tax:uiText(66),net:uiText(67),bank:uiText(68),ins:uiText(69),asset:uiText(70),growth:uiText(71),debt:uiText(72),e:uiText(73),h:uiText(11),free:uiText(74),leverage:uiText(75),liquid:uiText(76),roe:uiText(77),pb:uiText(78),pe:uiText(79),share:uiText(80),rank:uiText(81)};
 Object.assign(metrics,{shares:uiText(82),sharesDiff:uiText(83),paid:uiText(84),loans:uiText(36),issued:uiText(85),retained:uiText(86)});for(const [id,[title]] of Object.entries({...otherFields,...assets,...cashFields}))metrics[id]=title;A.forEach((f,i)=>metrics[D[i]]=(uiText(87)+' ')+assets[f][0]);Object.assign(metrics,{opMargin:uiText(88),netMargin:uiText(89),eps:uiText(90),dps:uiText(91),bvps:uiText(92)});
 });
@@ -2638,16 +2762,26 @@ function paintPlot(node,ss,gid,ctx={plot,mode,style,guide}){
  s.arr.forEach((v,i)=>{
  if(!good(v))return;
  let xx=X(i),yy=Y(v);
- if(isBar){if(display===3&&ss.length===1&&step>84)svg+='<text x="'+xx+'" y="'+(v>=0?Math.max(11,yy-6):Math.min(b+8,yy+13))+'" text-anchor="middle">'+signedAmount(v,key)+'</text>';svg+='<rect rx="2" x="'+(xx+(j-count/2)*bw)+'" y="'+Math.min(yy,Y(0))+'" width="'+bw*.91+'" height="'+Math.max(.7,Math.abs(Y(0)-yy))+'" fill="'+(display===3&&chart.ss.length===1?(v<0?'var(--down)':'var(--up)'):j||gid||page===3?s.color:'url(#seriesBlue)')+'"/>';return}
+ if(isBar){if(display===3&&ss.length===1&&step>84)svg+='<text x="'+xx+'" y="'+(v>=0?Math.max(11,yy-6):Math.min(b+8,yy+13))+'" text-anchor="middle">'+signedAmount(v,key)+'</text>';svg+='<rect rx="2" x="'+(xx+(j-count/2)*bw)+'" y="'+Math.min(yy,Y(0))+'" width="'+bw*.91+'" height="'+Math.max(.7,Math.abs(Y(0)-yy))+'" fill="'+(chart.gap?cvTone(-v):display===3&&chart.ss.length===1?(v<0?'var(--down)':'var(--up)'):j||gid||page===3?s.color:'url(#seriesBlue)')+'"/>';return}
  d+=(good(s.arr[i-1])?' L':' M')+xx+' '+yy;
  dots+='<circle cx="'+xx+'" cy="'+yy+'" r="'+(i===ns-1?4.7:step>14?3:1.6)+'" fill="'+s.color+'" stroke="var(--panel)" stroke-width="1"/>'
  });
  if(!isBar&&d){
- if(display!==3&&!j&&!gid&&ns>1&&s.arr.every(good)&&lo>=0)svg+='<path d="'+d+' L'+r+' '+b+' L'+l+' '+b+'Z" fill="url(#wash)"/>';
+ if(chart.action&&!j&&!gid&&display===0&&ns>1){
+   // Close each contiguous line separately so missing reports stay visible as gaps.
+   const floor=Y(Math.max(lo,Math.min(hi,0)));
+   let run='';
+   s.arr.forEach((v,i)=>{
+    if(!good(v))return;
+    run+=run?' L':'M'+X(i)+' '+floor+' L';
+    run+=X(i)+' '+Y(v);
+    if(!good(s.arr[i+1])){svg+='<path d="'+run+' L'+X(i)+' '+floor+'Z" fill="url(#wash)"/>';run=''}
+   })
+ }else if(display!==3&&!j&&!gid&&ns>1&&s.arr.every(good)&&lo>=0)svg+='<path d="'+d+' L'+r+' '+b+' L'+l+' '+b+'Z" fill="url(#wash)"/>';
  svg+='<path fill="none" stroke="'+s.color+'" stroke-width="'+(gid?2.7:j?2:2.8)+'" stroke-linejoin="round" d="'+d+'"/>'+dots
  }
  });
- ts.forEach((v,i)=>{let x=Math.max(l-9,X(i)-step/2);svg+='<rect tabindex="0" aria-label="'+E(v+' '+ss.map(s=>s.label+' '+show(s.arr[i],key,true)).join(' '))+'" class="hit" data-i="'+i+'" x="'+x+'" y="0" width="'+(Math.min(r+10,X(i)+step/2)-x)+'" height="'+b+'"/>'});
+ ts.forEach((v,i)=>{let x=Math.max(l-9,X(i)-step/2);svg+='<rect '+(chart.action?'role="button" data-a="'+chart.action+'" data-v="'+v+'" ':'')+'tabindex="0" aria-label="'+E(v+' '+ss.map(s=>s.label+' '+show(s.arr[i],key,true)).join(' '))+'" class="hit" data-i="'+i+'" x="'+x+'" y="0" width="'+(Math.min(r+10,X(i)+step/2)-x)+'" height="'+b+'"/>'});
  node.innerHTML=periodHTML((svg+'</svg>').replaceAll('wash','wash'+gid).replaceAll('seriesBlue','seriesBlue'+gid))
 }
 const dot=color=>'<i class="dot" style="background:'+color+'"></i>',hint=(x,f)=>'title="'+E(show(x,f,true))+'"';
@@ -2680,7 +2814,7 @@ function startScreen(brand,misc){
  const actions=(directory?cmd('refresh','',icon('refresh')+uiText(108),'action cmLoad'):'')+cmd('folder','',icon('folder')+uiText(103),directory?'action':'action cmLoad');
  $('root').className='C';
  $('root').innerHTML='<section class="cmWelcome panel"><div class="cmIntro"><span class="over">CAPITALISM LAB · CSV</span><h1>'+title+'</h1><p>'+intro+'</p>'+(directory?'<b>'+E(directory.name)+'</b>':'')+'<div class="row">'+actions+'</div><small>'+t('Файлы читаются на этом устройстве. Встроенных игровых данных нет.','Your files are read locally. No game data is bundled.')+'</small></div><div class="cmFiles"><h2>'+t('Какие файлы нужны','Report files')+'</h2>'+rows+'<small>'+t('Формат имени файла','Filename format')+'<br><code>Corporations YYYY-MM-01.csv</code></small></div></section>';
- $('foot').innerHTML='<span>CapMetrics · 1.22.5</span>'+projectLink(false,true)+cmd('help','',uiText(114),'more');
+ $('foot').innerHTML='<span>CapMetrics · 1.24</span>'+projectLink(false,true)+cmd('help','',uiText(114),'more');
 }
 function unloadReports(){
  auReset();ledger.clear();timeline=[];grain=nativeStep=12;labelUpdates.forEach(fn=>fn());external=false;setDirectory(null);importSummary=null;notice='';src='';
@@ -2690,8 +2824,9 @@ function unloadReports(){
 
 function toolbar(){
  document.body.dataset.theme=theme;
- const brand='<div class="brand"><i>'+icon('logo')+'</i><span>CapMetrics</span>'+cmd('version','','1.22.5','version',('title="'+uiText(102)+'"'))+'</div>';
- const nav='<nav>'+pages.map((p,i)=>cmd('page',i,p,i===page?'active':'')).join('')+'</nav>';
+ const brand='<div class="brand"><i>'+icon('logo')+'</i><span>CapMetrics</span>'+cmd('version','','1.24','version',('title="'+uiText(102)+'"'))+'</div>';
+ // Display Analysis after Overview while keeping page IDs stable for internal links.
+ const nav='<nav>'+[0,7,1,2,3,4,5,6].map(i=>cmd('page',i,pages[i],i===page?'active':'')).join('')+'</nav>';
  const pick=cmd('folder','',icon('folder')+('<span>'+uiText(103)+'</span>'),'action pickFolder',('title="'+uiText(104)+'" aria-label="'+uiText(104)+'"'));
  const label=directory?uiText(105)+directory.name+(english?'”':'»'):external?uiText(106):uiText(107);
  const refresh=cmd('refresh','',icon('refresh')+('<span>'+uiText(108)+'</span>'),'action refreshFolder','title="'+E(label)+'" aria-label="'+E(label)+'"');
@@ -2732,7 +2867,7 @@ function pickYear(t){
  others=others.map(n=>get(n)?.n).filter(n=>n&&n!==main);
  if(mode===1&&page<2&&!(val(main,k,start())>0))mode=0
 }
-// В хранилище браузера остаётся только ссылка на папку, без содержимого CSV.
+// Folder references and watchlist names are browser-local. No CSV contents are persisted.
 let directory=null,external=false,busy=false,fallbackRefresh=false,folderRevision=0,feedbackTimer;
 const canPickDirectory=()=>typeof window.showDirectoryPicker==='function'&&window.isSecureContext;
 function lastDirectory(value){
@@ -2833,6 +2968,7 @@ async function loadReports(handle,files,refresh){
   const data=makeData(docs);
   const prior=y,oldCompany=main,oldSpan=span;
   readLedger(data,label+' · CSV',refresh);
+  await cvLoad(handle,label,refresh);
   const meta={...batch,markets:new Set(docs.filter(d=>d.type==='market').map(d=>auStamp(d.date)))};delete meta.docs;if(!refresh)auReset(meta);else{audit=meta;auCache=null;auOffset=0;auFocus=null;auIssue=''}
   external=true;setDirectory(handle);
   const when=new Date().toLocaleTimeString(locale(),{hour12:false});
@@ -2845,14 +2981,14 @@ async function loadReports(handle,files,refresh){
  finally{busy=false;dlg.removeEventListener('cancel',prevent)}
 }
 
-function tooltip(e){const fp=e.target.closest('[data-fcp]');if(fp)return fcTip(fp,e);
+function tooltip(e){const fa=e.target.closest('[data-fa]');if(fa)return faTip(fa,e);const fp=e.target.closest('[data-fcp]');if(fp)return fcTip(fp,e);
  const hr=e.target.closest('[data-rk-year]');if(hr&&rk)return rkTip(hr,e);
  const indexPoint=e.target.closest('[data-ix-t]');if(indexPoint&&ixChart)return ixTip(indexPoint,e);
  const cmp=e.target.closest('[data-cmp-index],[data-cmp-year]');if(cmp&&cmpData)return cmpTip(cmp,e);
  const point=e.target.closest('[data-point]');if(point)return pointTip(point,e);
  const h=e.target.closest('[data-i]'),tip=$('tip');if(!h||!plot){tip.hidden=true;return}
  const i=+h.dataset.i,{ss,key,ts}=plot;
- tip.innerHTML='<b>'+time(ts[i])+'</b>'+ss.map(s=>'<div class="between"><span>'+dot(s.color)+' '+E(s.label)+'</span><b>'+(mode===3?signedAmount(s.arr[i],key,true):show(s.arr[i],key,true))+'</b></div>'+((unit(k)==='USD'||mix())&&mode!==3?tipYear(s,mix()?'net':k,ts[i]):'')).join('');
+ tip.innerHTML='<b>'+time(ts[i])+'</b>'+ss.map(s=>'<div class="between"><span>'+dot(s.color)+' '+E(s.label)+'</span><b>'+(mode===3?signedAmount(s.arr[i],key,true):show(s.arr[i],key,true))+'</b></div>'+((unit(plot.field??k)==='USD'||mix())&&mode!==3?tipYear(s,plot.field??k,ts[i]):'')).join('');
  positionTip(h,e)
 }
 function positionTip(h,e){
@@ -2861,22 +2997,673 @@ function positionTip(h,e){
  tip.style.top=Math.max(5,Math.min(innerHeight-tip.offsetHeight-8,z+12))+'px'
 }
 document.addEventListener('pointermove',tooltip);document.addEventListener('focusin',tooltip);
-document.addEventListener('pointerout',e=>{if(e.target.closest('[data-i],[data-point]'))$('tip').hidden=true});
+document.addEventListener('pointerout',e=>{if(e.target.closest('[data-i],[data-point],[data-fa]'))$('tip').hidden=true});
 window.addEventListener('scroll',()=>{$('tip').hidden=true;focusMarket(null);clearIx();rkClear()});
 window.addEventListener('resize',draw);
 
+
+
+// CapMetrics 1.23 · Financial analysis
+function faTabs(){
+ const l=tr21;
+ return [['fin',l('Сводка','Summary')],['drivers',l('Прибыль','Profit')],['costs',l('Расходы','Expenses')],['capital',l('Активы','Assets')],['funds',l('Денежные потоки','Cash flow')],['multiples',l('Коэффициенты','Ratios')],['alerts',l('Сигналы','Signals')]]
+}
+let faBase='prev',faFocus='net',faExpense='cost',faFilter='all',faPeer='',faRatio='opMargin';
+const faAdd=(...vs)=>vs.length&&vs.every(good)?vs.reduce((s,v)=>s+v,0):null;
+const faNeg=v=>good(v)?-v:null;
+const faQuot=(v,b,m=1)=>good(v)&&good(b)&&b>0?v/b*m:null;
+const faAvg=(a,b)=>a>0&&b>0?(a+b)/2:null;
+const faRatioKeys=['opMargin','netMargin','roa','roe','current','quick','cashRatio','dte','dta','turn','inventoryTurn','quality','pe','pb','ps'];
+const faPct=['opMargin','netMargin','roa','roe','dte','dta','costShare','equityShare'];
+const faItems={
+ cogs:['Себестоимость продаж','Cost of goods sold',/^(?:cost of (?:goods sold|sales|products sold)|cost of goods)$/],
+ salary:['Зарплаты','Salaries',/^(?:salaries(?: and wages| & wages| expenses?)?|wages|salary expenses?)$/],
+ overheadRent:['Накладные расходы и аренда','Operating overhead and rent',/^operating overhead (?:and|&) rent$/],
+ adPR:['Реклама и PR','Advertising and PR',/^advertising (?:and|&) pr expenses?$/],
+ trainingEquipment:['Обучение и оборудование','Training and equipment',/^training (?:and|&) equipment$/],
+ serverCost:['Затраты на серверы','Data server cost',/^data server costs?$/],
+ donations:['Пожертвования','Donations',/^donations?$/],
+ ads:['Реклама','Advertising',/^(?:advertising|advertising (?:expenses?|costs?)|advertisement expenses?)$/],
+ research:['Исследования и разработки','Research and development',/^(?:r&d|research (?:and|&) development|r & d)(?: (?:expenses?|costs?))?$/],
+ admin:['Административные расходы','Administrative expenses',/^(?:administrative|administration|general and administrative|general & administrative) expenses?$/],
+ freight:['Транспорт','Freight',/^(?:freight|transportation)(?: (?:costs?|expenses?|charges?))?$/],
+ rent:['Аренда','Rent',/^(?:rent|rental expenses?|rent expenses?)$/],
+ maintenance:['Содержание','Maintenance',/^(?:maintenance|maintenance (?:costs?|expenses?))$/],
+ depreciation:['Амортизация','Depreciation',/^depreciation(?: expenses?)?$/],
+ training:['Обучение','Training',/^training(?: (?:costs?|expenses?))?$/],
+ selling:['Расходы на сбыт','Selling expenses',/^selling expenses?$/],
+ general:['Общие расходы','General expenses',/^general expenses?$/],
+ writeoff:['Списания','Write-offs',/^write[- ]offs?$/]
+};
+function faRaw(doc,re,col){
+ if(!doc)return null;
+ const matches=doc.rows.filter(row=>re.test(norm(row[0])));
+ if(matches.length!==1)return null;
+ const row=matches[0],i=col?doc.head.findIndex(s=>norm(s).startsWith(col)):1;
+ const amount=num(row[i]);
+ return good(amount)?{amount,row:row[0],column:doc.head[i],file:doc.name}:null
+}
+function faCost(n,t,f){
+ const end=stampOf(t),begin=end-grain,re=f==='cost'?/^operating expenses$/:faItems[f][2],raw=(s,c)=>faRaw(snapshot(s,n)?.docs?.income,re,c);
+ for(const col of ['year-to-date','lifetime']){
+  const last=raw(end,col),first=col==='year-to-date'&&begin%12===0?null:raw(begin,col);
+  if(!last||(!first&&(col==='lifetime'||begin%12!==0)))continue;
+  if(first&&norm(first.row)!==norm(last.row))continue;
+  const signed=last.amount-(first?.amount??0);
+  return {value:signed,signed,sources:first?[last,first]:[last]}
+ }
+ return {value:null,signed:null,sources:[]}
+}
+function faRow(n,t,full=true){
+ const s=stampOf(t),x=get(n,t)||{},p=get(n,t-1)||{},b=x.docs?.balance;
+ const balance=re=>faRaw(b,re)?.amount??null;
+ const ca=balance(/^(?:total )?current assets$/),cl=balance(/^(?:total )?current liabilities$/),quick=balance(/^(?:total )?quick assets$/);
+ const debt=faAdd(x.loans,x.issued),reportedCost=faCost(n,t,'cost').value,cost=reportedCost??faAdd(x.r,x.bank,x.ins,faNeg(x.op)),avg=faAvg(x.asset,p.asset);
+ const row={...x,t,ca,cl,qa:quick,reportedCost,debtFin:debt,core:faAdd(x.op,faNeg(x.bank),faNeg(x.ins)),cost,
+  costShare:faQuot(cost,x.r,100),equityShare:faQuot(x.e,x.asset,100),intExpense:faNeg(x.costInt),
+  capFlow:faAdd(x.fBiz,x.fLand,x.fTech),fcf:faAdd(x.cfOp,x.fBiz,x.fLand,x.fTech),cashGap:sub(x.cfOp,x.net),
+  roa:faQuot(x.net,avg,100),dte:faQuot(debt,x.e,100),dta:faQuot(debt,x.asset,100),
+  current:faQuot(ca,cl),quick:faQuot(quick,cl),cashRatio:faQuot(x.h,cl),turn:faQuot(x.r,avg),
+  quality:faQuot(x.cfOp,x.net),ps:faQuot(x.c,trailing(s,n,'r')),pe:faQuot(x.c,x.ttm),pb:faQuot(x.c,x.e)};
+ if(full){for(const f in faItems)row[f]=faCost(n,t,f).value}
+ else row.cogs=faCost(n,t,'cogs').value;
+ row.inventoryTurn=faQuot(row.cogs,faAvg(x.inv,p.inv));
+ return row
+}
+function faLabels(){
+ let l=tr21;
+ const names={...metrics,core:l('Операционная прибыль без банков и страхования','Operating profit excl. banking and insurance'),cost:l('Операционные расходы','Operating expenses'),costShare:l('Расходы / выручка','Expenses / revenue'),intExpense:l('Процентные расходы','Interest expense'),equityShare:l('Доля капитала','Equity ratio'),capFlow:l('Вложения и продажи активов','Net capital flows'),fcf:l('Свободный поток ≈','Free cash flow ≈'),cashGap:l('Опер. поток − прибыль','Operating cash − profit'),debtFin:l('Кредиты и облигации','Loans and bonds'),roa:'ROA',roe:'ROE',current:'Current Ratio',quick:'Quick Ratio',cashRatio:'Cash Ratio',dte:'Debt / Equity',dta:'Debt / Assets',turn:l('Оборачиваемость активов','Asset turnover'),inventoryTurn:l('Оборачиваемость запасов','Inventory turnover'),quality:l('Опер. поток / прибыль','Operating cash / profit'),pe:'P/E',pb:'P/B',ps:'P/S',netMargin:l('Чистая маржа (ROS)','Net margin (ROS)')};
+ for(const [f,v] of Object.entries(faItems))names[f]=v[english?1:0];
+ return names
+}
+function faFormula(f){
+ const l=tr21;
+ return ({
+ cost:l('Берём расходы из отчёта. Если строки нет, используем оценку по формуле «выручка + банковская и страховая прибыль − операционная прибыль».','Expenses come from the income statement. If unavailable, the estimate equals revenue plus banking and insurance profit less operating profit.'),
+ core:l('Операционная прибыль − банковская − страховая прибыль.','Operating profit less banking and insurance profit.'),
+ intExpense:l('Проценты по кредитам и облигациям с обратным знаком.','Loan and bond interest with the sign reversed.'),
+ fcf:l('Операционный поток плюс потоки по бизнес-активам, земле и технологиям с их знаками. Продажи включены, поэтому это оценка FCF.','Operating cash flow plus signed flows for business assets, land and technology. This FCF estimate includes asset sales.'),
+ capFlow:l('Сумма потоков по бизнес-активам, земле и технологиям.','Net cash flows for business assets, land and technology.'),
+ debtFin:l('Кредиты + выпущенные облигации.','Loans + bonds issued.'),
+ roa:l('Чистая прибыль / средние активы','Net profit / average assets'),roe:l('Чистая прибыль / средний капитал','Net profit / average equity'),
+ opMargin:l('Операционная прибыль / выручка','Operating profit / revenue'),netMargin:l('Чистая прибыль / выручка','Net profit / revenue'),
+ current:l('Оборотные активы / краткосрочные обязательства','Current assets / current liabilities'),
+ quick:l('Быстрореализуемые активы / краткосрочные обязательства','Quick assets / current liabilities'),
+ cashRatio:l('Деньги / краткосрочные обязательства','Cash / current liabilities'),
+ dte:l('Кредиты и облигации / капитал','Loans and bonds issued / equity'),dta:l('Кредиты и облигации / активы','Loans and bonds issued / assets'),
+ turn:l('Выручка / средние активы','Revenue / average assets'),inventoryTurn:l('Себестоимость продаж / средние запасы','Cost of goods sold / average inventory'),
+ quality:l('Операционный денежный поток / положительная чистая прибыль','Operating cash flow / positive net profit'),
+ pe:l('Капитализация / прибыль за 12 месяцев','Market cap / trailing 12-month profit'),pb:l('Капитализация / капитал','Market cap / equity'),ps:l('Капитализация / выручка за 12 месяцев','Market cap / trailing 12-month revenue'),
+ cashGap:l('Денежный поток от операций минус чистая прибыль.','Cash from operations less net profit.'),
+ costShare:l('Операционные расходы / выручка','Operating expenses / revenue'),equityShare:l('Капитал / активы','Equity / total assets')
+ })[f]||''
+}
+function faFmt(v,f,delta=false,exact=false){
+ if(!good(v))return '—';
+ return (delta&&v>0?'+':'')+(faPct.includes(f)?fmt(v,2)+(delta?tr21(' п.п.',' pp'):' %'):faRatioKeys.includes(f)?fmt(v,3)+'×':money(v,'',exact))
+}
+function faBridge(x,p,mode){
+ const l=tr21,d=f=>sub(x[f],p[f]),item=(f,v=d(f),label)=>({f,v,label});
+ let a,b,steps;
+ if(mode==='drivers'){
+  a=p.net;b=x.net;
+  steps=['r','cost','bank','ins'].every(f=>good(d(f)))?[item('r'),item('cost',faNeg(d('cost'))),item('bank'),item('ins')]:[item('op')];
+  steps.push(item('other'),item('tax',faNeg(d('tax'))))
+ }else if(mode==='capital'){
+  a=p.asset;b=x.asset;steps=A.map(f=>item(f))
+ }else if(mode==='funding'){
+  a=p.asset;b=x.asset;steps=[item('e'),item('debt')]
+ }else{
+  a=x.fOpen;b=x.fClose;steps=['cfOp','cfInv','cfFin'].map(f=>item(f,x[f]))
+ }
+ const missing=steps.some(z=>!good(z.v));steps=steps.filter(z=>good(z.v));
+ const residual=sub(sub(b,a),faAdd(...steps.map(z=>z.v)));
+ if(good(residual)&&Math.abs(residual)>1e-6)steps.push(item('',residual,missing?l('Нераскрытые статьи','Unreported items'):Math.abs(residual)<=1?l('Округление','Rounding'):l('Расхождение','Difference')));
+ return {a,b,steps,missing}
+}
+function faEvents(x,p,h){
+ const l=tr21,out=[],add=(kind,title,f,why)=>out.push({kind,title,f,why}),growth=f=>diff(x[f],p[f]);
+ const rate=f=>percent(growth(f)),compare=f=>faFmt(p[f],f)+' → '+faFmt(x[f],f);
+ if(x.net>0&&x.r>0&&growth('net')>0&&good(growth('r'))&&growth('net')>growth('r'))add(1,l('Прибыль растёт быстрее выручки','Profit is growing faster than revenue'),'net',rate('net')+' > '+rate('r'));
+ if(good(x.dta)&&good(p.dta)&&x.dta<p.dta)add(1,l('Доля долга в активах снизилась','Debt to assets fell'),'dta',compare('dta'));
+ const known=h.filter(v=>v.t<x.t&&good(v.opMargin));
+ if(known.length>=2&&x.opMargin>0&&known.every(v=>v.opMargin<x.opMargin))add(1,l('Рекорд операционной маржи в интервале','Highest operating margin in range'),'opMargin',faFmt(Math.max(...known.map(v=>v.opMargin)),'opMargin')+' → '+faFmt(x.opMargin,'opMargin'));
+ if(growth('cost')>0&&good(growth('r'))&&growth('cost')>growth('r'))add(0,l('Расходы растут быстрее выручки','Expenses are growing faster than revenue'),'cost',rate('cost')+' > '+rate('r'));
+ if(x.before>0&&x.other>x.before/2)add(0,l('Больше половины прибыли до налогов дают прочие доходы','Other profit exceeds half of pre-tax profit'),'other',faFmt(x.other,'other')+' / '+faFmt(x.before,'before'));
+ if(x.net>0&&x.cfOp<0)add(-1,l('Прибыль есть, но операции расходуют деньги','Profitable, but operations consume cash'),'cfOp',faFmt(x.net,'net')+' · '+faFmt(x.cfOp,'cfOp'));
+ let count=0;for(let i=h.length-1;i>=0&&h[i].net<0&&h[i].t===x.t-count;i--)count++;
+ if(count>=2)add(-1,l('Убыток несколько периодов подряд','Consecutive losses'),'net',count+' · '+time(x.t-count+1)+' → '+time(x.t));
+ if(good(growth('h'))&&growth('h')<=-20+1e-8)add(-1,l('Деньги сократились на 20% или больше','Cash fell by at least 20%'),'h',compare('h')+' · '+rate('h'));
+ return out
+}
+
+function faWaterfall(bridge,left,right,names){
+ const l=tr21,{a,b,steps,missing}=bridge;
+ if(!good(a)||!good(b)||!steps.length)return faNote(l('Для диаграммы нужны обе границы и данные по статьям.','The chart requires both endpoints and component data.'));
+ let total=a,rows=[{lo:0,hi:a,v:a,label:left,summary:true}];
+ for(const z of steps){
+  const lo=total;total+=z.v;
+  if(z.v!==0)rows.push({...z,label:z.label||names[z.f],lo,hi:total})
+ }
+ rows.push({lo:0,hi:b,v:b,label:right,summary:true});
+ const lo=Math.min(...rows.map(z=>z.hi),0),hi=Math.max(...rows.map(z=>z.hi),0),at=v=>13+74*(hi-v)/(hi-lo||1);
+ return '<div class="faScroll"><div class="faBridge" style="--n:'+rows.length+'">'+rows.map((z,i)=>{
+  const hue=z.summary?'var(--accent)':z.v<0?'var(--down)':'var(--up)',pos=at(z.hi),base=at(z.lo);
+  const title=E(z.label+' · '+faFmt(z.v,'',!z.summary,true));
+  return '<div class="faStep" tabindex="0" title="'+title+'"><div class="faAxis"><i style="top:'+at(0)+'%"></i>'+
+   (i<rows.length-1?'<u style="top:'+pos+'%"></u>':'')+'<span style="--tone:'+hue+';height:'+Math.abs(base-pos)+'%;top:'+Math.min(base,pos)+'%"></span><b style="color:'+hue+';top:'+Math.min(base,pos)+'%">'+faFmt(z.v,'',!z.summary)+'</b></div><small>'+E(z.label)+'</small></div>'
+ }).join('')+'</div></div>'+(missing?faNote(l('Часть статей недоступна. Остаток показан отдельно.','Some inputs are unavailable. Any remaining balance is shown separately.')):'')
+}
+const faNote=s=>'<p class="faNote">'+s+'</p>';
+const faPanel=(title,body,control='',featured=false)=>panel('<div class="heading faHead"><h2>'+title+'</h2>'+control+'</div>'+body,featured?'faPanel hero trendFeature':'faPanel');
+const faPair=(a,b)=>'<div class="faPair">'+a+b+'</div>';
+// Analysis and Competitors use the same plotting engine and units as Overview.
+const trendField=f=>faPct.includes(f)?'opMargin':faRatioKeys.includes(f)?'pb':f;
+const trendCards=(count,html)=>'<div class="cards overviewCards trendCards" style="--count:'+count+'">'+html+'</div>';
+function faLine(h,series,unitKey,action='faDate',gap=false){
+ if(!series.some(s=>s.values.some(good)))return faNote(tr21('Нет данных за этот период.','No data for this period.'));
+ const ss=series.map(({label,color,values})=>({label,color,arr:values}));
+ const legend=ss.map(s=>'<span>'+dot(s.color)+E(s.label)+' <b>'+faFmt(s.arr.at(-1),unitKey)+'</b></span>').join('');
+ const chart={ts:h.map(r=>r.t),ss,key:trendField(unitKey),action,unitKey,gap};
+ return '<div class="trendWidget"><div class="between"><div class="legend row">'+(gap?'':legend)+'</div>'+(gap?'':seg('trendStyle',[[0,uiText(231)],[1,uiText(232)]],0))+'</div><div class="canvas" data-trend="'+E(JSON.stringify(chart))+'"></div></div>'
+}
+function drawTrends(root){
+ root.querySelectorAll('[data-trend]').forEach((node,i)=>{
+  const chart=JSON.parse(node.dataset.trend),ss=chart.ss;
+  paintPlot(node,ss,root.id+'Trend'+i,{plot:chart,mode:0,style:chart.gap?1:+(node.dataset.style||0),guide:null});
+  node.querySelectorAll('[data-i]').forEach(hit=>{
+   const j=+hit.dataset.i;
+   delete hit.dataset.i;
+   const details=[time(chart.ts[j]),...ss.map(s=>s.label+' · '+faFmt(s.arr[j],chart.unitKey,false,true))];
+   hit.dataset.fa=JSON.stringify(details);
+   if(root===$('dlg')){
+    const title=document.createElementNS('http://www.w3.org/2000/svg','title');
+    title.textContent=details.join('\n');hit.append(title)
+   }
+  })
+ })
+}
+function faTip(el,e){
+ const [date,...values]=JSON.parse(el.dataset.fa);
+ $('tip').innerHTML='<b>'+E(date)+'</b>'+values.map(v=>{
+  const i=v.lastIndexOf(' · ');
+  return i<0?'<div>'+E(v)+'</div>':'<div class="between"><span>'+E(v.slice(0,i))+'</span><b>'+E(v.slice(i+3))+'</b></div>'
+ }).join('');
+ positionTip(el,e)
+}
+// Competitors · folder-specific starred companies, no CSV content stored.
+function cvTabs(){
+ const l=tr21;
+ return [['watch',l('Конкуренты','Competitors')],['stars',l('Избранное','Watchlist')],['feed',l('События','Events')],['race',l('Гонка компаний','Competitive race')]]
+}
+let cvStars=new Map(),cvKey='',cvSaved=true,cvScope='all',cvMetric='c',cvPeer='',cvRule='any',cvSearch='',cvEvent='any',cvEventName='',cvWhen='',cvOrder='c',cvAsc=false;
+const cvFields=['c','net','asset'],cvHas=n=>cvStars.has(norm(n)),cvDebt=x=>faAdd(x?.loans,x?.issued);
+let cvOffset=0,cvPageContext='';
+function cvReset(){
+ cvOffset=0;cvPageContext='';
+ cvScope='all';cvPeer=cvSearch=cvWhen=cvEventName='';cvRule=cvEvent='any';cvOrder=cvMetric='c';cvAsc=false
+}
+async function cvFolderId(handle,label){
+ // Directory handles distinguish even two identically named save folders.
+ if(handle?.isSameEntry)try{
+  const cache=await new Promise((ok,fail)=>{
+   const q=indexedDB.open('CapMetrics.watch.folders',1);
+   q.onupgradeneeded=()=>q.result.createObjectStore('dirs',{autoIncrement:true});
+   q.onsuccess=()=>ok(q.result);q.onerror=q.onblocked=()=>fail()
+  });
+  const request=q=>new Promise((ok,fail)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>fail()});
+  try{
+   const keys=await request(cache.transaction('dirs').objectStore('dirs').getAllKeys());
+   for(const id of keys){
+    const dir=await request(cache.transaction('dirs').objectStore('dirs').get(id));
+    if(dir.name===handle.name&&await handle.isSameEntry(dir))return 'dir.'+id
+   }
+   return 'dir.'+await request(cache.transaction('dirs','readwrite').objectStore('dirs').add(handle))
+  }finally{cache.close()}
+ }catch{}
+ // Folder uploads expose no absolute path. Use the earliest roster as an extra discriminator.
+ const seed=JSON.stringify([label,timeline[0],[...ledger.get(timeline[0]).keys()].sort()]);
+ let hash=2166136261;
+ for(let i=0;i<seed.length;i++)hash=Math.imul(hash^seed.charCodeAt(i),16777619);
+ return 'upload.'+(hash>>>0)
+}
+async function cvLoad(handle,label,refresh){
+ const key='CapMetrics.watch.v1.'+await cvFolderId(handle,label);
+ if(refresh&&cvKey===key)return;
+ cvReset();cvKey=key;cvStars=new Map();cvSaved=true;
+ try{
+  const saved=JSON.parse(localStorage.getItem(key)||'[]');
+  for(const name of saved)if(typeof name==='string'&&name)cvStars.set(norm(name),name)
+ }catch{cvSaved=false}
+}
+function cvToggle(n){
+ const id=norm(n);
+ if(cvHas(n))cvStars.delete(id);else cvStars.set(id,n);
+ try{localStorage.setItem(cvKey,JSON.stringify([...cvStars.values()]));cvSaved=true}catch{cvSaved=false}
+}
+function cvStar(n){
+ const on=cvHas(n),l=tr21,label=(on?l('Убрать из избранного','Unstar'):l('Добавить в избранное','Star'))+' · '+n;
+ return cmd('cvStar',n,on?'★':'☆','cvStar','aria-pressed="'+on+'" title="'+E(label)+'" aria-label="'+E(label)+'"')
+}
+function cvPickerRows(query=''){
+ const l=tr21,names=db.get(y).rows.filter(r=>norm(r.n)!==norm(main)&&norm(r.n).includes(norm(query)));
+ return names.sort((a,b)=>(a.rank??Infinity)-(b.rank??Infinity)||a.n.localeCompare(b.n)).map(r=>
+  cmd('cvPickStar',r.n,'<span>'+(cvHas(r.n)?'★':'☆')+'</span><b>'+E(r.n)+'</b><small>'+cvNum(r.rank)+' · '+money(r.c)+'</small>','cvPickRow','aria-pressed="'+cvHas(r.n)+'"')
+ ).join('')||faNote(l('Компании не найдены.','No companies found.'))
+}
+function cvManage(){
+ const l=tr21,label=l('Поиск компании','Search companies');
+ modal(l('Моё избранное','My watchlist'),'<div class="cvPickerTop"><input type="search" class="action" id="cvFind" placeholder="'+label+'" aria-label="'+label+'"><b id="cvTotal">★ '+cvStars.size+'</b></div>'+
+  faNote(l('Отметь несколько компаний. Справа указаны место и капитализация.','Select multiple companies. Rank and market cap appear on the right.'))+
+  '<div class="cvPickerList" id="cvDirectory">'+cvPickerRows()+'</div><div class="cvFoot">'+cmd('close','',l('Готово','Done'),'more')+cmd('cvShowStars','',l('Открыть избранное →','View watchlist →'),'action')+'</div>');
+ $('cvFind').focus()
+}
+function cvTypes(){
+ const l=tr21;
+ return {turn:[l('Выход из убытка','Back to profit'),'net',1],loss:[l('Переход в убыток','New loss'),'net',-1],fall:[l('Падение прибыли','Profit decline'),'net',-1],rise:[l('Рост прибыли от 20%','Profit up 20%+'),'net',1],borrow:[l('Рост долга','Debt increase'),'debtFin',-1],out:[l('Отток денег','Cash outflow'),'cf',-1],lead:[l('Новый лидер','New leader'),'c',0],pass:[l('Обогнали нас','Passed us'),'c',-1],win:[l('Мы обогнали','We passed'),'c',1]}
+}
+const cvTone=v=>v>0?'var(--up)':v<0?'var(--down)':'var(--muted)';
+const cvDelta=(v,reverse=false)=>'<b style="color:'+cvTone(reverse?-v:v)+'">'+faFmt(v,'',true)+'</b>';
+const cvNum=(v)=>good(v)?'#'+v:'—';
+const cvMove=v=>good(v)?'<b style="color:'+cvTone(v)+'">'+(v>0?'↑ '+v:v<0?'↓ '+(-v):'·')+'</b>':'';
+const cvMoney=(n,f,t)=>f==='debtFin'?cvDebt(get(n,t)):val(n,f,t);
+const cvGap=(n,f,t)=>sub(val(n,f,t),val(main,f,t));
+function cvRows(t){
+ return (db.get(t)?.rows||[]).filter(r=>norm(r.n)!==norm(main)).map(x=>{
+  const n=x.n,p=get(n,t-1),debtFin=cvDebt(x),oldDebt=cvDebt(p),rate=diff(x.net,p?.net);
+  const a=cvGap(n,cvMetric,t),b=cvGap(n,cvMetric,t-1);
+  return {n,c:x.c,net:x.net,asset:x.asset,cf:x.cf,rank:x.rank,move:sub(p?.rank,x.rank),debtFin,rate,
+   gain:sub(x.net,p?.net),borrow:sub(debtFin,oldDebt),gap:a,shift:sub(a,b),star:cvHas(n)?1:0}
+ })
+}
+function cvEvents(ts,starsOnly){
+ const out=[];
+ for(const t of ts){
+  const cur=db.get(t),prev=db.get(t-1);
+  if(!cur||!prev)continue;
+  const oldLeaders=prev.ranked.filter(x=>x.rank===1),oldNames=oldLeaders.map(x=>x.n).join(', ');
+  for(const x of cur.rows){
+   const n=x.n,self=norm(n)===norm(main),p=get(n,t-1);
+   if(!p||starsOnly&&!cvHas(n))continue;
+   const add=(code,detail='')=>out.push({n,t,code,detail});
+   if(x.rank===1&&good(p.rank)&&p.rank!==1&&oldLeaders.length&&oldLeaders.every(v=>good(val(v.n,'c',t))))add('lead',oldNames+' → '+cur.ranked.filter(v=>v.rank===1).map(v=>v.n).join(', '));
+   if(self)continue;
+   if(good(x.net)&&good(p.net)){
+    if(x.net>0&&p.net<0)add('turn');
+    else if(x.net<0&&p.net>=0)add('loss');
+    else if(x.net<p.net)add('fall');
+    else if(p.net>0&&x.net>=p.net*1.2)add('rise')
+   }
+   const debt=sub(cvDebt(x),cvDebt(p));
+   if(debt>0)add('borrow');
+   if(x.cf<0&&good(p.cf)&&p.cf>=0)add('out');
+   const a=cvGap(n,'c',t-1),b=cvGap(n,'c',t);
+   if(good(a)&&good(b)){
+    if(a<=0&&b>0)add('pass');else if(a>=0&&b<0)add('win')
+   }
+  }
+ }
+ return out.reverse()
+}
+function cvLabels(){
+ const l=tr21;
+ return {c:l('Капитализация','Market cap'),net:l('Чистая прибыль','Net profit'),asset:l('Активы','Assets'),cf:l('Чистый поток','Net cash flow'),debtFin:l('Долг','Debt'),rate:l('Рост прибыли','Profit growth'),gain:l('Δ прибыли','Profit change'),rank:l('Место','Rank'),move:l('Δ места','Rank change'),n:l('Компания','Company'),gap:l('Разрыв','Gap')}
+}
+function cvPicker(id,items,v,label){
+ return '<select id="'+id+'" aria-label="'+E(label)+'">'+items.map(([a,b])=>opt(a,b,v)).join('')+'</select>'
+}
+const cvFirm=n=>cmd('cvOpen',n,E(n)+' ↗','more faLink');
+const cvCompare=n=>cmd('cvPeer',n,E(n)+' ↗','more faLink');
+const cvNoData=()=>faNote(tr21('Недостаточно сопоставимых данных.','Not enough comparable data.'));
+function cvTrend(f,companies,note){
+ const names=cvLabels();
+ return hero({field:f,title:E(names[f]),action:'cvPoint',note,
+  picker:cvPicker('cvMetric',cvFields.map(k=>[k,names[k]]),f,tr21('Показатель','Metric')),
+  series:companies.map((label,i)=>({label,color:colors[i],fn:t=>val(label,f,t)}))})
+}
+function cvKpi(label,value,detail,arr=[],color='var(--accent)',action='',key=''){
+ const active=action==='cvType'?cvEvent===key:action==='cvMetric'?cvMetric===key:action==='cvQuick'?cvRule===key:null;
+ if(action)return cmd(action,key,'<span class="label">'+label+'</span><strong>'+value+'</strong><span class="pair"><span style="color:'+color+'">'+detail+'</span></span>'+spark(arr),'card cvKpi '+(active?'on':''),active===null?'':'aria-pressed="'+active+'"');
+ return '<div class="cmKpi faCard cvKpi"><small>'+label+'</small><strong>'+value+'</strong><div><b style="color:'+color+'">'+detail+'</b><span>'+spark(arr,color)+'</span></div></div>'
+}
+function cvRaceRows(list,sign){
+ // A shrinking gap only counts while both companies remain on the same side.
+ return list.filter(r=>good(r.gap)&&good(r.shift)&&sign*r.gap>0&&sign*r.shift<0)
+ .sort((a,b)=>Math.abs(b.shift)-Math.abs(a.shift)||Math.abs(a.gap)-Math.abs(b.gap))
+}
+function cvChase(list,sign){
+ const l=tr21,rows=cvRaceRows(list,sign).slice(0,5),max=Math.abs(rows[0]?.shift)||1;
+ if(!list.some(r=>good(r.shift)))return cvNoData();
+ if(!rows.length)return faNote(l('За этот период никто не сократил разрыв.','No one narrowed the gap this period.'));
+ return '<div class="cvHelp">'+cvLabels()[cvMetric]+' · '+l('сокращение отставания','gap narrowed')+' · '+time(y-1)+' → '+time(y)+'</div>'+rows.map(r=>'<div class="cvBar">'+cvCompare(r.n)+'<div class="cvTrack"><i style="width:'+100*Math.abs(r.shift)/max+'%;background:'+cvTone(sign)+'"></i></div><b>'+money(Math.abs(r.shift))+'</b><small>'+l('Разрыв','Gap')+' '+money(Math.abs(r.gap))+'</small></div>').join('')
+}
+function cvList(rows){
+ const l=tr21,names=cvLabels(),order=cvOrder,filtered=rows.filter(r=>norm(r.n).includes(norm(cvSearch))&&(
+  cvRule==='any'||cvRule==='profit'&&r.net>0||cvRule==='loss'&&r.net<0||cvRule==='fast'&&good(r.rate)&&r.rate>=20-1e-8||cvRule==='debt'&&r.debtFin>0||cvRule==='borrow'&&r.borrow>0||cvRule==='out'&&r.cf<0||cvRule==='up'&&r.move>0));
+ filtered.sort((a,b)=>{
+  const d=cvAsc?1:-1;
+  if(order==='n')return d*a.n.localeCompare(b.n);
+  if(good(a[order])!==good(b[order]))return good(a[order])?-1:1;
+  return d*(a[order]-b[order])||a.n.localeCompare(b.n)
+ });
+ const cols=['n','rank','move','c','net','rate','asset','debtFin','cf'];
+ const head=cols.map(f=>cmd('cvOrder',f,names[f]+(f===order?cvAsc?' ↑':' ↓':''),'cvSort')).concat([l('Динамика','Trend'),l('Разбор','Details')]);
+ const body=filtered.map(r=>tr(['<div class="cvFirm">'+cvStar(r.n)+cvCompare(r.n)+'</div>',cvNum(r.rank),cvMove(r.move)||'—',money(r.c),money(r.net),dtag(r.rate),money(r.asset),money(r.debtFin),money(r.cf),
+  '<div class="faMini" title="'+names[cvMetric]+'">'+spark(dates().map(t=>val(r.n,cvMetric,t)))+'</div>',cmd('cvOpen',r.n,l('Карточка ↗','Details ↗'),'more')])).join('');
+ return faNote(l('Показано','Showing')+' '+filtered.length+' / '+rows.length+' · '+l('Динамика','Trend')+' — '+names[cvMetric]+' · '+l('Рост прибыли считаем от положительной базы. Долг — кредиты и облигации.','Profit growth requires positive prior profit. Debt includes loans and bonds.'))+
+ (filtered.length?table(head,body):faNote(l('Нет совпадений. Измени фильтр или поиск.','No matches. Change the filter or search.')))
+}
+function cvTable(rows){
+ const l=tr21;
+ const filters=[['any',l('Все компании','All companies')],['profit',l('Прибыльные','Profitable')],['loss',l('Убыточные','Loss-making')],['fast',l('Рост прибыли ≥ 20%','Profit growth ≥ 20%')],['debt',l('Есть долг','With debt')],['borrow',l('Долг вырос','Debt increased')],['out',l('Отток денег','Cash outflow')],['up',l('Поднялись в рейтинге','Rank improved')]];
+ return '<div id="cvListPanel">'+faPanel(l('Компании','Companies'),'<div id="cvRows">'+cvList(rows)+'</div>',
+ '<div class="row cvTools"><input class="action" type="search" id="cvSearch" placeholder="'+l('Поиск компании','Search companies')+'" aria-label="'+l('Поиск компании','Search companies')+'" value="'+E(cvSearch)+'">'+cvPicker('cvRule',filters,cvRule,l('Фильтр','Filter'))+'</div>')+'</div>'
+}
+function cvMonitor(rows,ts){
+ const l=tr21,names=cvLabels(),f=cvMetric,watch=tab()==='stars',ahead=rows.filter(r=>r.gap>0).length,
+ fast=rows.filter(r=>good(r.rate)&&r.rate>=20-1e-8),red=rows.filter(r=>r.net<0),
+ rising=cvRaceRows(rows,-1);
+ const counts=ts.map(t=>{
+  const rr=rows.map(r=>get(r.n,t)).filter(Boolean),v=val(main,f,t);
+  const gaps=rr.map(r=>({gap:sub(r[f],v),shift:sub(sub(r[f],v),cvGap(r.n,f,t-1))}));
+  const rates=rr.map(r=>diff(r.net,val(r.n,'net',t-1)));
+  const hasNet=rr.some(r=>good(r.net));
+  return [hasNet?rr.filter(r=>r.net<0).length:null,gaps.some(r=>good(r.gap))?gaps.filter(r=>r.gap>0).length:null,
+   rates.some(good)?rates.filter(d=>d>=20-1e-8).length:null,hasNet?rr.filter(r=>r.net>0).length:null,
+   gaps.some(r=>good(r.shift))?cvRaceRows(gaps,-1).length:null]
+ });
+ const countIf=(key,n)=>rows.some(r=>good(r[key]))?n:'—';
+ const cards=cvKpi(l('В избранном','Watchlist'),cvStars.size,l('Управлять','Manage')+' ↗',[],'var(--gold)','cvManage')+
+ cvKpi(l('Впереди нас','Ahead of us'),countIf('gap',ahead),names[f],counts.map(a=>a[1]),'var(--accent)','cvSub','race')+
+ cvKpi(l('Прибыльные','Profitable'),countIf('net',rows.filter(r=>r.net>0).length),l('Чистая прибыль','Net profit'),counts.map(a=>a[3]),'var(--up)','cvQuick','profit')+
+ cvKpi(l('Рост прибыли ≥ 20%','Profit growth ≥ 20%'),countIf('rate',fast.length),l('К прошлому периоду','vs. previous period'),counts.map(a=>a[2]),'var(--up)','cvQuick','fast')+
+ cvKpi(l('Убыточные','Loss-making'),countIf('net',red.length),l('Чистый убыток','Net loss'),counts.map(a=>a[0]),'var(--down)','cvQuick','loss')+
+ cvKpi(l('Догоняют нас','Closing in on us'),countIf('shift',rising.length),rising[0]?E(rising[0].n)+' ↗':'—',counts.map(a=>a[4]),'var(--down)',rising.length?'cvPeer':'cvSub',rising[0]?.n||'race');
+ const top=rows.filter(r=>good(r[f])).sort((a,b)=>b[f]-a[f]).slice(0,4);
+ const line=cvTrend(f,[main,...top.map(r=>r.n)],l('Выбранная компания и до четырёх лидеров списка на конечную дату.','Selected company and up to four list leaders at the cutoff.'));
+ const dist=[[l('Прибыль','Profit'),rows.filter(r=>r.net>0).length,'var(--up)'],[l('Убыток','Loss'),red.length,'var(--down)'],[l('Ноль','Break-even'),rows.filter(r=>r.net===0).length,'var(--gold)'],[l('Нет данных','Missing'),rows.filter(r=>!good(r.net)).length,'var(--muted)']];
+ let sum=0;
+ const ring=dist.map(([,n,c])=>{const from=sum;sum+=n/rows.length*100;return c+' '+from+'% '+sum+'%'}).join(',');
+ const mix='<div class="cvMix"><div class="cvRing" style="background:conic-gradient('+ring+')"><div><strong>'+rows.length+'</strong><small>'+l('в списке','in list')+'</small></div></div><div>'+dist.map(([title,n,c])=>'<div class="between">'+dot(c)+'<span>'+title+'</span><b>'+n+'</b><small>'+fmt(100*n/rows.length,1)+'%</small></div>').join('')+'</div></div>';
+ const leaders=rows.filter(r=>good(r.gain)).sort((a,b)=>b.gain-a.gain);
+ const side=head(l('Финансовый результат','Profit breakdown'),time(y))+mix+
+  head(names[f],cmd('sub','race',l('Гонка ↗','Race ↗'),'more'))+
+  '<div class="quick legend"><span>'+l('Компания','Company')+'</span><span>'+uiText(292)+'</span><span>'+uiText(264)+' '+start()+'</span></div>'+
+  top.map(r=>cmd('cvPeer',r.n,'<span><small>'+E(r.n)+' ↗</small><b>'+money(r[f])+'</b></span>'+change(r[f],val(r.n,f,y-1),f)+change(r[f],val(r.n,f,start()),f),'quick')).join('')+
+  faNote(l('Лидер роста прибыли','Largest profit gain')+' · '+(leaders[0]?.gain>0?cvCompare(leaders[0].n)+' '+cvDelta(leaders[0].gain):'—'))+
+  faNote(l('Максимальное снижение','Largest decline')+' · '+(leaders.at(-1)?.gain<0?cvCompare(leaders.at(-1).n)+' '+cvDelta(leaders.at(-1).gain):'—'));
+ return trendCards(6,cards)+'<div class="layout">'+line+panel(side,'side trendPeers')+'</div>'+
+ (watch?cvTable(rows):'')+
+ faPair(faPanel(l('Кто нас догоняет','Closing in on us'),cvChase(rows,-1)),faPanel(l('Кого догоняем мы','We are catching up to'),cvChase(rows,1)))+
+ (!watch?cvTable(rows):'')
+}
+function cvRace(rows,ts){
+ const l=tr21,names=cvLabels(),f=cvMetric;
+ const peer=rows.find(r=>norm(r.n)===norm(cvPeer))||rows.filter(r=>good(r.gap)).sort((a,b)=>Math.abs(a.gap)-Math.abs(b.gap))[0]||rows[0];
+ cvPeer=peer.n;
+ const picker=cvPicker('cvPeer',rows.map(r=>[r.n,(cvHas(r.n)?'★ ':'')+r.n]),peer.n,l('Конкурент','Competitor'));
+ const cards=cvFields.map(key=>{
+  const path=ts.map(t=>cvGap(peer.n,key,t)),v=path.at(-1),d=sub(v,path.at(-2));
+  return cvKpi(names[key],faFmt(v,key,true),l('Сдвиг','Change')+' '+faFmt(d,key,true),path,cvTone(-d),'cvMetric',key)
+ }).join('');
+ const compare=cvTrend(f,[main,peer.n],l('Нажми на период для сравнения значений и разрыва.','Select a period to compare values and gaps.'));
+ const gapSeries=ts.map(t=>cvGap(peer.n,f,t)),gapNow=gapSeries.at(-1);
+ const byDistance=gapSeries.map((v,i)=>({v,t:ts[i]})).filter(r=>good(r.v)).sort((a,b)=>Math.abs(a.v)-Math.abs(b.v));
+ const summary=[[l('Начало интервала','Start of range'),{v:gapSeries[0],t:ts[0]}],[l('Минимальный разрыв','Smallest gap'),byDistance[0]],[l('Максимальный разрыв','Largest gap'),byDistance.at(-1)]];
+ const extremes=summary.map(([label,r])=>r&&good(r.v)?cmd('cvPoint',r.t,'<span>'+label+'</span><small>'+time(r.t)+'</small>'+cvDelta(r.v,true),'between'):'').join('');
+ const gap='<div class="between"><strong class="big" style="color:'+cvTone(-gapNow)+'">'+faFmt(gapNow,f,true)+'</strong><small>'+time(y)+'</small></div>'+
+  '<div class="legend row">'+dot('var(--up)')+l('Мы впереди','We lead')+dot('var(--down)')+l('Конкурент впереди','Rival leads')+'</div>'+
+  faLine(ts.map(t=>({t})),[{label:l('Разрыв','Gap'),color:colors[0],values:gapSeries}],f,'cvPoint',true)+'<div class="trendGapRows">'+extremes+'</div>';
+ const changes=ts.slice().reverse().map(t=>tr([cmd('cvPoint',t,time(t),'more'),money(val(main,f,t)),money(val(peer.n,f,t)),cvDelta(cvGap(peer.n,f,t),true),cvDelta(sub(cvGap(peer.n,f,t),cvGap(peer.n,f,t-1)),true),cvNum(val(main,'rank',t)),cvNum(val(peer.n,'rank',t))])).join('');
+ return '<div class="cmTop between faControls"><div class="row cvTools">'+cvStar(peer.n)+picker+cmd('cvOpen',peer.n,l('Карточка ↗','Details ↗'),'more')+'</div><small>'+l('Разрыв = конкурент − мы. Минус означает наше преимущество.','Gap = competitor − us. A negative gap means we lead.')+'</small></div>'+
+  trendCards(3,cards)+
+  '<div class="layout">'+compare+faPanel(l('Как менялся разрыв','Gap over time'),gapSeries.some(good)?gap:cvNoData())+'</div>'+
+ faPair(faPanel(l('Кто нас догоняет','Closing in on us'),cvChase(rows,-1)),faPanel(l('Кого догоняем мы','We are catching up to'),cvChase(rows,1)))+
+ faPanel(l('История гонки','Race history'),table([l('Период','Period'),E(main),E(peer.n),names.gap,'Δ',l('Наше место','Our rank'),l('Место конкурента','Rival rank')],changes))
+}
+function eventChart(ts,counts,labels,tones,action,selected){
+ const totals=counts.map(row=>faAdd(...row)),peak=Math.max(1,...totals);
+ const legend=labels.map((s,j)=>'<span>'+dot(tones[j])+E(s)+' <b>'+counts.reduce((sum,row)=>sum+row[j],0)+'</b></span>').join('');
+ const bars=ts.map((t,i)=>{
+  const details=[time(t),...labels.map((label,j)=>label+' · '+counts[i][j])];
+  const segments=counts[i].map((v,j)=>'<i style="height:'+v*188/peak+'px;background:'+tones[j]+'"></i>').join('');
+  return cmd(action,t,'<b>'+totals[i]+'</b><div>'+segments+'</div><small>'+periodName(stampOf(t),grain,true)+'</small>','faColumn',
+   (selected!==undefined?'aria-pressed="'+(selected===t)+'" ':'')+'aria-label="'+E(details.join(', '))+'" data-fa="'+E(JSON.stringify(details))+'"')
+ }).join('');
+ return '<div class="between"><div class="row"><strong class="big">'+totals.reduce((a,b)=>a+b,0)+'</strong><small>'+time(ts[0])+' — '+time(y)+'</small></div><div class="legend row">'+legend+'</div></div><div class="faScroll cvScroll"><div class="faHistogram">'+bars+'</div></div>'
+}
+function cvEventsView(ts){
+ const l=tr21,types=cvTypes(),log=cvEvents(ts,cvScope==='stars');
+ if(cvEventName&&!log.some(e=>e.n===cvEventName))cvEventName='';
+ const scoped=log.filter(e=>!cvEventName||norm(e.n)===norm(cvEventName));
+ const byType=scoped.filter(e=>cvEvent==='any'||e.code===cvEvent);
+ if(!ts.includes(cvWhen))cvWhen='';
+ const totals=new Map(ts.map(t=>[t,[0,0,0]]));
+ for(const e of byType)totals.get(e.t)[1-types[e.code][2]]++;
+ const hist=eventChart(ts,ts.map(t=>totals.get(t)),[l('Позитивные','Positive'),l('Лидерство','Leadership'),l('Риски','Risks')],['var(--up)','var(--accent)','var(--down)'],'cvWhen',cvWhen);
+ const filter=cvPicker('cvEvent',[['any',l('Все события','All events')],...Object.entries(types).map(([v,[s]])=>[v,s])],cvEvent,l('Тип события','Event type'));
+ const events=byType.filter(e=>!cvWhen||cvWhen===e.t);
+ const pageSize=60,context=JSON.stringify([grain,y,span,main,cvScope,cvEvent,cvEventName,cvWhen,events.length]);
+ if(context!==cvPageContext){cvPageContext=context;cvOffset=0}
+ const pager=events.length<=pageSize?'':'<div class="cvPager">'+(cvOffset+1)+'–'+Math.min(events.length,cvOffset+pageSize)+' / '+events.length+
+ cmd('cvOffset',cvOffset-pageSize,l('← Назад','← Back'),'more',cvOffset?'':'disabled')+
+ cmd('cvOffset',cvOffset+pageSize,l('Далее →','Next →'),'more',cvOffset+pageSize<events.length?'':'disabled')+'</div>';
+ const stats=['turn','fall','borrow','lead'].map(key=>{
+  const matches=scoped.filter(e=>e.code===key),c=types[key][2],byDate=new Map();
+  for(const e of matches)byDate.set(e.t,(byDate.get(e.t)||0)+1);
+  return cvKpi(types[key][0],matches.length,l('За интервал','In range'),ts.map(t=>byDate.get(t)||0),c?cvTone(c):'var(--accent)','cvType',key)
+ }).join('');
+ const lines=events.slice(cvOffset,cvOffset+pageSize).map(({t,n,code,detail})=>{
+  const [title,f,tone]=types[code],a=cvMoney(n,f,t-1),b=cvMoney(n,f,t);
+  const gap=['win','pass'].includes(code)?l('Разрыв','Gap')+' '+faFmt(cvGap(n,f,t-1),f,true)+' → '+faFmt(cvGap(n,f,t),f,true):detail;
+  return tr([cmd('cvDetails',JSON.stringify([n,t]),E(n)+' ↗','more faLink'),time(t),'<span style="color:'+(tone?cvTone(tone):'var(--accent)')+'">'+title+'</span>'+(gap?'<br><small>'+E(gap)+'</small>':''),cvLabels()[f],money(a),money(b),faFmt(sub(b,a),f,true)])
+ }).join('');
+ return trendCards(4,stats)+faPanel(l('События по периодам','Events by period'),hist+faNote(l('Нажми на столбец для отбора даты. Зелёный — позитивные события, синий — лидерство, красный — риски. Смена лидера и обгоны определяются по капитализации.','Select a bar to filter by period. Green indicates positive events, blue leadership, red risks. Leadership and overtakes use market cap.')),filter,true)+
+ faPanel((cvWhen?time(cvWhen):l('Лента событий','Event feed'))+' · '+events.length,pager+(lines?table([l('Компания','Company'),l('Период','Period'),l('Событие','Event'),l('Показатель','Metric'),l('Было','Before'),l('Стало','After'),'Δ'],lines):faNote(l('За выбранный период таких событий нет.','No matching events for this period.'))),
+ '<div class="row cvTools">'+(cvWhen?cmd('cvWhen','',l('Все даты ×','All dates ×'),'action'):'')+cvPicker('cvEventFirm',[['',l('Все компании','All companies')],...[...new Set(log.map(e=>e.n))].sort().map(n=>[n,n])],cvEventName,l('Компания','Company'))+'</div>')
+}
+function cvScopeRows(){
+ return cvRows(y).filter(r=>tab()==='stars'||cvScope==='stars'?cvHas(r.n):true)
+}
+function cvView(){
+ const l=tr21,ts=dates(),part=tab(),rows=cvScopeRows();
+ const manage=cmd('cvManage','',l('☆ Выбрать компании','☆ Select companies'),'more');
+ const selector='<div class="cvChooser">'+(part==='stars'?'':seg('cvScope',[['all',l('Все конкуренты','All competitors')],['stars','★ '+l('Избранное','Watchlist')+' · '+cvStars.size]],cvScope))+manage+'</div>';
+ const tools='<small>'+time(ts[0])+' — '+time(y)+'</small>';
+ const top='<div class="cmTop between faControls">'+selector+tools+'</div>';
+ const saved=part==='stars'?'<div class="cvChips">'+[...cvStars.values()].map(n=>'<div>'+cvStar(n)+(get(n)?cvFirm(n):E(n)+' · '+l('нет отчёта','no report'))+(norm(n)===norm(main)?'<small>'+l('Выбрана','Selected')+'</small>':'')+'</div>').join('')+'</div>'+faNote(l('Звёзды сохраняются в этом браузере для выбранной партии. Основная компания исключена из списка конкурентов.','Stars are saved for this game in this browser. The selected company is excluded from competitor totals.')):'';
+ const note=cvSaved?'':faNote(l('Хранилище браузера недоступно. Избранное действует до закрытия страницы.','Browser storage is unavailable. Stars are temporary.'));
+ if(part==='feed'&&(cvScope==='all'||cvStars.size))return top+note+cvEventsView(ts);
+ if(!rows.length)return top+note+faPanel(l('Список наблюдения','Watchlist'),saved+faNote(l('Здесь появятся показатели выбранных конкурентов. Добавь компании со звёздочкой.','Star companies to see their results here.'))+cmd('cvManage','',l('Выбрать компании →','Select companies →'),'more'));
+ return top+note+(saved?'<div>'+saved+'</div>':'')+(part==='race'?cvRace(rows,ts):cvMonitor(rows,ts))
+}
+function cvDetails(n,t){
+ const l=tr21,names=cvLabels(),fs=['c','net','asset','debtFin','cf'];
+ const body=fs.map(f=>{
+  const a=cvMoney(n,f,t-1),b=cvMoney(n,f,t);
+  return tr([names[f],money(a,'',true),money(b,'',true),cvDelta(sub(b,a),f==='debtFin'),money(cvMoney(main,f,t),'',true)])
+ }).join('');
+ const buttons=get(n)&&norm(main)!==norm(n)?cmd('cvPeer',n,l('Сравнить разрыв','Compare gaps'),'action')+cmd('cvAnalysis',n,l('Анализ компании ↗','Company analysis ↗'),'action'):'';
+ modal(E(n)+' · '+time(t),'<div class="row cvTools">'+cvStar(n)+buttons+'</div>'+faNote(l('Место по капитализации','Market cap rank')+' · '+cvNum(val(n,'rank',t-1))+' → '+cvNum(val(n,'rank',t)))+table([l('Показатель','Metric'),time(t-1),time(t),'Δ',E(main)],body))
+}
+function cvPoint(t){
+ const l=tr21,f=cvMetric;
+ const rows=cvScopeRows(),rivals=tab()==='race'?rows.filter(r=>r.n===cvPeer):rows.filter(r=>good(r[f])).sort((a,b)=>b[f]-a[f]).slice(0,4);
+ modal(cvLabels()[f]+' · '+time(t),table([l('Компания','Company'),l('Значение','Value'),l('Разрыв','Gap')],[{n:main},...rivals].map(({n})=>tr([cmd('cvDetails',JSON.stringify([n,t]),E(n)+' ↗','more'),money(val(n,f,t),'',true),cvDelta(cvGap(n,f,t),true)])).join(''))+faNote(l('Разрыв = конкурент − мы.','Gap = competitor − us.')))
+}
+function faSource(f,t,fromSignals=false){
+ const l=tr21,names=faLabels(),x=faRow(main,t),b=fromSignals||tab()==='alerts'?t-1:faBase==='first'?start():faBase==='year'?t-12/grain:t-1,p=faRow(main,b);
+ const h=dates().filter(v=>v<=t).map(t=>faRow(main,t,f in faItems));
+ const d=sub(x[f],p[f]),title=names[f]||f;
+ const cards='<div class="faCards">'+cvKpi(time(b),faFmt(p[f],f),'')+cvKpi(time(t),faFmt(x[f],f),'')+cvKpi(l('Изменение','Change'),faFmt(d,f,true),faPct.includes(f)?'':percent(diff(x[f],p[f])),[],cvTone(d))+'</div>';
+ const trend=faLine(h,[{label:title,color:colors[0],values:h.map(r=>r[f])}],f);
+ const inputs={cost:['r','bank','ins','op'],core:['op','bank','ins'],intExpense:['costInt'],capFlow:['fBiz','fLand','fTech'],fcf:['cfOp','fBiz','fLand','fTech'],debtFin:['loans','issued'],roa:['net','asset'],roe:['net','e'],opMargin:['op','r'],netMargin:['net','r'],dte:['loans','issued','e'],dta:['loans','issued','asset'],turn:['r','asset'],inventoryTurn:['cogs','inv'],quality:['cfOp','net'],pe:['c','ttm'],pb:['c','e'],ps:['c','rev12'],cashGap:['cfOp','net'],equityShare:['e','asset'],costShare:['cost','r'],current:['ca','cl'],quick:['qa','cl'],cashRatio:['h','cl'],
+ net:['op','other','tax'],op:['r','cost','bank','ins'],cfOp:['net','cashGap','cf'],h:['cfOp','cfInv','cfFin','cf'],asset:['e','debt'],cf:['cfOp','cfInv','cfFin']}[f]||[];
+ Object.assign(names,{ttm:l('Прибыль за 12 мес.','TTM profit'),rev12:l('Выручка за 12 мес.','TTM revenue'),ca:l('Оборотные активы','Current assets'),cl:l('Краткосрочные обязательства','Current liabilities'),qa:l('Быстрореализуемые активы','Quick assets')});
+ const value=(r,k)=>k==='rev12'?trailing(stampOf(r.t),main,'r'):r[k];
+ const rows=[f,...inputs].map(k=>tr([E(names[k]||k),faFmt(value(p,k),k,false,true),faFmt(value(x,k),k,false,true),faFmt(sub(value(x,k),value(p,k)),k,true)],k===f)).join('');
+ const back=fromSignals?cmd('faSignals',t,'← '+l('Сигналы','Signals')+' · '+time(t),'more cvBack'):'';
+ modal(E(title)+' · '+time(t),'<div class="faDetail">'+back+cards+trend+table([E(main),time(b),time(t),'Δ'],rows)+(faFormula(f)?faNote(faFormula(f)):'')+'</div>')
+}
+function faSignalPeriod(t,focus=''){
+ const l=tr21,labels=faLabels(),ts=dates().filter(v=>v<=t),h=ts.map(v=>faRow(main,v,false)),x=h.at(-1),p=h.at(-2)||faRow(main,t-1,false);
+ const events=faEvents(x,p,h).sort((a,b)=>Number(b.f===focus)-Number(a.f===focus));
+ const items=events.map(a=>'<div class="faSignal"><span style="color:'+(a.kind?cvTone(a.kind):'var(--gold)')+'">'+(a.kind>0?'↗':a.kind<0?'↓':'!')+'</span><div><b>'+E(a.title)+'</b><small>'+E(labels[a.f])+' · '+E(a.why)+'</small></div></div>').join('');
+ const fields=[...new Set([...events.map(a=>a.f),'r','cost','op','opMargin','net','netMargin','cfOp','cf','h','asset','debtFin','dta'])];
+ const rows=fields.map(f=>tr([faLink(f,t,labels[f]||f),faFmt(p[f],f),faFmt(x[f],f),faFmt(sub(x[f],p[f]),f,true),'<div class="faMini">'+spark(h.map(r=>r[f]))+'</div>'],events.some(a=>a.f===f))).join('');
+ const cards=[1,0,-1].map((k,i)=>cvKpi([l('Позитивные','Positive'),l('Внимание','Watch'),l('Риски','Risks')][i],'<span style="color:'+['var(--up)','var(--gold)','var(--down)'][i]+'">'+events.filter(a=>a.kind===k).length+'</span>','')).join('');
+ modal(l('Сигналы','Signals')+' · '+time(t),'<div class="faDetail" id="faSignalsDetail"><div class="faCards">'+cards+'</div>'+ (items||faNote(x.n?l('За этот период сигналов нет.','No signals for this period.'):l('Нет отчёта за период.','No report for this period.')))+'<h3>'+l('Показатели','Metrics')+' · '+E(main)+'</h3>'+table([l('Показатель','Metric'),time(t-1),time(t),'Δ',l('Динамика','Trend')],rows)+'</div>')
+}
+
+const faLink=(f,t,label)=>cmd('faSource',f+'|'+t,E(label)+' ↗','more faLink');
+function faPeriod(t){
+ const x=faRow(main,t),names=faLabels(),l=tr21;
+ modal(E(main)+' · '+time(t),table([l('Показатель','Metric'),time(t)],['r','cost','op','other','tax','net','asset','e','cfOp','cfInv','cfFin','fcf','cf','h'].map(f=>tr([faLink(f,t,names[f]),faFmt(x[f],f,false,true)])).join('')))
+}
+
+function faView(){
+ const l=tr21,names=faLabels(),part=tab(),ts=dates(),base=faBase==='first'?start():faBase==='year'?y-12/grain:y-1;
+ const h=ts.map(t=>faRow(main,t,part==='costs')),x=h.at(-1),p=h.find(v=>v.t===base)||faRow(main,base,part==='costs');
+ const delta=f=>sub(x[f],p[f]),title=f=>names[f]||f;
+ if(good(x.cost)&&!good(x.reportedCost))names.cost+=' ≈';
+ const choose=(id,fields,current,label)=>'<select id="'+id+'" aria-label="'+label+'">'+fields.map(f=>opt(f,title(f),current)).join('')+'</select>';
+ const line=(fs,rows=h)=>faLine(rows,fs.map((f,i)=>({label:title(f),color:colors[[0,2,1,3][i]],values:rows.map(r=>r[f])})),fs[0]);
+ const changes=(fs,first=p,second=x)=>fs.map(f=>tr([faLink(f,second.t,title(f)),faFmt(first[f],f),faFmt(second[f],f),faFmt(sub(second[f],first[f]),f,true),'<div class="faMini">'+spark(h.map(r=>r[f]))+'</div>'])).join('');
+ const rows=(fs,head=l('Статья','Item'))=>table([head,time(base),time(y),'Δ',l('Динамика','Trend')],changes(fs));
+ const mood=v=>v>0?'var(--up)':v<0?'var(--down)':'var(--muted)';
+ const byPeriod=new Map(h.map(r=>[r.t,r]));byPeriod.set(base,p);
+ const lookup=(t,f)=>{
+  if(!byPeriod.has(t))byPeriod.set(t,faRow(main,t,part==='costs'));
+  return byPeriod.get(t)[f]
+ };
+ const cards=fs=>trendCards(fs.length,fs.map(f=>{
+  const selected=part==='fin'?faFocus:part==='multiples'?faRatio:null;
+  const action=part==='fin'?'faFocus':part==='multiples'?'faRatio':'faSource';
+  const content='<span class="label">'+E(title(f))+'</span><strong>'+faFmt(x[f],f)+'</strong>'+dual(t=>lookup(t,f),trendField(f),base)+spark(h.map(r=>r[f]));
+  return cmd(action,selected?f:f+'|'+y,content,'card '+(selected===f?'on':''),'title="'+E(title(f)+' · '+faFmt(x[f],f,false,true)+' · Δ '+faFmt(delta(f),f,true))+'"')
+ }).join(''));
+ const trend=(f,picker,extra=[])=>hero({field:trendField(f),title:E(title(f)),action:'faDate',picker,
+  note:(faFormula(f)||'')+' '+faLink(f,y,l('Подробнее','Details')),
+  series:[{label:main,color:colors[0],fn:t=>lookup(t,f)},...extra]});
+ const basic=(part==='alerts'?'':'<div class="cmTop between faControls"><div class="row"><b>'+time(y)+'</b><small>'+l('База сравнения','Comparison base')+' · '+time(base)+'</small></div>'+seg('faBase',[['prev',l('Предыдущий период','Previous period')],['year',l('Год назад','Year ago')],['first',l('Начало интервала','Range start')]],faBase)+'</div>')+
+ (part!=='alerts'&&!p.n?faNote(l('На базовую дату отчёта компании нет. Разницы недоступны.','No report for the company on the baseline date. Changes are unavailable.')):'');
+ const ranks=(steps,empty=l('Изменений нет или данных недостаточно.','No changes or insufficient data.'))=>{
+  const list=steps.filter(s=>good(s.v)&&s.v!==0).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)),max=Math.abs(list[0]?.v)||1;
+  return list.map(({label,f,v})=>'<div class="faRank"><div class="between"><span>'+E(label||title(f))+'</span><b style="color:'+mood(v)+'">'+faFmt(v,'',true)+'</b></div><div><i style="background:'+mood(v)+';width:'+(Math.abs(v)/max*50)+'%;'+(v>0?'left':'right')+':50%"></i></div></div>').join('')||faNote(empty)
+ };
+ const waterfall=(key,label)=>{
+  const bridge=faBridge(x,p,key),d=sub(bridge.b,bridge.a);
+  const summary='<div class="between"><div class="row"><strong class="big">'+money(bridge.b)+'</strong><span class="usdBadge" style="color:'+mood(d)+'">Δ '+faFmt(d,'',true)+'</span>'+change(bridge.b,bridge.a,'net')+'</div><div class="legend row">'+dot('var(--accent)')+l('Итог','Total')+dot('var(--up)')+l('Рост','Increase')+dot('var(--down)')+l('Снижение','Decrease')+'</div></div>';
+  return faPanel(label,summary+faWaterfall(bridge,key==='funds'?l('Начало','Opening'):time(base),key==='funds'?l('Конец','Closing'):time(y),names),'<small>'+(key==='funds'?'':time(base)+' — ')+time(y)+'</small>',true)
+ };
+ const signal=(event,t)=>cmd('faEvent',event.f+'|'+t,'<span style="color:'+mood(event.kind)+'">'+(event.kind===1?'↗':event.kind===0?'!':'↓')+'</span><div><b>'+event.title+'</b><small>'+time(t)+' · '+E(title(event.f))+' · '+E(event.why)+'</small></div><i>↗</i>','faSignal');
+ const events=faEvents(x,h.at(-2)||faRow(main,y-1,false),h),empty=l('Нет сработавших условий по доступным данным.','No rules triggered for the available data.');
+ const profit=faBridge(x,p,'drivers'),pTitle=l('Что изменило чистую прибыль','What changed net profit');
+ if(part==='fin'){
+  const drivers=(!profit.missing&&good(profit.a)&&good(profit.b)?profit.steps:[]).filter(s=>s.f&&s.v).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)),best=drivers.find(s=>s.v>0),worst=drivers.find(s=>s.v<0);
+  const describe=(s,t)=>s?'<div class="faInsight"><small>'+t+'</small><b>'+E(title(s.f))+' <span style="color:'+mood(s.v)+'">'+faFmt(s.v,'',true)+'</span></b></div>':'';
+  const lead=good(delta('net'))?'<div class="faLead"><small>'+l('Изменение чистой прибыли','Change in net profit')+'</small><strong style="color:'+mood(delta('net'))+'">'+faFmt(delta('net'),'net',true)+'</strong></div>'+describe(best,l('Главный вклад в рост','Largest positive contribution'))+describe(worst,l('Главный вклад в снижение','Largest negative contribution')):faNote(l('Для разбора прибыли нужны два отчёта.','Two profit reports are needed.'));
+  const focus=['net','op','opMargin','cfOp','fcf','debtFin','r','h','asset','e','cost','tax','other','cf'];
+  const side=head(l('Финансовые показатели','Financial metrics'),cmd('sub','multiples',l('Коэффициенты ↗','Ratios ↗'),'more'))+
+   '<div class="quick legend"><span>'+uiText(271)+'</span><span>'+time(base)+'</span><span>Δ USD</span></div>'+
+   ['r','cost','op','other','tax','net','cfOp','fcf'].map(f=>cmd('faFocus',f,
+    '<span><small>'+E(title(f))+'</small><b>'+money(x[f])+'</b></span>'+change(x[f],p[f],f)+'<b class="trendDelta">'+faFmt(delta(f),f,true)+'</b>',
+    'quick '+(faFocus===f?'active':''))).join('')+cmd('sub','funds',l('Движение денег →','Cash flows →'),'more');
+  return basic+cards(focus.slice(0,6))+
+   '<div class="layout">'+trend(faFocus,choose('faFocus',focus,faFocus,l('Показатель','Metric')))+panel(side,'side trendSide')+'</div>'+
+   '<div class="trendGrid">'+faPanel(pTitle,'<div class="faInsights">'+lead+'</div>'+ranks(drivers.slice(0,4)),cmd('sub','drivers',l('Разобрать ↗','Explore ↗'),'more'))+
+    faPanel(l('Прибыль и денежный поток','Profit and cash flow'),line(['net','cfOp']))+
+    faPanel(l('Сигналы за период','Current signals'),(events.map(a=>signal(a,y)).join('')||faNote(empty)),cmd('sub','alerts',l('Все сигналы ↗','All signals ↗'),'more'))+'</div>'+
+   faPanel(l('Финансовые показатели','Financial metrics'),rows(['r','op','other','net','h','asset','e','cf','fcf']))
+ }
+ if(part==='drivers'){
+  return basic+cards(['r','cost','op','other','tax','net'])+waterfall('drivers',pTitle)+
+   faNote(faFormula('cost')+' '+l('Банковская и страховая прибыль уже входят в операционную. При неполной разбивке используем общий операционный результат.','Operating profit includes banking and insurance. If the breakdown is incomplete, the chart uses total operating profit.'))+
+   faPair(faPanel(l('Вклад в изменение прибыли','Contributions to profit change'),ranks(profit.steps)),faPanel(l('Рентабельность продаж','Profit margins'),line(['opMargin','netMargin'])))+
+   faPanel(l('От выручки к чистой прибыли','From revenue to net profit'),rows(['r','cost','core','bank','ins','op','other','before','tax','net']))+
+   faPanel(l('Состав прочей прибыли','Other profit breakdown'),rows(O))
+ }
+ if(part==='costs'){
+  const items=Object.keys(faItems).filter(f=>h.some(r=>good(r[f]))||good(p[f])),fs=['cost',...items,'intExpense','tax'];
+  const chosen=fs.includes(faExpense)?faExpense:'cost';
+  const note=l('Отдельные строки отчёта могут входить в общие суммы. Показываем величину каждой статьи без повторного суммирования.','Line items may overlap with totals. Individual expenses are shown as magnitudes and are not added together.');
+  const latest=fs.filter(f=>good(x[f])).map(f=>({f,v:x[f]}));
+  const order=fs.filter(f=>good(delta(f))).sort((a,b)=>delta(b)-delta(a));
+  const display=h.slice().reverse();
+  const heat=table([l('Доля в выручке','Share of revenue'),...display.map(r=>periodName(stampOf(r.t),grain,true))],fs.map(f=>tr([E(title(f)),...display.map(r=>{
+   const share=faQuot(r[f],r.r,100);
+   return good(share)?cmd('faSource',f+'|'+r.t,fmt(share,1)+'%','faHeat','style="--mix:'+Math.min(85,7+Math.abs(share)*.8)+'%" title="'+E(time(r.t)+' · '+money(r[f],'',true))+'"'):'—'
+  })])).join(''));
+  const gr=['r','cost'].map((f,i)=>({label:title(f),color:i?'var(--gold)':'var(--accent)',values:h.map(r=>diff(r[f],r.t===start()?faRow(main,r.t-1,false)[f]:h[r.t-start()-1]?.[f]))}));
+  return basic+cards(['r','cost','costShare','intExpense','tax','opMargin'])+
+   '<div class="layout">'+trend(chosen,choose('faExpense',fs,chosen,l('Статья','Item')))+faPanel(l('Изменение расходов в долларах','Expense changes in USD'),ranks(order.map(f=>({f,v:delta(f)}))).replaceAll('var(--up)','var(--accent)').replaceAll('var(--down)','var(--gold)'))+'</div>'+
+   faPair(faPanel(l('Расходы по статьям','Expenses by item'),latest.map(z=>'<div class="faItem"><div class="between">'+faLink(z.f,y,title(z.f))+'<b>'+money(z.v)+'</b></div><div><i style="width:'+Math.min(100,100*Math.abs(z.v)/Math.max(1,...latest.map(i=>Math.abs(i.v))))+'%"></i></div></div>').join('')+faNote(faFormula('cost'))),
+    faPanel(l('Рост к предыдущему периоду','Growth from previous period'),faLine(h,gr,'costShare')))+
+   faPanel(l('Доступные расходы','Reported expenses'),faNote(items.length?note:l('В выгрузке нет распознанной детализации операционных затрат. Доступны оценка общих расходов, проценты и налог при наличии данных.','No recognized operating cost breakdown. Estimates, interest and tax are shown when available.'))+rows([...order,...fs.filter(f=>!order.includes(f))]))+
+   faPanel(l('Тепловая карта расходов','Expense heat map'),heat)
+ }
+ if(part==='capital'){
+  const parts=A.filter(f=>good(x[f])&&x[f]>0),total=faAdd(...parts.map(f=>x[f]));
+  const top=parts.sort((a,b)=>x[b]-x[a]);
+  const mix=total>0?'<div class="faComposition">'+top.map((f,i)=>'<i style="background:'+colors[i%colors.length]+';width:'+100*x[f]/total+'%" title="'+E(title(f)+' · '+money(x[f]))+'"></i>').join('')+'</div>'+top.map((f,i)=>'<div class="faAsset"><span>'+dot(colors[i%colors.length])+' '+E(title(f))+'</span><b>'+money(x[f])+'</b><small>'+faFmt(faQuot(x[f],x.asset,100),'costShare')+'</small></div>').join(''):faNote(l('Нет разбивки активов.','No asset breakdown.'));
+  return basic+cards(['asset','h','e','debtFin','equityShare','roa'])+waterfall('capital',l('Что изменило активы','Drivers of asset growth'))+
+   faPair(faPanel(l('Структура активов','Asset mix'),mix),faPanel(l('Капитал и обязательства','Equity and liabilities'),line(['e','debt'])))+
+   waterfall('funding',l('Источники финансирования роста','How asset growth was funded'))+
+   faPanel(l('Статьи баланса','Balance sheet items'),rows([...A,'asset','e','debt','roa','turn']))
+ }
+ if(part==='funds'){
+  const gap=l('Прибыль и деньги от операций','Profit and operating cash'),why=l('Разница между операционным потоком и чистой прибылью','Operating cash flow less net profit');
+  const bridgeKeys=['fProfit','fTax','fWrite','fReval','fBank','fIns','fInv'];
+  return basic+cards(['cfOp','cfInv','cfFin','cf','fcf','h'])+waterfall('funds',l('Движение денег за период','Cash movements this period'))+
+   faPair(faPanel(gap,line(['net','cfOp'])+faNote(why+' · '+faFmt(x.cashGap,'',true))),faPanel(l('Свободный денежный поток','Free cash flow'),line(['fcf'])+faNote(faFormula('fcf'))))+
+   faPair(faPanel(l('Корректировки денежного потока','Operating cash adjustments'),ranks(bridgeKeys.slice(1).map(f=>({f,v:x[f]})))),faPanel(l('Вложения и финансирование','Investing and financing'),ranks(F.filter(f=>!bridgeKeys.includes(f)&&/^f[A-Z]/.test(f)&&!['fOpen','fClose'].includes(f)).map(f=>({f,v:x[f]})))))+
+   faPanel(l('Источники и использование денег','Sources and uses of cash'),rows(['fOpen','net',...bridgeKeys,'cfOp','fBiz','fLand','fTech','fcf','fStocks','fBonds','fDep','fBankA','fInsA','cfInv','fLoans','fIssued','fPaid','fDiv','cfFin','cf','fClose']))
+ }
+
+ if(part==='multiples'){
+  const firms=db.get(y).rows.filter(z=>norm(z.n)!==norm(main)).sort((a,b)=>(b.c||0)-(a.c||0));
+  const peer=firms.find(z=>z.n===faPeer)?.n||firms.find(z=>others.includes(z.n))?.n||firms[0]?.n;
+  const peerRows=peer?h.map(r=>faRow(peer,r.t,false)):[];
+  const rest=firms.map(z=>faRow(z.n,y,false));
+  const median=f=>{const a=rest.map(z=>z[f]).filter(good).sort((a,b)=>a-b),mid=Math.floor(a.length/2);return !a.length?null:a.length%2?a[mid]:(a[mid]+a[mid-1])/2};
+  const picker=peer?'<select id="faPeer" aria-label="'+l('Конкурент','Competitor')+'">'+firms.map(z=>opt(z.n,z.n,peer)).join('')+'</select>':'';
+  const peerSeries=peer?[{label:peer,color:colors[1],fn:t=>(peerRows[t-start()]||faRow(peer,t,false))[faRatio]}]:[];
+  const help=l('Рентабельность и оборачиваемость рассчитаны за выбранный период без пересчёта на год. P/E и P/S используют 12 месяцев. Медиана исключает выбранную компанию и пропуски.','Returns and turnover cover the selected period without annualization. P/E and P/S use 12 months. The median excludes the selected company and missing values.');
+  const alert=l('Для ликвидности нужны отдельные строки краткосрочных обязательств и соответствующих активов. Для оборота запасов нужна себестоимость. Прочерк означает отсутствие данных или неположительную базу.','Liquidity requires explicit current liabilities and the relevant assets. Inventory turnover requires cost of goods sold. A dash means missing inputs or a nonpositive denominator.');
+  const body=faRatioKeys.map(f=>tr([cmd('faRatio',f,E(title(f)),'more faLink'),faFmt(p[f],f),faLink(f,y,faFmt(x[f],f)),faFmt(delta(f),f,true),faFmt(peerRows.at(-1)?.[f],f),faFmt(median(f),f),'<div class="faMini">'+spark(h.map(r=>r[f]))+'</div>','<small>'+faFormula(f)+'</small>'],f===faRatio)).join('');
+  return basic+cards(['roa','roe','opMargin','netMargin','dte','quality'])+
+   trend(faRatio,'<div class="row">'+choose('faRatioPick',faRatioKeys,faRatio,l('Коэффициент','Ratio'))+picker+'</div>',peerSeries)+
+   faPanel(l('Коэффициенты компании','Company ratios'),faNote(help)+table([l('Выбрать график','Select chart'),time(base),time(y),'Δ',E(peer||'—'),l('Медиана рынка','Market median'),l('Динамика','Trend'),l('Формула','Formula')],body)+faNote(alert))
+ }
+ const log=h.flatMap((r,i)=>faEvents(r,h[i-1]||faRow(main,r.t-1,false),h.slice(0,i+1)).map(a=>({...a,t:r.t}))).reverse();
+ const types=[['all',l('Все','All')],['1',l('Позитивные','Positive')],['0',l('Внимание','Watch')],['-1',l('Риски','Risks')]];
+ const filtered=log.filter(a=>faFilter==='all'||a.kind===+faFilter);
+ const summary=types.map(([v,label])=>{
+  const items=log.filter(a=>v==='all'||a.kind===+v),counts=new Map();
+  items.forEach(a=>counts.set(a.t,(counts.get(a.t)||0)+1));
+  return cmd('faFilter',v,'<span class="label">'+label+'</span><strong>'+items.length+'</strong><span class="pair">'+time(start())+' → '+time(y)+'</span>'+spark(ts.map(t=>counts.get(t)||0)),'card '+(v===faFilter?'on':''),'aria-pressed="'+(v===faFilter)+'"')
+ }).join('');
+ const counts=h.map(r=>types.slice(1).map(([v])=>log.filter(a=>a.t===r.t&&a.kind===+v).length));
+ const hist=eventChart(ts,counts,types.slice(1).map(a=>a[1]),['var(--up)','var(--gold)','var(--down)'],'faSignals');
+ return trendCards(4,summary)+
+  faPanel(l('События по периодам','Signals by period'),hist,'<small>'+l('Нажми на столбец для разбора периода','Select a bar to explore the period')+'</small>',true)+
+  faPair(faPanel(l('На выбранную дату','Selected date'),events.map(a=>signal(a,y)).join('')||faNote(empty)),faPanel(l('Как читать сигналы','Reading signals'),faNote(l('Сравнение идёт с соседним периодом. Для рекорда нужны две более ранние точки в интервале. Серия убытков обрывается при пропуске.','Comparisons use the previous period. A record requires two earlier points in range. A missing period breaks a loss streak.'))+faNote(l('Сигналы описывают отчёты компании. Пропущенные значения не заменяются нулём. Нажми на столбец или сигнал, чтобы увидеть события и показатели за период.','Signals describe reported results. Missing values are never treated as zero. Select a bar or a signal to see events and metrics for that period.'))))+
+ faPanel(l('История сигналов','Signal history'),'<div class="faHistory">'+(filtered.map(a=>signal(a,a.t)).join('')||faNote(empty))+'</div>',seg('faFilter',types,faFilter))
+}
 
 let tabs;
 localizedLabels(()=>{
 tabs=[
  [['home',uiText(148)],['calendar',tr21('Календарь','Calendar')],['profit',uiText(149)],['assets',uiText(70)],['flow',uiText(150)],['shares',uiText(151)],['all',uiText(152)]],
- [['duel',uiText(153)],['home',uiText(154)],['all',uiText(155)]],
+ [['duel',uiText(153)],['home',uiText(154)],['all',uiText(155)],...cvTabs()],
  [['summary',uiText(156)],['home',uiText(154)],['heat',uiText(157)],['leaders',uiText(158)],['all',uiText(152)]],
  [['indexes',uiText(156)],['home',uiText(154)],['moves',uiText(159)],['members',uiText(160)],['heat',uiText(157)],['leaders',uiText(158)],['all',uiText(152)]],
- [['board',uiText(156)],['home',uiText(155)],['past',uiText(161)],['moves',uiText(159)]], [['forecast',uiText(56)]],auTabs()
+ [['board',uiText(156)],['home',uiText(155)],['past',uiText(161)],['moves',uiText(159)]], [['forecast',uiText(56)]],auTabs(),faTabs()
 ];
 });
 const activeTab=tabs.map(a=>a[0][0]),tab=()=>activeTab[page];
+const competitorTabs=new Set(cvTabs().map(([id])=>id));
+const inCompetitors=(v=tab())=>page===1&&competitorTabs.has(v);
 let sectionId=-1,moveKey='c',moveYears=1,moveOrder=0,moveFilter='',returnTab='',lastChartStyle=0;
 let longRanges=periodOptions(grain);
 const menuRanges=()=>grain!==12&&['heat','moves'].includes(tab())?[1,...longRanges]:longRanges;
@@ -2891,10 +3678,11 @@ function periodUI(action,chosen,all=true){
  return '<div class="segments ranges">'+choices.join('')+'</div>'
 }
 function subnav(){if(page===5)return fcNav();
- return ('<div class="subnav" role="group" aria-label="'+uiText(164)+'">')+tabs[page].map(([v,label])=>cmd('sub',v,label,tab()===v?'selected':'','aria-pressed="'+(tab()===v)+'"')).join('')+(returnTab&&tab()==='home'?cmd('sub',returnTab,'← '+tabs[page].find(a=>a[0]===returnTab)?.[1],'backsub'):'')+(page===1?cmpSwitch():'')+'</div>'
+ return ('<div class="subnav" role="group" aria-label="'+uiText(164)+'">')+tabs[page].map(([v,label])=>cmd('sub',v,label,tab()===v?'selected':'','aria-pressed="'+(tab()===v)+'"')).join('')+(returnTab&&tab()==='home'?cmd('sub',returnTab,'← '+tabs[page].find(a=>a[0]===returnTab)?.[1],'backsub'):'')+(page===1&&!inCompetitors()?cmpSwitch():'')+'</div>'
 }
 function switchTab(v){
  if(!tabs[page].some(a=>a[0]===v))return;
+ if(page===7||inCompetitors()||inCompetitors(v)){if(mode===3)style=lastChartStyle;mode=0;guide=null;split=false}
  activeTab[page]=v;returnTab='';detail='';sectionId=-1
 }
 function toGraph(){
@@ -3126,7 +3914,7 @@ function marketTip(el,e,t,f){
  positionTip(el,e)
 }
 document.addEventListener('keydown',e=>{
- if(e.target.matches('.marketPlot .hit')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+ if(e.target.matches('.marketPlot .hit,.plot .hit[data-a]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
 });
 for(const event of ['pointerout','focusout'])document.addEventListener(event,e=>{
  if(e.target.closest('.marketPlot .hit')){focusMarket(null);$('tip').hidden=true}
@@ -3333,7 +4121,7 @@ for(const type of ['pointerout','focusout'])document.addEventListener(type,e=>{
  if(e.target.closest('[data-cmp-index],[data-cmp-year]')){clearCmp();$('tip').hidden=true}
 });
 
-const appVersion='1.22.5',releaseKey='CapMetrics.releases.v1',releaseDay=86400000;
+const appVersion='1.24',releaseKey='CapMetrics.releases.v1',releaseDay=86400000;
 const releaseState={auto:true,latest:'',checked:0,busy:false,failed:false};
 let releaseTimer;
 function releaseNumber(tag){
@@ -3422,7 +4210,7 @@ async function checkRelease(){
 }
 
 function versionNotes(){
- modal('CapMetrics · 1.22.5','<p>'+L22('Аудит сверяет прибыль по Lifetime, если нет Year-to-date. Допуск округления теперь $2. Начало истории показано отдельно от пропусков.','Audit uses Lifetime when Year-to-date is absent. The rounding tolerance is now $2. Checks before the start of available history are listed separately from missing data.')+'</p><div class="cmProjectActions">'+projectLink(false)+projectLink(true)+'</div>')
+ modal('CapMetrics · 1.24','<p>'+L22('В разделе «Сравнение» → «Конкуренты» можно следить за избранными компаниями, событиями и разрывом по капитализации, прибыли и активам. В «Анализе» нажми на столбец сигналов, чтобы увидеть события и показатели за период.','Open Compare to track competitors, manage your watchlist and see how gaps in market cap, profit and assets change over time. In Analysis, select a signal bar to see that period’s events and metrics.')+'</p><div class="cmProjectActions">'+projectLink(false)+projectLink(true)+'</div>')
 }
 
 // Прогнозы. Модели видят только закрытую часть годового ряда.
@@ -3877,7 +4665,7 @@ function fcDashboard(){
  const short=fc.models.c.xs.length<4?(uiText(553)+' '):'';
  return '<div class="fc">'+tools+('<div class="between"><b>'+uiText(493)+' ')+time(fc.target)+'</b><small>'+short+note+(uiText(554)+' ')+time(y)+(' '+uiText(555)+'</small></div>')+fcForecastCards()+fcHero()+fcFinances()+fcRace()+fcSignalView()+fcMarketView()+fcAccuracy()+fcJournal()+'</div>'
 }
-function content(){if(page===6)return auContent();if(page===5)return fcDashboard();
+function content(){if(inCompetitors())return cvView();if(page===7)return faView();if(page===6)return auContent();if(page===5)return fcDashboard();
  switch(tab()){
  case 'calendar':return calendarView();
  case 'board':return rkDashboard();
@@ -3946,11 +4734,13 @@ function pickerSelect(sel=k,id='metric'){
 const ruler=()=>tab()==='moves'?periodUI('moveYears',moveYears):tab()==='heat'?periodUI('heatYears',heatYears,false):['leaders'].includes(tab())?'':periodUI('span',span);
 
 function bar(){if(page===6)return auTop();
- const title=page<2||page===5?'<div class="identity">'+mark(get(main))+'<div><div class="over">'+[uiText(591),uiText(307),'','','',uiText(56)][page]+'</div>'+cmd('pick','main','<h1>'+E(main)+'</h1>'+icon('down'),'company')+'</div></div>':'<div><div class="over">Capitalism Lab · '+db.get(y).ranked.length+(' '+uiText(135)+' ')+db.get(y).rows.length+(' '+uiText(592)+'</div><h1>')+['','',uiText(593),uiText(481),uiText(594)][page]+'</h1></div>';
- return '<div class="bar">'+title+'<div class="actions">'+(page===0?cmd('page',1,uiText(595),'action'):page===3&&!ixOverview()?seg('basket',ixShort.map((s,i)=>[i,s]),basket):'')+sourceLabel()+'</div></div>'
+ const title=page<2||page===5||page===7?'<div class="identity">'+mark(get(main))+'<div><div class="over">'+[uiText(591),uiText(307),'','','',uiText(56),'',tr21('Финансовый анализ','Financial analysis')][page]+'</div>'+cmd('pick','main','<h1>'+E(main)+'</h1>'+icon('down'),'company')+'</div></div>':'<div><div class="over">Capitalism Lab · '+db.get(y).ranked.length+(' '+uiText(135)+' ')+db.get(y).rows.length+(' '+uiText(592)+'</div><h1>')+['','',uiText(593),uiText(481),uiText(594)][page]+'</h1></div>';
+ return '<div class="bar">'+title+'<div class="actions">'+(page===0?cmd('compareCompany',1,uiText(595),'action'):page===3&&!ixOverview()?seg('basket',ixShort.map((s,i)=>[i,s]),basket):'')+sourceLabel()+'</div></div>'
 }
-function dual(fn,f){
- return ('<span class="pair"><span>'+uiText(186)+' ')+change(fn(y),fn(y-1),f)+'</span>'+(start()!==y-1&&start()<y?('<span>'+uiText(264)+' ')+start()+' '+change(fn(y),fn(start()),f)+'</span>':'')+'</span>'
+function dual(fn,f,base=y-1){
+ const other=base===start()?y-1:start();
+ const badge=t=>'<span>'+(t===y-1?uiText(186):uiText(264)+' '+t)+' '+change(fn(y),fn(t),f)+'</span>';
+ return '<span class="pair">'+badge(base)+(other!==base&&start()<y?badge(other):'')+'</span>'
 }
 function current(f,t=y){return page>=2?aggregate(f,t,universe()):val(main,f,t)}
 function quotes(summaryFields){
@@ -3960,13 +4750,14 @@ function quotes(summaryFields){
  return cmd(page===1?'company':'metric',f,'<span class="label">'+E(label)+'</span><strong>'+show(a,key)+'</strong>'+dual(fn,key)+spark(dates().map(fn)),'card '+(page===1?f===main?'on':'':!summaryFields&&k===key?'on':''),hint(a,key))
  }).join('')+'</div>'
 }
-function series(){
+function series(custom){
  const ts=dates(),out=[];
- function add(label,fn,id=null){
+ function add(label,fn,id=null,color=null){
  let base=fn(guide??start());
  const arr=ts.map(t=>mode===3?sub(fn(t),fn(t-1)):mode?diff(fn(t),mode===2?fn(t-1):base):fn(t));
- out.push({label,arr,id,fn,color:page===1?(id?peerColor(out.length):colors[1]):colors[out.length]})
+ out.push({label,arr,id,fn,color:color??(page===1?(id?peerColor(out.length):colors[1]):colors[out.length])})
  }
+ if(custom){for(const {label,fn,color} of custom)add(label,fn,null,color);return out}
  if(page===3){
  for(const i of [basket,...ixIds.filter(id=>id!==basket)]){
     add(bench[i],t=>aggregate(k,t,i));out.at(-1).color=ixColors[i]
@@ -3993,31 +4784,35 @@ function changes(ss,f){
  const cols=[...new Set([...intervals().map(x=>y-x),start()])].filter(t=>t<y);
  return '<div class="strip">'+table([uiText(613),...cols.map(t=>cmd('guide',t,(periodsLabel[y-t]||uiText(100))+' · '+t,guide===t?'more':'',db.has(t)?'':'disabled'))],ss.map(s=>tr([dot(s.color)+E(s.label),...cols.map(t=>cmd('guide',t,change(s.fn(y),s.fn(t),f),guide===t?'chosen':'',db.has(t)?'':'disabled'))])).join(''))+'</div>'
 }
-function hero(){
- const ss=series(),ts=dates(),f=mix()?'net':k,key=mode&&mode!==3?'pct':f,cur=ss[mix()?2:0].fn(y),separate=split&&ss.length>1&&!mix();
- plot={ss,ts,key,separate};
- const compare=page<2&&!mix()?('<select id="benchmark" aria-label="'+uiText(614)+'">')+opt(-1,uiText(284),ref)+bench.map((s,i)=>opt(i,'+ '+refName(i),ref)).join('')+'</select>':'';
+function hero(view=null){
+ const f=view?.field??(mix()?'net':k);
+ if(view&&mode===3&&unit(f)!=='USD'){mode=0;style=lastChartStyle}
+ const ss=series(view?.series),ts=dates(),key=mode&&mode!==3?'pct':f,cur=ss[mix()?2:0].fn(y),separate=split&&ss.length>1&&!mix();
+ plot={ss,ts,key,separate,field:f,title:view?.title,action:view?.action};
+ const compare=!view&&page<2&&!mix()?('<select id="benchmark" aria-label="'+uiText(614)+'">')+opt(-1,uiText(284),ref)+bench.map((s,i)=>opt(i,'+ '+refName(i),ref)).join('')+'</select>':'';
  let line=mode===1?(uiText(615)+' ')+(guide??start())+(' '+uiText(616)):mode===2?uiText(617):mode===3?uiText(618):'';
  const legend=(s,i)=>'<span>'+dot(s.color)+E(s.label)+' <b>'+(mode===3?signedAmount(s.arr.at(-1),key):show(s.arr.at(-1),key))+'</b>'+(page===1&&i&&s.id?cmd('remove',s.id,'✕','more',('aria-label="'+uiText(248)+' ')+E(s.id)+'"'):'')+'</span>';
- return '<section class="panel hero" id="chart"><div class="between">'+pickerSelect()+'<div class="row">'+compare+(mix()?'':seg('mode',[[0,unit(k)==='USD'?'USD':uiText(309)],[1,uiText(619)],[2,uiText(620)],...(unit(k)==='USD'?[[3,uiText(621)]]:[])],mode))+'</div></div>'+
+ return '<section class="panel hero" id="chart"><div class="between">'+(view?.picker??pickerSelect())+'<div class="row">'+compare+(mix()?'':seg('mode',[[0,unit(f)==='USD'?'USD':uiText(309)],[1,uiText(619)],[2,uiText(620)],...(unit(f)==='USD'?[[3,uiText(621)]]:[])],mode))+'</div></div>'+
  '<div class="between"><div class="row"><strong class="big" '+hint(cur,f)+'>'+show(cur,f)+'</strong>'+(unit(f)==='USD'?yearlyUSD(ss[mix()?2:0],f,y):'')+dual(ss[mix()?2:0].fn,f)+'</div><small>'+time(start())+' — '+time(y)+'</small></div>'+
  '<div class="between"><div class="row legend">'+(separate?(mode?('<small>'+uiText(622)+' ')+(mode===3?'USD':'%')+'</small>':('<small>'+uiText(623)+'</small>')):ss.map(legend).join(''))+'</div><div class="row">'+(mix()?'':seg('style',[[0,uiText(231)],[1,uiText(232)]],style)+(ss.length>1?cmd('split','',separate?uiText(624):uiText(625),'more'):''))+'</div></div>'+
  (mode===3?'<small>'+line+(uiText(626)+'</small>'):mode?'<small>'+line+(' '+uiText(627)+'</small>'):'')+
  (separate?'<div class="plots">'+ss.map((s,i)=>'<div><div class="legend row">'+legend(s,i)+'</div><div class="canvas" id="canvas'+i+'"></div></div>').join('')+'</div>':'<div class="canvas" id="canvas"></div>')+
- changes(ss,f)+'<div class="chartfoot"><span>'+(guide!==null?(uiText(628)+' ')+guide+'　'+cmd('guide',guide,uiText(629),'more'):uiText(630))+'</span>'+cmd('history','',uiText(269),'more')+'</div><small>'+explain(f)+((page>=2||ref>=0)?' '+(mean(f)?uiText(631):uiText(632))+(' '+uiText(633)):'')+'</small></section>'
+ changes(ss,f)+'<div class="chartfoot"><span>'+(guide!==null?(uiText(628)+' ')+guide+'　'+cmd('guide',guide,uiText(629),'more'):uiText(630))+'</span>'+cmd('history','',uiText(269),'more')+'</div><small>'+ (view?view.note:explain(f)+((page>=2||ref>=0)?' '+(mean(f)?uiText(631):uiText(632))+(' '+uiText(633)):''))+'</small></section>'
 }
 function draw(){if(!db)return;if(page===5){fcDraw();return}
  if(page===4&&tab()==='board'){drawRanks();return}
  if(ixOverview()){drawIndices();return}
  if(page===1&&tab()==='duel'){drawCmp();return}
  if(inMarket()){marketFocus=null;marketKeys.forEach(paintMarket);return}
+ if(page===7||inCompetitors())drawTrends($('root'));
+ if($('dlg').open)drawTrends($('dlg'));
  if(!plot)return;
  if(plot.separate)plot.ss.forEach((s,i)=>paintPlot($('canvas'+i),[s],i));
  else paintPlot($('canvas'),plot.ss,0)
 }
 function historyTable(){
  const {ts,ss,key}=plot;
- modal(mix()?uiText(590):metrics[k],'<p>'+(mode===1?(uiText(634)+' ')+(guide??start())+(' '+uiText(635)):mode===2?uiText(636):mode===3?uiText(637):uiText(638))+'</p>'+table([uiText(297),...ss.map(s=>E(s.label))],ts.map((t,i)=>tr([time(t),...ss.map(s=>show(s.arr[i],key,true))])).reverse().join('')))
+ modal(plot.title||(mix()?uiText(590):metrics[k]),'<p>'+(mode===1?(uiText(634)+' ')+(guide??start())+(' '+uiText(635)):mode===2?uiText(636):mode===3?uiText(637):uiText(638))+'</p>'+table([uiText(297),...ss.map(s=>E(s.label))],ts.map((t,i)=>tr([time(t),...ss.map(s=>show(s.arr[i],key,true))])).reverse().join('')))
 }
 
 
@@ -4618,10 +5413,10 @@ function race(){
 function help(){
  modal(uiText(114),cmd('fcHelp','',uiText(879),'more')+'　'+cmd('rkHelp','',uiText(880),'more')+'　'+cmd('ixHelp','',uiText(881),'more')+'　'+cmd('cmpHelp','',uiText(882),'more')+('<h3>'+uiText(883)+'</h3><p>'+uiText(884)+' ')+info+('</p><h3>'+uiText(885)+'</h3><p>'+uiText(886)+'</p><h3>'+uiText(887)+'</h3><p>'+uiText(888)+'</p><h3>'+uiText(492)+'</h3><p>'+uiText(889)+'</p><h3>'+uiText(890)+'</h3><p>'+uiText(891)+'</p>'))
 }
-function resetUI(){fcH=3;fcS=1;fcF='c';fcTest=fcMarket='net';fcGroup='c';rkWatch=null;rkAnnual=true;rkMeasure='places';rkThreshold=10;rkHistoryFilter=rkText='';rkDisplay='pos';sort='c';desc=true;ixField='c';ixMode=1;ixAnnual=false;ixHidden.clear();cmpKey='c';cmpMode=0;cmpExclude=false;marketStyle=0;activeTab.forEach((v,i)=>activeTab[i]=tabs[i][0][0]);sectionId=-1;moveYears=1;moveFilter=returnTab='';moveOrder=0;moveKey='c';guide=null;split=false;detail='';heatYears=1;heatKey='c';style=0;ref=-1;basket=1}
+function resetUI(){faBase='prev';faFocus='net';faExpense='cost';faFilter='all';faPeer='';faRatio='opMargin';fcH=3;fcS=1;fcF='c';fcTest=fcMarket='net';fcGroup='c';rkWatch=null;rkAnnual=true;rkMeasure='places';rkThreshold=10;rkHistoryFilter=rkText='';rkDisplay='pos';sort='c';desc=true;ixField='c';ixMode=1;ixAnnual=false;ixHidden.clear();cmpKey='c';cmpMode=0;cmpExclude=false;marketStyle=0;activeTab.forEach((v,i)=>activeTab[i]=tabs[i][0][0]);sectionId=-1;moveYears=1;moveFilter=returnTab='';moveOrder=0;moveKey='c';guide=null;split=false;detail='';heatYears=1;heatKey='c';style=0;ref=-1;basket=1}
 function navigate(i){
  if(i===3&&!ixIds.includes(basket))basket=1;
- if(i!==page){returnTab='';if(i>=2||page>=2)k='c';ref=-1;mode=i===3?1:0;split=false;guide=null}
+ if(i!==page){if(mode===3)style=lastChartStyle;returnTab='';if(i>=2||page>=2)k='c';ref=-1;mode=i===3?1:0;split=false;guide=null}
  page=i
 }
 function jump(id){const el=$(id);if(el){el.style.scrollMarginTop=($('lab').offsetHeight+12)+'px';el.scrollIntoView({block:'start'})}}
@@ -4690,19 +5485,71 @@ function render(up=false){const prevGrid=document.querySelector('#rkHistoryGrid 
  if(!mix()&&k==='mix')k='net';if(returnTab&&!tabs[page].some(x=>x[0]===returnTab))returnTab='';
  if(mix()){mode=0;ref=-1}
  if(guide!==null&&(!db.has(guide)||guide>=y))guide=null;
- if(!db.has(y-heatYears))heatYears=1;if(moveYears&&!db.has(y-moveYears))moveYears=1;if(mode===3&&unit(k)!=='USD')mode=0;
+ if(!db.has(y-heatYears))heatYears=1;if(moveYears&&!db.has(y-moveYears))moveYears=1;if(page<7&&!inCompetitors()&&mode===3&&unit(k)!=='USD')mode=0;
  $('tip').hidden=true;cmpData=null;ixChart=null;plot=null;if(auFocus&&(auFocus>stampOf(y)||span&&auFocus<stampOf(start())))auFocus=null;toolbar();
- revealPeriod();$('root').className='C';
+ revealPeriod();
+ const nav=$('lab').querySelector('nav'),currentTab=nav?.querySelector('button.active');
+ if(currentTab&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=currentTab.getBoundingClientRect().left-nav.getBoundingClientRect().left+(currentTab.offsetWidth-nav.clientWidth)/2;
+ $('root').className='C';
  rk=page===4&&tab()!=='moves'?rkBuild():null;
- $('root').innerHTML=periodHTML(bar()+subnav()+(page===1?cmpPeers():'')+'<div class="stack">'+content()+'</div>');
- if($('rkVisible')){const box=document.querySelector('#rkHistoryGrid .sheet');if(box&&scroll)box.scrollTo(scroll[1],scroll[0]);rankScroll()}draw();if(up)window.scrollTo(0,0)
+ $('root').innerHTML=periodHTML(bar()+subnav()+(page===1&&!inCompetitors()?cmpPeers():'')+'<div class="stack">'+content()+'</div>');
+ if($('rkVisible')){const box=document.querySelector('#rkHistoryGrid .sheet');if(box&&scroll)box.scrollTo(scroll[1],scroll[0]);rankScroll()}draw();
+ if(inCompetitors()||page===7)for(const sc of document.querySelectorAll('.cvScroll')){
+  const active=sc.querySelector('[aria-pressed="true"]');
+  sc.scrollLeft=active?active.getBoundingClientRect().left-sc.getBoundingClientRect().left+(active.offsetWidth-sc.clientWidth)/2:sc.scrollWidth
+ }
+ if(up)window.scrollTo(0,0)
 }
 document.addEventListener('click',e=>{
  const fp=e.target.closest('[data-fcp]');if(fp)return fcTip(fp,e,true);
  const yearHit=e.target.closest('#rkPlot .hit');if(yearHit)return rkYear(+yearHit.dataset.rkYear,+yearHit.dataset.rkYear-1);
- const b=e.target.closest('button[data-a],.marketPlot .hit');if(!b||b.disabled)return;
- const {a,v}=b.dataset;let up=false,target='';
+ const b=e.target.closest('button[data-a],.marketPlot .hit,.plot .hit[data-a]');if(!b||b.disabled)return;
+ const {a,v}=b.dataset;if(b.matches('.plot .hit'))$('tip').hidden=true;let up=false,target='';
  switch(a){
+ case 'trendStyle':{
+  const widget=b.closest('.trendWidget');
+  widget.querySelector('[data-trend]').dataset.style=v;
+  widget.querySelectorAll('button').forEach(el=>{el.classList.toggle('on',el===b);el.setAttribute('aria-pressed',el===b)});
+  return drawTrends(b.closest('dialog')||$('root'))
+ }
+ case 'cvManage':return cvManage();
+ case 'cvPickStar':
+  cvToggle(v);b.setAttribute('aria-pressed',String(cvHas(v)));b.querySelector('span').textContent=cvHas(v)?'★':'☆';
+  $('cvTotal').textContent='★ '+cvStars.size;
+  render();return;
+ case 'cvShowStars':$('dlg').close();switchTab('stars');cvSearch='';cvRule='any';up=true;break;
+ case 'cvStar':{
+  const sheet=$('cvRows')?.querySelector('.sheet'),last=sheet?.scrollTop;
+  cvToggle(v);
+  if($('dlg').open){b.outerHTML=cvStar(v);render();return}
+  render();
+  const next=$('cvRows')?.querySelector('.sheet');if(next&&last)next.scrollTop=last;
+  return
+ }
+ case 'cvSub':case 'cvPeer':
+  if($('dlg').open)$('dlg').close();
+  if(a==='cvPeer'){cvPeer=v;switchTab('race')}else switchTab(v);
+  if(v==='watch')cvScope='all';
+  cvSearch='';cvRule='any';up=true;break;
+ case 'cvScope':cvScope=v;cvSearch=cvWhen=cvEventName='';cvRule=cvEvent='any';break;
+ case 'cvQuick':cvSearch='';cvRule=v;target='cvListPanel';break;
+ case 'cvMetric':cvMetric=v;break;
+ case 'cvOffset':cvOffset=Math.max(0,+v);break;
+ case 'cvType':cvEvent=cvEvent===v?'any':v;cvWhen='';break;
+ case 'cvWhen':cvWhen=v&&cvWhen!==+v?+v:'';break;
+ case 'cvOrder':cvAsc=cvOrder===v?!cvAsc:['n','rank'].includes(v);cvOrder=v;break;
+ case 'cvOpen':return cvDetails(v,y);
+ case 'cvDetails':return cvDetails(...JSON.parse(v));
+ case 'cvPoint':return cvPoint(+v);
+ case 'cvAnalysis':$('dlg').close();setMain(v);navigate(7);switchTab('fin');up=true;break;
+ case 'faSignals':return faSignalPeriod(+v);
+ case 'faEvent':{const [f,t]=v.split('|');return faSignalPeriod(+t,f)}
+ case 'faBase':faBase=v;break;
+ case 'faFilter':faFilter=v;break;
+ case 'faSource':{const [f,t]=v.split('|');return faSource(f,+t,!!b.closest('#faSignalsDetail'))}
+ case 'faDate':return faPeriod(+v);
+ case 'faFocus':faFocus=v;break;
+ case 'faRatio':faRatio=v;up=true;break;
  case 'rankScroll':{const box=document.querySelector('#rkHistoryGrid .sheet');box?.scrollBy(0,+v*(box.clientHeight-70));return}
  case 'auValue':return auSource(main,stampOf(y),grain,v);
  case 'auSlice':return auSource(...JSON.parse(v));
@@ -4778,6 +5625,7 @@ document.addEventListener('click',e=>{
  case 'theme':setTheme(v);toolbar();revealPeriod();draw();return;
  case 'help':return help();
  case 'history':return historyTable();
+ case 'compareCompany':if(cmpKeys.includes(k))cmpKey=k;navigate(1);switchTab('duel');up=true;break;
  case 'page':if(+v===1&&page===0&&cmpKeys.includes(k))cmpKey=k;navigate(+v);up=true;break;
  case 'pick':return picker(v);
  case 'choose':if($('dlg').dataset.pick==='main')setMain(v);else if(others.length<4&&get(v)&&![main,...others].includes(v))others.push(v);$('dlg').close();up=true;break;
@@ -4815,6 +5663,8 @@ document.addEventListener('click',e=>{
  render(up);if(target)jump(target)
 });
 document.addEventListener('input',e=>{
+ if(e.target.id==='cvFind'){$('cvDirectory').innerHTML=cvPickerRows(e.target.value);return}
+ if(e.target.id==='cvSearch'){cvSearch=e.target.value;$('cvRows').innerHTML=cvList(cvScopeRows());return}
  if(['auSearch','auPeriodSearch','auDiffSearch','auLogSearch'].includes(e.target.id)){const val=e.target.value;switch(e.target.id){case 'auSearch':auSearch=val;break;case 'auPeriodSearch':auPeriodSearch=val;break;case 'auDiffSearch':auDiffSearch=val;break;case 'auLogSearch':auLogSearch=val}auOffset=0;$('auBody').innerHTML=auList(auCalculate());return}
  if(e.target.id==='rkFind')rkOptions();
  if(e.target.id==='rkSearch'){rkText=e.target.value;$('rkHistoryGrid').innerHTML=periodHTML(rkHistoryRows(false));rankScroll()}
@@ -4824,6 +5674,10 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  const el=e.target,v=el.value;
  switch(el.id){
+ case 'cvMetric':cvMetric=v;break;case 'cvRule':cvRule=v;break;case 'cvPeer':cvPeer=v;break;case 'cvEvent':cvEvent=v;cvWhen='';break;case 'cvEventFirm':cvEventName=v;break;
+ case 'faFocus':faFocus=v;break;case 'faExpense':faExpense=v;break;
+ case 'faPeer':faPeer=v;break;
+ case 'faRatioPick':faRatio=v;break;
  case 'auMetric':auField=v;break;case 'auMapType':auMapType=v;break;case 'auIssue':auIssue=v;auOffset=0;break;case 'auFilter':auFilter=v;auOffset=0;break;case 'auResult':auResult=v;auOffset=0;break;
  case 'calMetric':calendarMetric=v;break;
  case 'compactPeriod':document.querySelector('.dateControls .ranges button[data-v=\"'+v+'\"]').click();return;
