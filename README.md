@@ -2,15 +2,17 @@
 
 **A local dashboard for Capitalism Lab.** Track your company, compare rivals and see how fast the rest of the market is growing. Open one HTML file in your browser and choose your game's CSV export folder.
 
-## [↓ Download CapMetrics 1.24 · HTML](https://github.com/VelTraher/CapMetrics/releases/download/v1.24/CapMetrics-v1.24.html)
+## [↓ Download CapMetrics 1.26 · HTML](https://github.com/VelTraher/CapMetrics/releases/download/v1.26/CapMetrics-v1.26.html)
 
-[Latest release](https://github.com/VelTraher/CapMetrics/releases/latest) · [Changelog](CHANGELOG.md) · [Screenshots](#screenshots) · [Инструкция на русском](#по-русски) · [Report an issue](https://github.com/VelTraher/CapMetrics/issues) · [Support the project](https://www.donationalerts.com/r/vitaliivanilla)
+[Latest release](https://github.com/VelTraher/CapMetrics/releases/latest) · [Changelog](CHANGELOG.md) · [Screenshots](#screenshots) · [Capitalism Lab forum](https://capitalism2.com/forum/viewtopic.php?t=10869) · [Инструкция на русском](#по-русски) · [Report an issue](https://github.com/VelTraher/CapMetrics/issues) · [Support the project](https://www.donationalerts.com/r/vitaliivanilla)
 
 [![Hexaturn Rotor market cap and financial metrics from 1980 to 1983](images/overview.png)](images/overview.png)
 
+> **Game compatibility** — Capitalism Lab 13.0.10 is the latest game version supported by CapMetrics 1.26. It cannot calculate metrics from reports exported by 13.0.13 or later. Future CapMetrics releases will support only Capitalism Lab 13.0.13.
+
 ## Quick start
 
-1. Download **CapMetrics-v1.24.html** above and open it in a recent desktop version of Chrome or Edge. Use **EN** in the header to switch to English.
+1. Download **CapMetrics-v1.26.html** above and open it in a recent desktop version of Chrome or Edge. The first launch defaults to English.
 2. Enable report exports in Capitalism Lab. Monthly exports give you monthly, quarterly and annual views. If you already have quarterly or annual reports, you can start with those.
 3. Click **Open folder** and select the subfolder for **one game** inside `Documents\My Games\Capitalism Lab\EXPORT`. Allow read access when prompted.
 4. Choose your company, date and time range. After the game exports more reports, click **Refresh**.
@@ -27,6 +29,7 @@ The folder should include **Corporations** CSV files. For detailed metrics, incl
 | Market | Follow operating, net, banking and insurance profit across companies. |
 | Indices | Compare the top 5, top 10, the whole market and companies outside the top 10. |
 | Rankings | Trace position changes and find the biggest gainers and losers. |
+| Investments | Explore the market map, screen stocks, compare returns and dividends, check valuations and test a virtual portfolio against three benchmarks. |
 | Forecasts | Explore three scenarios and compare saved projections with actual results. |
 | Audit | Locate missing reports and duplicates, reconcile totals and inspect the CSV rows behind a metric. |
 
@@ -56,21 +59,29 @@ These screenshots show the earlier 1.22 interface. All 11 use reports from the s
 
 ## Offline use and updates
 
-Your CSVs stay on your device. CapMetrics works offline. By default, it checks GitHub for the latest release on first use and once a day while open. The update button turns green when a newer release is available. Select it to download the new HTML from GitHub or disable automatic checks. Forecasts and preferences are stored locally in the browser and may not transfer to a new file.
+Reopen the same HTML in the same browser to restore your last game from the local cache. **Refresh** reads new and changed files and removes deleted reports from the dashboard. **Disconnect folder** clears the cache and leaves the original CSVs untouched.
+
+Your CSVs stay on your device. CapMetrics works offline. By default, it checks GitHub for the latest release on first use and once a day while open. The update button turns green when a newer release is available. Select it to download the new HTML from GitHub or disable automatic checks. Saved portfolios, forecasts and preferences are stored locally in the browser and may not transfer to a new file.
 
 ## По-русски
 
+> **Совместимость** — Последняя поддерживаемая версия Capitalism Lab для CapMetrics 1.26 — 13.0.10. По отчётам из версий 13.0.13 и выше показатели не рассчитываются. Следующие версии CapMetrics будут поддерживать только Capitalism Lab 13.0.13.
+
 **CapMetrics** помогает анализировать игровые отчёты Capitalism Lab, сравнивать компании с рынком и проверять, как меняются прибыль, активы и позиции в рейтинге.
 
-1. [Скачай CapMetrics-v1.24.html](https://github.com/VelTraher/CapMetrics/releases/download/v1.24/CapMetrics-v1.24.html) и открой файл в Chrome или Edge на компьютере.
+1. [Скачай CapMetrics-v1.26.html](https://github.com/VelTraher/CapMetrics/releases/download/v1.26/CapMetrics-v1.26.html) и открой файл в Chrome или Edge на компьютере.
 2. Включи экспорт отчётов в Capitalism Lab. Ежемесячный экспорт даёт доступ ко всем трём режимам.
 3. Нажми **«Выбрать папку»** и укажи папку одной партии внутри `Documents\My Games\Capitalism Lab\EXPORT`.
 4. Выбери компанию и период. После следующей выгрузки нажми **«Обновить»**. Если отчёта не хватает, открой **«Аудит» → «Полнота»**.
 
 В **«Анализе»** нажми на столбец сигналов, чтобы увидеть изменения за период. В **«Сравнении»** добавь конкурентов в избранное и открой «Гонку компаний», чтобы проследить разрыв по капитализации, прибыли или активам.
 
+В **«Инвестициях»** выбери компанию на карте рынка, чтобы посмотреть её доходность. В разделе **«Портфель»** задай дату покупки, капитал и доли акций. Сравни результат с ТОП-5, ТОП-10 и всем рынком. Условные продажи можно проверить в журнале выбывших компаний.
+
+Последняя партия сохраняется в кэше браузера. Нажми «Обновить», чтобы учесть изменения в папке. В разделе «Аудит → Спорные даты» можно исключить или вернуть отчёты после отката игры. «Отключить папку» очищает кэш и сохраняет исходные CSV.
+
 При первом открытии и затем раз в сутки, пока страница открыта, CapMetrics проверяет версию на GitHub. Если есть обновление, кнопка в шапке станет зелёной. Нажми её, чтобы перейти к скачиванию или отключить автопроверку. CSV остаются на устройстве. С отчётами можно работать без интернета.
 
-[Скриншоты из партии 1980–1983 годов](#screenshots) · [Журнал изменений (EN)](CHANGELOG.md) · [Все выпуски](https://github.com/VelTraher/CapMetrics/releases)
+[Скриншоты из партии 1980–1983 годов](#screenshots) · [Тема CapMetrics на форуме Capitalism Lab](https://capitalism2.com/forum/viewtopic.php?t=10869) · [Журнал изменений (EN)](CHANGELOG.md) · [Все выпуски](https://github.com/VelTraher/CapMetrics/releases)
 
 CapMetrics is an independent fan project for Capitalism Lab.

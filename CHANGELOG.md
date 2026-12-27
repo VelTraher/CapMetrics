@@ -2,6 +2,20 @@
 
 Changes to the dashboard, report imports and calculations since version 1.10.
 
+## 1.26 · Investments, date comparisons and faster refreshes
+
+- Capitalism Lab 13.0.10 is the latest game version supported by CapMetrics 1.26. It cannot calculate metrics from reports exported by 13.0.13 or later. Future CapMetrics releases will support only Capitalism Lab 13.0.13.
+- Choose a date range and a comparison base. Compare growth and compound annual growth rates across periods and spot unusually low starting values.
+- Reopen the last game from the browser cache. Refresh reads new and changed files and removes deleted reports from the dashboard.
+- Review dates flagged after loading an earlier save. Exclude or restore individual dates in Audit without selecting the folder again.
+
+### Investments
+
+- Explore a market map, filter stocks by financial ratios and compare up to five companies.
+- Compare price and total returns, review dividend payments and estimate share values using P/E, P/B and P/S.
+- Save virtual portfolios for each game and compare their performance with the top 5, top 10 and the whole market under the same dividend policy.
+- Inspect simulated sales in the company exit log. Review drawdowns, volatility, correlations and portfolio concentration.
+
 ## 1.24 · Financial analysis and competitor tracking
 
 - **Analysis** breaks down changes in profit, expenses, assets and cash flow. Compare financial ratios with another company and select a bar in Signals to see what changed during that period.

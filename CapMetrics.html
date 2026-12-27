@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src https://api.github.com/repos/VelTraher/CapMetrics/releases/latest;base-uri 'none';form-action 'none'">
-<title>CapMetrics 1.24 · Graphite
+<title>CapMetrics 1.26 · Graphite
 </title><style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}button,input,select{font:inherit;font-weight:500;cursor:pointer;color:inherit;background:none;border:0;padding:0;outline-offset:3px}input{cursor:text}button:hover{filter:brightness(1.13)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent,#8ac9ff)}
 h1,h2,h3,p{margin:0}button,select{white-space:nowrap}button{transition:background .15s,color .15s}svg{display:block;flex-shrink:0}small,.muted{color:var(--muted);font-size:12px}b,strong{font-weight:650}h1{font-size:26px;letter-spacing:-.7px;line-height:1.2}h2{font-size:16px;letter-spacing:-.2px;font-weight:650}h3{font-size:14px}a{color:inherit}.bar,.row,.between,.actions,.segments,.identity,.heading,.caplogo,.choice,.labinner,.firm,.pill,.brand,.tick,.task{display:flex;align-items:center;gap:10px}.between,.heading,.labinner,.bar{justify-content:space-between}.row,.between,.actions,.heading,.bar{flex-wrap:wrap}.lab{position:sticky;top:0;z-index:40;color:#e9ecf6;background:#10131a;border-bottom:1px solid #2a303a;box-shadow:0 2px 6px #0000000c}.labinner{min-height:60px;margin:auto;padding:8px clamp(14px,2.4vw,48px);max-width:1980px}.brand{font-size:18px;font-weight:700;letter-spacing:-.6px;gap:8px}.brand>i{background:linear-gradient(130deg,#d9fdf1,#6addbb);color:#082521;padding:5px;border-radius:8px}.brand em{font-size:10px;font-style:normal;letter-spacing:1.1px;color:#a8b2c4;padding:2px 7px;border:1px solid #444d61;border-radius:5px;margin-left:4px}
@@ -795,6 +795,16 @@ body[data-theme="light"] .lab .thanks svg{color:#df345c}
 @media(max-width:435px){.lab .brand span{display:none}.lab nav{font-size:11px;gap:8px}}
 @media(max-width:349px){.lab .brand .version{display:none}.lab .labinner{padding-inline:6px}}
 
+.cmBoot{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--bg);animation:cmBootShow .12s .14s backwards}
+.cmBoot .brand{font-size:26px;letter-spacing:-.9px;gap:11px}
+.cmBoot .brand>i{padding:8px;border-radius:11px;background:linear-gradient(135deg,#91d3ff,#2386ff);color:#051b34}
+.cmBoot .icon{width:24px;height:24px}
+.cmBoot small{font-size:14px}
+.cmBoot:after{content:"";width:100%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#3697ff,transparent) -100px 0/100px 100% no-repeat var(--line);animation:cmBootSweep 1.15s ease-in-out infinite}
+@keyframes cmBootShow{from{opacity:0}}
+@keyframes cmBootSweep{to{background-position:calc(100% + 100px) 0}}
+@media(prefers-reduced-motion:reduce){.cmBoot:after{animation:none;background-position:center}.cmBoot{animation-duration:0s}}
+#lab:empty,#foot:empty{display:none}
 .lab .labinner.cmStartBar{display:flex;justify-content:space-between;align-items:center}
 .cmWelcome{width:min(1030px,100%);margin:clamp(34px,13vh,180px) auto;display:grid;grid-template-columns:1.14fr 1fr;overflow:hidden}
 .cmIntro,.cmFiles{display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:clamp(24px,3.8vw,54px);gap:20px;min-width:0;overflow-wrap:anywhere}
@@ -848,6 +858,29 @@ body[data-theme="light"] .lab .thanks svg{color:#df345c}
 #rkHistoryGrid .sheet::-webkit-scrollbar,.auPanel .sheet::-webkit-scrollbar{width:12px;height:12px}
 #rkHistoryGrid .sheet::-webkit-scrollbar-thumb,.auPanel .sheet::-webkit-scrollbar-thumb{background:var(--accent);border-radius:8px;border:3px solid var(--panel)}
 .rkPager{min-height:22px}.rkPager button{padding:4px 10px}.rkPager .more:disabled{opacity:.35}
+.rbSummary{padding:14px var(--pad);gap:10px;flex-wrap:wrap}.rbSummary b{color:var(--gold,#a56200)}
+#rbEditor{display:grid;min-width:0;gap:15px}
+#rbEditor p,#rbEditor small,.rbColumns{color:var(--muted)}
+#rbEditor small{font-size:13px}
+.rbGrid{max-height:48vh;overflow:auto;border:1px solid var(--line);border-radius:14px}
+.rbEntry{display:grid;grid-template-columns:1fr 1.3fr 1.65fr .48fr 1.25fr;align-items:center;gap:14px;padding:12px 18px;font-size:14px}
+.rbEntry+.rbEntry{border-top:1px solid var(--line)}
+.rbEntry small{display:block;margin-top:3px}
+.rbColumns{position:sticky;top:0;background:var(--soft);font-size:13px;font-weight:600;z-index:1}
+.rbEntry label{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;color:var(--up);min-height:32px}
+.rbEntry input[type=checkbox]{appearance:auto;accent-color:var(--accent);width:18px;height:18px;margin:0;cursor:pointer}
+.rbEntry input:not(:checked)+span,.rbEntry input:checked~span:last-child{display:none}
+.rbEntry label span:last-child{color:var(--gold,#a56200)}
+.rbEntry:hover{background:var(--soft)}
+.rbConfirm{flex-wrap:wrap;gap:12px}.rbConfirm .primary{padding:10px 20px;border-radius:10px;background:#1763cd;color:white}
+.rbConfirm .more{padding:8px}.rbConfirm button:disabled{opacity:.5;cursor:default}
+@media(max-width:850px){
+ .rbColumns{display:none}.rbEntry:not(.rbColumns){display:grid;grid-template-columns:1fr;gap:7px;padding:14px;font-size:13px}
+ .rbEntry>div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px}
+ .rbEntry>div:before{content:attr(data-label);font-size:12px;color:var(--muted);margin-right:auto}
+ .rbEntry>div>small{width:100%;text-align:right;margin:0}
+ .rbGrid{max-height:50vh}.rbConfirm .row{gap:4px}
+}
 .auPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 .auKpis .cmKpi{min-height:113px;gap:8px}.auPanel{padding:var(--pad);min-width:0;font-variant-numeric:tabular-nums}
 .auPanel .sheet{max-width:100%;margin-top:12px}.auPanel td,.auPanel th{padding:9px 10px}
@@ -899,12 +932,23 @@ body[data-theme="light"] .lab .thanks svg{color:#df345c}
 .importErrors li{padding:10px 0;border-top:1px solid var(--line)}
 .importErrors strong,.importErrors span{display:block;font-size:14px}
 .importErrors span{color:var(--down);margin-top:3px}
-
+.rbPanel{display:grid;gap:12px;line-height:1.5}
+.rbPanel>p{margin:0}.rbPanel small{color:var(--muted);font-size:13px}
+.rbHead,.rbDate{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rbHead b,.rbBadge{color:var(--gold,#bd7900)}
+.rbList{overflow:auto;max-height:34vh;border:1px solid var(--line);border-radius:12px;font-variant-numeric:tabular-nums}
+.rbDate{padding:10px 13px;font-size:13px}.rbDate+.rbDate{border-top:1px solid var(--line)}
+.rbDate span{flex:1;color:var(--muted);padding-left:6px}.rbBase{background:var(--soft)}.rbBase b{color:var(--accent)}
+.rbActions{margin-top:20px;gap:10px}.rbActions button{min-height:38px;padding:8px 13px;white-space:normal}
+@media(max-width:520px){.rbDate time{width:100%}.rbDate span{text-align:right}.rbActions{gap:6px;margin-top:12px}.rbActions button{flex:auto;padding:6px 9px}.rbActions .primary{width:100%}.rbPanel{gap:8px}.rbDate{padding:7px 10px;gap:4px}}
 /* Financial analysis */
 .lab .labinner:has(.cmTimeline) nav{overflow-x:auto;min-width:0;scrollbar-width:thin}
 .lab .labinner:has(.cmTimeline) nav button{flex:none}
 @media(min-width:1101px) and (max-width:1760px){.lab .labinner:has(.cmTimeline){column-gap:12px}.lab .labinner:has(.cmTimeline) nav{gap:12px;font-size:13px}.lab .pickFolder span,.lab .refreshFolder span{display:none}}
 @media(min-width:1101px) and (max-width:1380px){.lab .labinner:has(.cmTimeline) .actions .thanks span,.lab .labinner:has(.cmTimeline) .actions .cmProject span{display:none}.lab .labinner:has(.cmTimeline) nav{gap:10px;font-size:12px}}
+@media(min-width:1101px) and (max-width:1460px){.lab .labinner:has(.cmTimeline) .actions :is(.pickFolder,.refreshFolder,.thanks,.cmProject) span{display:none}.lab .labinner:has(.cmTimeline) nav{font-size:12px;gap:10px}.lab .labinner:has(.cmTimeline){column-gap:9px;padding-inline:14px}}
+.faPanel:has(.ivCorr) .sheet{max-height:360px}.faPanel:has(.ivCorr) .sheet td{padding:3px 4px}.faPanel:has(.ivCorr) .sheet th{font-size:12px}
+.faPanel:has(.ivCorr) .sheet td:first-child{padding-inline:10px}
 .faPair,.faCards{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 .faCards{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
 .faCard{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;align-content:space-between}
@@ -1012,14 +1056,86 @@ body[data-theme="light"] .lab .thanks svg{color:#df345c}
 @media(max-width:820px){.trendGrid{grid-template-columns:100%}.C .trendCards:has(>.cvKpi:nth-child(3):last-child){grid-template-columns:100%}}
 @media(max-width:480px){.trendSide .quick{grid-template-columns:1fr 64px 78px}.trendSide .quick .trendDelta{font-size:11px}.trendSide .quick b{font-size:13px}.trendWidget .canvas{height:190px}}
 
+/* Investments · shared panels, toolbar and chart themes */
+.ivMix{flex-wrap:wrap;gap:15px}.ivMix>div+div{min-width:min(100%,165px);max-height:300px;overflow:auto}
+.ivMix .cvRing{width:clamp(112px,9vw,180px);margin:auto}.ivMix .between span{overflow-wrap:anywhere}.ivMix .between{gap:6px}
+.ivRow,.ivRank{display:grid;align-items:center;gap:8px 12px;border-bottom:1px solid var(--line);font-size:14px;padding:12px 3px;grid-template-columns:minmax(0,1fr) auto}
+.ivRow span,.ivRow small{color:var(--muted)}.ivRow small{grid-column:1/-1}.ivRow b{text-align:right}
+.ivRank{grid-template-columns:minmax(0,1fr) minmax(40px,32%) auto}.ivRank .cvTrack{display:block;height:7px;background:var(--soft);border-radius:8px;overflow:hidden}.ivRank i{display:block;height:100%}
+.ivHelp{border-top:1px solid var(--line);padding:14px 6px;font-size:13px}.ivHelp summary{cursor:pointer;color:var(--accent)}
+.ivPrice{margin:18px 0 0}.ivTree{height:clamp(345px,30vw,620px);min-width:0;position:relative;background:var(--panel)}
+.ivTile{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;gap:3px;color:var(--ink);border:2px solid var(--panel);border-radius:8px;background:linear-gradient(145deg,color-mix(in srgb,var(--tone) var(--s),var(--panel)),color-mix(in srgb,var(--tone) calc(var(--s)*.58),var(--panel)));padding:0;container-type:size}
+.ivTile span{font-size:clamp(10px,9cqw,16px);font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:95%}.ivTile b{font-size:clamp(11px,12cqw,22px)}
+[data-theme=light] .ivTile{--ink:#071a32}
+@container (height < 38px) or (width < 55px){.ivTile span{display:none}}
+@container (height < 19px) or (width < 36px){.ivTile b{display:none}}
+.ivTile:hover,.ivTile:focus-visible,.ivBubble:hover,.ivBubble:focus-visible{outline:2px solid var(--ink);outline-offset:-3px;z-index:3;filter:brightness(1.13)}
+.ivScatter{position:relative;margin:32px 36px 36px 77px;height:clamp(215px,16vw,330px);border-left:1px solid var(--line)}
+.ivScatter>i{position:absolute;left:0;right:0;border-bottom:1px dashed var(--line);font-style:normal}.ivScatter>i span{position:absolute;right:calc(100% + 10px);transform:translateY(-50%)}
+.ivScatter>small,.ivScatter>i span{font-size:11px;color:var(--muted);white-space:nowrap}.ivScatter>small{position:absolute;top:calc(100% + 18px);transform:translateX(-50%)}
+.ivBubble{position:absolute;transform:translate(-50%,50%);padding:0;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--tone) 50%,transparent);border:1px solid var(--tone)}
+.ivBubble.mine{box-shadow:0 0 0 3px color-mix(in srgb,var(--tone) 38%,transparent);z-index:1}.ivX{text-align:center;font-size:13px;color:var(--muted)}
+.ivFilters,.ivForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:13px;font-size:13px}.ivFilters>div>div,.ivHolding{display:flex;align-items:center;gap:6px}
+.ivFilters input,.ivForm .action,.ivHolding input{min-width:0;width:100%;margin-top:7px;font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:9px;min-height:36px}
+.ivHolding input{width:78px;margin:0;padding:6px}.ivHolding{padding:5px 10px;background:var(--soft);border-radius:10px;font-size:13px}.ivHoldings{margin:16px 0}.ivHoldings select{max-width:100%}
+.ivCompareSide .quick:not(.legend){flex:0 1 auto;padding-block:12px}
+.ivHolding input{background:var(--panel);margin:0;border-color:var(--line);text-align:right}
+.action.ivPrimary{color:#fff;background:linear-gradient(115deg,#2476e9,#1354c8);border-color:#2278ed}
+.ivPrimary:hover{filter:brightness(1.12)}
+.ivMix .cvRing>div{min-width:0}.ivMix .cvRing strong{overflow-wrap:anywhere;line-height:1.1}
+.ivForm label{font-weight:550;color:var(--muted)}.ivForm select option{background:var(--panel);color:var(--ink)}
+#ivMsg:not(:empty){font-size:13px;margin:10px 0 0;color:var(--accent)}.ivPending>section:first-child~*{display:none}
+.ivCorr{display:block;border-radius:6px;min-width:58px;padding:8px;text-align:center;font-variant-numeric:tabular-nums}
+.ivStack{position:relative;height:clamp(210px,17vw,310px);margin:18px 0 8px;overflow:hidden;border-radius:8px;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 25%)}
+.ivStack svg{width:100%;height:100%}.ivStack button{position:absolute;top:0;bottom:0;padding:0}.ivStack button:hover{background:#ffffff1a}
+#ivResults .sheet{max-height:64vh}.ivMix .cvRing strong{font-size:clamp(20px,1.65vw,31px)}
+@media(max-width:1350px){.ivFilters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){.ivFilters,.ivForm{grid-template-columns:repeat(2,minmax(0,1fr))}.ivTree{height:620px}.ivRank{font-size:12px}}
+@media(max-width:500px){.ivFilters,.ivForm{grid-template-columns:1fr}.ivScatter{margin-left:48px;margin-right:18px}.ivScatter>small:nth-of-type(even){display:none}.ivHolding{flex-wrap:wrap}}
+.cmDates,.cmDates label,.cmTo{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;white-space:nowrap}
+.cmDates{gap:10px}
+.cmDates select,.cmTo #date,.lab #compactPeriod{background:var(--soft);border:1px solid var(--line);border-radius:10px;color:var(--ink);height:34px;padding:0 7px;font:inherit;font-weight:600;min-width:85px}
+.cmDates select:hover,.cmTo #date:hover{border-color:var(--accent)}
+.cmDates #baseDate{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.cmDates .cmBaseBtn{order:2;font-size:12px}
+.cmBaseLine{gap:6px;flex-wrap:wrap}
+.cmBaseLine .row{flex-wrap:wrap;gap:12px}
+.cmBaseLine b{color:var(--ink)}
+.cmFlag,.cmBaseLine .cmFlag,#tip .cmFlag{color:var(--gold)}
+#tip>small{display:block;font-size:12px;margin:4px 0}
+#dlg:has(.cmReport){width:min(980px,95vw)}
+.cmReport{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;line-height:1.55}
+.cmReport p{font-size:13px;margin:0;color:var(--muted)}
+.cmReport .sheet{overflow:auto;max-height:42vh}
+.cmReport td,.cmReport th{padding:10px 12px;white-space:nowrap}
+.cmReport td:last-child{white-space:normal;min-width:115px;font-size:12px}
+.cmReport tr.active{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.cmProposal{background:color-mix(in srgb,var(--accent) 10%,transparent);padding:14px;border:1px solid var(--line);border-radius:12px;display:grid;justify-items:start;gap:7px}
+.cmProposal b{color:var(--gold)}
+@media(max-width:1550px){
+ .lab .cmTimeline .dateControls .ranges{display:none}
+ .lab .cmTimeline #compactPeriod{display:block;flex:none;color:var(--accent);font-size:12px}
+ .cmTimeline .dateControls{overflow:visible}
+}
+@media(max-width:1170px){.cmTimeline .cmEnd{display:none}.cmTimeline{gap:6px}}
+@media(max-width:990px){
+ .cmTimeline{flex-wrap:wrap}
+ .lab .cmTimeline .dateControls{flex:auto;justify-content:flex-end;flex-wrap:wrap}
+ .lab .cmTimeline .cmDates{flex-wrap:wrap}
+}
+@media(max-width:740px){
+ .cmTimeline .cmAxis,.lab .cmTimeline .dateControls{width:100%;justify-content:space-between}
+ .cmDates{display:contents}
+ .cmDates .cmBaseBtn{order:3}
+}
 </style></head>
 <body data-v="C" data-theme="dark"><header class="lab" id="lab"></header><main id="root"></main><footer id="foot"></footer><dialog class="dialog" id="dlg"></dialog>
 <input id="folder" type="file" webkitdirectory multiple hidden><div id="feedback" role="status" hidden></div><div id="tip" hidden></div><script>
 'use strict';
 
 const langKey='CapMetrics.Share.language',labelUpdates=[];
-let english=false,importSummary=null;
-try{english=localStorage.getItem(langKey)==='en'}catch{}
+let english=true,importSummary=null;
+try{english=localStorage.getItem(langKey)!=='ru'}catch{}
 document.documentElement.lang=english?'en':'ru';
 const locale=()=>english?'en-US':'ru-RU';
 function localizedLabels(fn){labelUpdates.push(fn);fn()}
@@ -1035,8 +1151,12 @@ function switchLanguage(lang){
  const active=$('lab').querySelector('[data-a="language"][aria-pressed="true"]');
  active?.focus({preventScroll:true})
 }
-function reportStatus(count,when,skipped){
- return count+(english?' CSV · Updated at ':' CSV · Обновлено в ')+when+(skipped?(english?' · Skipped ':' · Пропущено ')+skipped:'')
+function reportStatus(count,stamp,skipped,restored=false,persisted=true){
+ const date=new Date(stamp);
+ const when=restored?date.toLocaleString(locale(),{dateStyle:'short',timeStyle:'short'}):date.toLocaleTimeString(locale(),{hour12:false});
+ const status=restored?tr21('Кэш от ','Cached ')+when+' · '+count+' CSV':
+  (persisted?'':tr21('Без кэша · ','Not cached · '))+count+tr21(' CSV · Обновлено в ',' CSV · Updated at ')+when;
+ return status+(skipped?tr21(' · Пропущено ',' · Skipped ')+skipped:'')
 }
 const projectURL='https://github.com/VelTraher/CapMetrics';
 function projectLink(latest=false,compact=false){
@@ -1161,7 +1281,7 @@ const uiStrings=[
 ["Динамика за выбранные годы","Trend over selected years"],
 ["Период","Period"],
 ["Дата выгрузки","Report date"],
-["Что нового в 1.24","What’s new in 1.24"],
+["Что нового в 1.26","What’s new in 1.26"],
 ["Выбрать папку","Open folder"],
 ["Выбрать папку с отчётами CSV","Choose a CSV report folder"],
 ["Обновить данные из папки «","Refresh data from “"],
@@ -1950,7 +2070,7 @@ const uiStrings=[
 ["Баланс берётся на дату. Прирост активов — изменение стоимости по статьям баланса. Денежные потоки — Year-to-date из Cash Flow Statement. Остатки на начало и конец позволяют проверить период. Оценка числа акций округлена до штуки и зависит от точности цены. Это не число выпущенных за год акций.","The balance sheet is a snapshot. Asset growth sums changes in balance sheet items. Cash flows use Year-to-date figures from the Cash Flow Statement. Opening and closing balances help verify the period. Estimated shares outstanding are rounded to whole shares and depend on price precision. This is separate from annual issuance."],
 ["Рынок включает все доступные компании, включая выбранную. ТОП-5 и ТОП-10 пересчитываются на каждую дату по капитализации. В рынок без ТОП-10 входят все остальные компании, в том числе без оценки, если есть финансовая отчётность. Для цены, места, долей и коэффициентов используется простое среднее, для остальных показателей — сумма известных значений. Смена участников влияет на темп. Охват виден в таблицах. Прирост активов — сумма годовых изменений у компаний с двумя балансами. В сводке «В плюсе», «В минусе» и «Ноль» показывают число компаний с положительным, отрицательным и нулевым результатом за год. Строки без пары отчётов исключены, пропуск на графике отмечен чёрточкой. Для каждого показателя своя шкала.","The market includes all available companies, including the selected one. Top 5 and top 10 groups are rebuilt by market cap on each date. Outside the top 10 includes all others, even those without a valuation if reports are available. Prices, ranks, shares and ratios use simple averages. Other metrics sum known values. Membership changes affect growth. Tables show coverage. Asset growth sums annual changes for companies with both balance sheets. Positive, negative and zero counts use annual results from paired reports. A dash marks a gap. Each metric has its own scale."],
 ["Импорт","Import"],
-["Выбери папку EXPORT с годовыми CSV одной партии на 1 января. Файлы читаются локально, в том числе из подпапок. Для расчёта годовой прибыли нужны отчёты двух соседних лет. Если браузер запомнил папку, при следующем запуске нажми «Обновить» и разреши чтение. При обычном импорте нужно повторно выбрать папку. «Отключить папку» возвращает на стартовый экран и не удаляет файлы.","Select the EXPORT folder with annual January 1 CSV reports from one game. Files in this folder and its subfolders are read locally. Annual profit needs two consecutive years. If the browser remembers your folder, click Refresh and allow read access when you reopen the page. Standard import requires selecting the folder again. Disconnect folder returns to the start screen and leaves the files intact."],
+["Выбери папку EXPORT с годовыми CSV одной партии на 1 января. Файлы читаются локально, в том числе из подпапок. Для расчёта годовой прибыли нужны отчёты двух соседних лет. При следующем открытии этого HTML браузер восстановит последнюю партию из кэша. Для проверки новых файлов нажми «Обновить». Браузер может запросить доступ или повторный выбор папки. «Отключить папку» удаляет кэш отчётов и оставляет файлы игры на месте.","Select the EXPORT folder with annual January 1 CSV reports from one game. Files in this folder and its subfolders are read locally. Annual profit needs two consecutive years. Reopening this HTML restores the last game from the browser cache. Click Refresh to check for new files. You may need to grant access or reselect the folder. Disconnect folder clears the report cache and leaves game files intact."],
 ["Как оцениваем рынок","How market trends are classified"],
 ["Сравниваем совокупные выручку и чистую прибыль с текущими при положительной базе. Снижение обеих означает спад. Для остальных случаев, если оба изменения в пределах ±2 % × число лет, отмечаем стагнацию. Если оба показателя растут после годового снижения выручки, отмечаем восстановление. Это ориентиры для игровой экономики.","We compare total revenue and net profit with current values when both bases are positive. If both fall, we flag a downturn. Otherwise, when both changes stay within ±2% times the number of years, we flag stagnation. Both growing after an annual revenue decline indicates recovery. These rules describe the in-game economy."],
 ["",""]
@@ -2031,7 +2151,10 @@ function project(g){
  for(const s of timeline)if(s%g===0)out[slotBase+s/g-1]=[...ledger.get(s).values()].map(x=>periodRow(x,s,g));
  return out
 }
-function readLedger(data,label,refresh){
+function readLedger(data,label,refresh,reviewingDates=false){
+ // One remaining quarter-end can look like quarterly data. When finer dates
+ // return, follow the original export frequency unless a coarser view was chosen.
+ const followNative=reviewingDates&&refresh&&grain===nativeStep;
  const all=Object.keys(data).map(Number).sort((a,b)=>a-b);
  if(!all.length)throw Error(uiText(97));
  const source=new Map(all.map(s=>[s,new Map(data[s].map(x=>[norm(x.n),x]))]));
@@ -2043,6 +2166,7 @@ function readLedger(data,label,refresh){
  const keep=refresh&&selected===grain;
  init(project(selected),label,keep);
  if(!keep){resetUI();fcH=grain===3?4:3}
+ if(followNative&&nativeStep<grain)switchGrain(nativeStep)
 }
 function selectable(g){return availableGrain(g)&&timeline.some(s=>s<=stampOf(y)&&s%g===0)}
 function switchGrain(g){
@@ -2051,7 +2175,7 @@ function switchGrain(g){
  const series=project(g),choices=Object.keys(series).map(Number);
  y=latest?choices.at(-1):choices.filter(t=>stampOf(t)<=end).at(-1)??choices[0];
  span=longRanges.includes(months/g)?months/g:0;
- guide=null;moveYears=heatYears=1;fcH=grain===3?4:3;fc=null;mode=0;
+ guide=null;fcH=grain===3?4:3;fc=null;mode=0;
  init(series,src,true,true);
  calendarGrain=g;
 }
@@ -2081,7 +2205,7 @@ const commonLabels={
 649:['Денежный поток за период','Cash flow for the period'],
 886:['Дата CSV соответствует началу следующего месяца. Прибыль и операционная выручка берутся из Income Statement. Для января, первого квартала и года используется Year-to-date, далее разность накопленных итогов внутри года. Если они недоступны, берём разность Lifetime. В операционной прибыли уже учтены банковская и страховая. Возможны расхождения с Last Month и с выручкой за 12 месяцев в Corporations.','The CSV date starts the following month. Profit and operating revenue come from the income statement. January, Q1 and full years use year-to-date figures. Other periods subtract the opening year-to-date figure. Lifetime differences are a fallback. Operating profit includes banking and insurance. Last Month and trailing revenue in Corporations can differ.'],
 888:['Баланс и капитализация показаны на дату выгрузки. Прирост активов требует двух балансов. Для денежных потоков вычитаем накопленные значения внутри года. Суммы на начало и конец не складываются. P/E использует чистую прибыль за 12 месяцев.','Balance sheets and market cap are snapshots. Asset growth requires two balances. Cash flows use differences within the year. Opening and closing balances are not added. P/E uses trailing 12-month net profit.'],
-891:['Выбери папку EXPORT с CSV одной партии. Поддерживаются отчёты на первое число месяца, квартала или года. Повторные файлы за одну дату нужно убрать из выбранной папки. Кнопка обновления перечитывает папку.','Choose an EXPORT folder with CSVs from one game. Reports from the first day of a month, quarter or year are supported. Keep one copy of each report per date. Refresh rereads the folder.']
+891:['Выбери папку EXPORT с CSV одной партии. Поддерживаются отчёты на первое число месяца, квартала или года. Повторные файлы за одну дату нужно убрать из выбранной папки. «Обновить» проверяет список файлов и читает новые и изменённые CSV. Сравниваются путь, размер и время изменения. Удалённые отчёты исключаются. Для полного чтения снова нажми «Выбрать папку».','Choose an EXPORT folder with CSVs from one game. Reports from the first day of a month, quarter or year are supported. Keep one copy of each report per date. Refresh checks paths, sizes and modification times, reads new and changed CSVs, and excludes deleted reports. Choose Open folder again to reload all files.']
 };
 function frequencyText(id){
  const base=(commonLabels[id]||uiStrings[id])[english?1:0];
@@ -2094,12 +2218,152 @@ function frequencyText(id){
 }
 const uiText=frequencyText;
 
+// Store month stamps so a temporary change of granularity is reversible.
+let fixedStart=null,fixedBase=null,extraBases=[];
+const dateSlot=s=>slotBase+Math.ceil(s/grain)-1;
+const baseAvailable=t=>db.has(t)&&t>=start()&&t<y;
+const baseDate=()=>fixedBase!==null&&baseAvailable(dateSlot(fixedBase))?dateSlot(fixedBase):start();
+function syncRange(){
+ if(fixedStart!==null){
+  const first=dateSlot(fixedStart);
+  span=db.has(first)&&first<y?y-first:0
+ }
+ guide=fixedBase!==null&&baseAvailable(dateSlot(fixedBase))?baseDate():null
+}
+function chooseBase(t){
+ if(t!=null&&(!db.has(t)||t>=y))return;
+ if(t!=null&&t<start()){fixedStart=stampOf(t);span=y-t}
+ fixedBase=t==null?null:stampOf(t);
+ if(t!=null)faBase='first';
+ syncRange()
+}
+function partialPeriod(t){
+ const end=stampOf(t);
+ for(let i=0;i<grain;i+=nativeStep)if(!ledger.has(end-i))return true;
+ return false
+}
+function rangePicker(end){
+ const l=tr21,from=l('От','From'),base=l('База','Base'),auto=l('Начало','Start');
+ const opts=ys.filter(t=>t<y),manual=fixedBase!==null&&guide===null;
+ const label=t=>(partialPeriod(t)?'◐ ':'')+time(t);
+ const select=(title,id,html)=>'<label>'+title+'<select id="'+id+'" aria-label="'+title+'">'+html+'</select></label>';
+ const warn=manual||fixedStart!==null&&dateSlot(fixedStart)!==start();
+ return '<div class="cmDates">'+select(from,'viewStart',(opts.length?opts:[y]).map(t=>opt(t,label(t),start())).join(''))+end+
+ select(base,'baseDate',(manual?'<option value="pinned" selected disabled>⚠ '+auto+'</option>':'')+opt('',auto,manual?'pinned':guide??'')+opts.filter(t=>t>=start()).map(t=>opt(t,label(t),guide)).join(''))+
+ cmd('baseInfo','',(warn?'⚠ ':'')+l('Сравнить','Compare')+' ↗','more cmBaseBtn','title="'+l('Сравнить даты и проверить базу','Compare dates and check the base')+'"')+'</div>'
+}
+// Only decorate dates once the visible chart and its active metric have been resolved.
+function annotateBases(){
+ const select=$('baseDate');
+ if(!select||!db)return;
+ const {fn,f,label,title}=baseContext(),a=fn(y);
+ const context=label+' · '+(title||metrics[f]||f);
+ select.title=context;
+ for(const option of select.options){
+  if(option.value==='pinned')continue;
+  const t=option.value===''?start():+option.value,v=fn(t);
+  const mark=partialPeriod(t)?'◐':!good(v)?'—':v<=0&&unit(f)!=='%'&&f!=='rank'?'≤0':baseFlag(a,v,f);
+  const name=option.value===''?tr21('Начало','Start'):time(t);
+  option.textContent=(mark?mark+' ':'')+name;
+  option.title=context+' · '+time(t)+' · '+show(v,f,true)+' → '+show(a,f,true)+' '+(baseReason(fn,f,t)||flagText(mark))
+ }
+}
+// The ratio flags are explanatory only. Never change input values or drop observations.
+function baseFlag(a,b,f){
+ if(!good(a)||!good(b)||!(b>0)||unit(f)==='%'||f==='rank')return '';
+ return a/b>=100?'⚠':a/b>=11?'↗':''
+}
+function flagText(flag){
+ return flag==='⚠'?tr21('Низкая база · рост в 100 раз или больше','Low base · at least 100× the starting value'):
+ flag==='↗'?tr21('Резкий рост · от +1 000 %','Sharp rise · at least +1,000%'):''
+}
+function growthMark(a,b,f){
+ const flag=baseFlag(a,b,f);
+ return flag?' <span class="cmFlag" title="'+E(flagText(flag)+' · '+show(b,f,true)+' → '+show(a,f,true))+'">'+flag+'</span>':''
+}
+function annualGrowth(a,b,f,t,end=y){
+ const months=(end-t)*grain;
+ if(months<12||!good(a)||!good(b)||a<=0||b<=0||unit(f)==='%'||f==='rank'||f==='ivPP')return null;
+ const n=100*Math.expm1(Math.log(a/b)*12/months);
+ return good(n)?n:null
+}
+function baseContext(){
+ if(plot?.ss.length){
+  const s=plot.ss[mix()?2:0];
+  return {fn:s.fn,f:plot.field,label:s.label,ts:plot.ts,title:plot.title}
+ }
+ if(ixChart?.ss.length){
+  const s=ixChart.ss.find(s=>!ixHidden.has(s.i))||ixChart.ss[0];
+  return {fn:s.fn,f:ixField,label:s.label,ts:dates()}
+ }
+ if(tab()==='heat'||tab()==='moves'){
+  const f=tab()==='heat'?heatKey:moveKey;
+  return {fn:t=>aggregate(f,t,universe()),f,label:page===3?bench[basket]:uiText(57),ts:dates()}
+ }
+ const market=page===2||page===3,f=page===1&&tab()==='duel'?cmpKey:page===7?'net':page===4?rkField():page===8?'p':k;
+ const key=Object.hasOwn(metrics,f)?f:'c';
+ return {fn:t=>market?aggregate(key,t,universe()):val(main,key,t),f:key,label:page===3?bench[basket]:market?uiText(57):main,ts:dates()}
+}
+function baseReason(fn,f,t){
+ const a=fn(y),b=fn(t);
+ if(!good(b))return tr21('Нет данных','Missing value');
+ if(partialPeriod(t))return tr21('Неполный период','Incomplete period');
+ if(unit(f)==='%'||f==='rank')return '';
+ if(b<=0)return tr21('База ≤ 0','Base ≤ 0');
+ return baseFlag(a,b,f)==='⚠'?flagText('⚠'):''
+}
+function suggestBase(fn,f,ts){
+ const t=baseDate();
+ if(!good(fn(y))||!baseReason(fn,f,t))return null;
+ const valid=ts.filter(v=>v<y&&db.has(v)&&!baseReason(fn,f,v));
+ return valid.find(v=>v>t)??valid.at(-1)??null
+}
+function baseReport(){
+ const {fn,f,label,ts,title}=baseContext(),l=tr21,b=baseDate(),a=fn(y),why=baseReason(fn,f,b),alt=suggestBase(fn,f,ts);
+ const available=ts.filter(t=>baseAvailable(t)),picks=[...new Set([b,start(),alt,...extraBases.map(dateSlot),...intervals().map(i=>y-i),y-1].filter(t=>t!=null&&available.includes(t)))].sort((a,b)=>a-b);
+ const add=available.filter(t=>!picks.includes(t));
+ const alert=fixedBase!==null&&guide===null||fixedStart!==null&&dateSlot(fixedStart)!==start();
+ const absolute=unit(f)!=='%'&&f!=='rank';
+ const notice=alert?'<p class="cmFlag">'+l('Выбранная дата вне интервала или недоступна. Временно используется начало доступного интервала.','A pinned date is outside the range or unavailable. Using the start of the available range temporarily.')+'</p>':'';
+ const rows=picks.map(t=>{
+  const v=fn(t),d=sub(a,v),reason=baseReason(fn,f,t),cagr=annualGrowth(a,v,f,t);
+  return tr([cmd('applyBase',t,(t===b?'✓ ':'')+time(t),'more')+(partialPeriod(t)?' ◐':''),show(v,f,true),...(!absolute?[]:[show(d,f,true)]),change(a,v,f),...(!absolute?[]:[show(cagr,'pct')]),reason||'—'],t===b)
+ }).join('');
+ const suggest=alt!=null?'<div class="cmProposal"><b>'+time(b)+' · '+why+'</b><p>'+l('Предлагаемая база','Suggested base')+' · '+time(alt)+' · '+show(fn(alt),f,true)+' → '+show(a,f,true)+' '+change(a,fn(alt),f)+'</p>'+cmd('applyBase',alt,l('Выбрать ','Use ')+time(alt),'action')+'</div>':'';
+ const addDate=add.length?'<select id="extraBase">'+opt('',l('+ Добавить дату','+ Add date'),'')+add.map(t=>opt(t,time(t),null)).join('')+'</select>':'';
+ modal(l('Сравнение базовых дат','Compare base dates'),'<div class="cmReport"><div class="between"><b>'+E(label)+' · '+E(title||metrics[f]||f)+'</b><small>'+time(y)+' · '+show(a,f,true)+(partialPeriod(y)?' ◐':'')+'</small></div>'+notice+suggest+
+ (rows?'<div class="sheet">'+table([l('База','Base'),l('Значение','Value'),...(!absolute?[]:['Δ']),l('Изменение','Change'),...(!absolute?[]:['CAGR']),l('Проверка','Check')],rows)+'</div>':'<p>'+l('Нужны два отчётных периода.','Two reporting periods are required.')+'</p>')+
+ '<div class="row">'+addDate+(extraBases.length?cmd('clearBases','',l('Убрать добавленные даты','Clear added dates'),'more'):'')+cmd('applyBase','',l('База по началу просмотра','Follow range start'),'more')+'</div><p>'+l('Нажми дату, чтобы применить её ко всем сравнениям с базой. Изменения к предыдущему периоду и даты покупки сохраняются.','Click a date to apply it to all base comparisons. Previous-period changes and purchase dates stay independent.')+'</p><small>'+
+ l('⚠ Конечное значение в 100 и более раз выше базы. Это подсказка о возможном эффекте низкой базы. Ищем первый следующий полный период с положительным значением без ⚠. Если такого нет, проверяем более ранние даты. ↗ Рост от 1 000 %. ◐ В выгрузке пропущены отчёты. ≈ Оценка. — Нет данных или расчёт неприменим.','⚠ End value at least 100× the base. This flag is a guide. We suggest the first later complete positive period without this flag, or an earlier one if necessary. ↗ Growth of 1,000% or more. ◐ Missing reports. ≈ Estimate. — Missing or inapplicable.')+
+ '</small><p>'+l('CAGR — среднегодовой темп роста. Для положительных значений за 12 месяцев и более считаем (конец / база)^(12 / число месяцев) − 1. Для долей сравниваем разницу в процентных пунктах.','CAGR is compound annual growth over at least 12 months with positive endpoints. Formula (end / base)^(12 / months) − 1. Shares use percentage point differences.')+'</p></div>')
+}
+
+function baseSummary(ss,f,ts){
+ const l=tr21,s=ss[mix()?2:0],t=baseDate(),a=s.fn(y),v=s.fn(t),cagr=annualGrowth(a,v,f,t);
+ const flag=baseFlag(a,v,f),why=baseReason(s.fn,f,t),alt=why?suggestBase(s.fn,f,ts):null;
+ const desc=why||(flag?flagText(flag):'');
+ const msg=flag==='⚠'?l('⚠ Низкая база','⚠ Low base'):desc;
+ return '<div class="between cmBaseLine"><div class="row">'+cmd('baseInfo','',l('База','Base')+' · '+time(t)+'　'+show(v,f)+' ↗','more',hint(v,f))+
+ (good(cagr)?'<small title="'+l('Среднегодовой темп роста','Compound annual growth rate')+'">CAGR <b>'+show(cagr,'pct')+'</b></small>':'')+
+ (msg?cmd('baseInfo','',msg+(alt!=null?' · '+l('Рассмотреть ','Try ')+time(alt):''),'more cmFlag','title="'+E(desc)+'"'):'')+
+ (partialPeriod(y)?'<small class="cmFlag">◐ '+time(y)+'</small>':'')+'</div></div>'
+}
+function baseTip(s,t,f,display=mode){
+ if(display!==1&&display!==2)return '';
+ const b=display===2?t-1:baseDate(),from=s.fn(b),to=s.fn(t),flag=baseFlag(to,from,f);
+ return '<small>'+time(b)+' · '+show(from,f,true)+' → '+show(to,f,true)+(partialPeriod(b)||partialPeriod(t)?' ◐':'')+'</small>'+
+ (flag?'<small class="cmFlag">'+flag+' '+flagText(flag)+'</small>':'')
+}
 const $=id=>document.getElementById(id), E=x=>String(x??'').replace(/[<>"'&]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icons={logo:'M4 19V11L7 9V19ZM10 19V6L13 4V19ZM16 19V10L19 8V19Z',chart:'M3 19H21 M5 16V10 M11 16V5 M17 16V8',play:'M7 4L20 12L7 20Z',calendar:'M4 6H20V21H4Z M8 3V8 M16 3V8 M4 11H20',search:'M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15L21 21',down:'M6 9L12 15L18 9',info:'M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 11V16M12 7V7.5',close:'M5 5L19 19M19 5L5 19',tower:'M3 21H21M6 21V7L13 3V21M13 10H19V21M9 10V11M9 15V16M16 14V15'};
 const icon=k=>'<svg class="icon" viewBox="0 0 24 24" fill="'+(k==='logo'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
 const good=Number.isFinite,fmt=(x,n=2)=>x.toLocaleString(locale(),{maximumFractionDigits:n});
 function money(v,k='',full=false){if(!good(v))return '—';const a=Math.abs(v),[div,t]=full||k==='p'?[1,'']:a>=1e9?[1e9,(' '+uiText(0))]:a>=1e6?[1e6,(' '+uiText(1))]:a>=1e3?[1e3,(' '+uiText(2))]:[1,''];return (v<0?'−':'')+'$'+(k==='p'?a.toLocaleString(locale(),{minimumFractionDigits:2,maximumFractionDigits:2}):fmt(a/div))+t}
-function diff(a,b){return good(a)&&good(b)&&b>0?100*(a/b-1):null}
+function diff(a,b){
+ if(!good(a)||!good(b)||b<=0)return null;
+ const result=100*(a/b-1);
+ return good(result)?result:null
+}
 const percent=n=>good(n)?(n>0?'+':'')+fmt(n,1)+' %':'—';
 const dtag=n=>'<span class="delta '+(n>0?'positive':n<0?'negative':'flat')+'">'+percent(n)+'</span>';
 
@@ -2242,9 +2506,9 @@ function decode(bytes){
  return /[a-z][À-ÿ]|[À-ÿ][a-z]/i.test(west)?west:ru
 }
 const wanted=n=>/^(Corporations|.+ (Balance Sheet|Income Statement|Cash Flow Statement)) \d{4}-(?:0[1-9]|1[0-2])-01\.csv$/i.test(n);
-// CapMetrics 1.24 · Import diagnostics and read-only reconciliation
+// CapMetrics 1.22 · Import diagnostics and read-only reconciliation
 const L22=tr21,auTypes=['balance','income','flow'],auNames={market:'Corporations',balance:'Balance Sheet',income:'Income Statement',flow:'Cash Flow Statement'};
-const auTabs=()=>[['aHome',L22('Сводка','Summary')],['aMap',L22('Полнота','Coverage')],['aPeriods',L22('Сверка периодов','Reconciliation')],['aDiff',L22('Расхождения','Discrepancies')],['aSource',L22('Источники','Sources')],['aLog',L22('Журнал','Log')]];
+const auTabs=()=>[['aHome',L22('Сводка','Summary')],['aRollback',L22('Спорные даты','Flagged dates')],['aMap',L22('Полнота','Coverage')],['aPeriods',L22('Сверка периодов','Reconciliation')],['aDiff',L22('Расхождения','Discrepancies')],['aSource',L22('Источники','Sources')],['aLog',L22('Журнал','Log')]];
 let audit=null,auCache=null,auField='net',auIssue='',auFilter='all',auResult='all',auSearch='',auLogSearch='',auDiffSearch='',auPeriodSearch='',auMapType='all',auOffset=0,auFocus=null;
 const auStamp=date=>Number(date.slice(0,4))*12+Number(date.slice(5,7))-1;
 const auId=d=>JSON.stringify([d.date,d.type,norm(d.company)]);
@@ -2282,7 +2546,7 @@ function auVerify(d){
  }
  return ''
 }
-async function auImport(list,progress){
+async function auImport(list,progress,scan){
  const log=[],groups=new Map(),docs=[];
  let aux=0,other=0;
  const read=async item=>{
@@ -2291,12 +2555,15 @@ async function auImport(list,progress){
   let bytes;
   try{
    const file=item.kind==='file'?await item.getFile():item;
+   const cached=scan?.lookup(path,file);
+   if(cached)return cached;
    bytes=new Uint8Array(await file.arrayBuffer());
    const doc=parse(name,decode(bytes));
    if(!doc)throw Error(auMessage('naming'));
    doc.path=path;doc.name=item.name;
    const code=auVerify(doc);
    if(code)return {code,file:path,s:auStamp(doc.date),n:doc.company,info:doc.bad};
+   scan?.save(path,file,doc);
    return doc
   }catch(e){return {code:'invalid',s:auStamp(name.slice(-14,-4)),file:path,info:e.message||e.name,readError:bytes?'':e.name||'Error'}}
  };
@@ -2311,7 +2578,7 @@ async function auImport(list,progress){
    if(!groups.has(key))groups.set(key,[]);
    groups.get(key).push(d)
   }
-  progress(uiText(134)+' '+Math.min(i+24,list.length)+' '+uiText(135)+' '+list.length)
+  progress((scan?.previous?L22('Проверено','Checked'):uiText(134))+' '+Math.min(i+24,list.length)+' '+uiText(135)+' '+list.length)
  }
  for(const pack of groups.values()){
   const first=pack[0],conflict=pack.length>1&&pack.slice(1).some(d=>JSON.stringify(d.rows)!==JSON.stringify(first.rows));
@@ -2334,10 +2601,11 @@ function auDownloadButton(failed=false){
 }
 function auImportText(batch){
  const clean=s=>String(s).replace(/[\r\n\t]+/g,' ');
- const lines=['CapMetrics 1.24 · '+L22('Журнал импорта','Import log'),batch.importedAt,
+ const lines=['CapMetrics 1.26 · '+L22('Журнал импорта','Import log'),batch.importedAt,
   batch.failure||L22('Загружено отчётов','Reports loaded')+' · '+batch.used,
   L22('Всего CSV','Total CSV files')+' · '+batch.total,
   L22('Пропущено с предупреждениями','Skipped with warnings')+' · '+batch.log.length,''];
+ if(batch.rollback?.excluded)lines.push(L22('Исключено при откате','Excluded after rollback')+' · '+batch.rollback.excluded+' CSV',[...rollbackExcluded(batch.rollback)].join(', '),'');
  batch.log.forEach((x,i)=>{
   const file=clean(x.file.split(/[\\/]/).pop());
   lines.push((i+1)+'. '+file,'   ['+x.code+'] '+clean(auImportDetail(x,true)),'')
@@ -2349,7 +2617,7 @@ function auDownloadImport(failed){
  if(!batch)return;
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob(['\uFEFF',auImportText(batch)],{type:'text/plain;charset=utf-8'}));
- a.download='CapMetrics-1.24-import-'+batch.importedAt.slice(0,19).replace(/:/g,'-')+'.txt';
+ a.download='CapMetrics-1.26-import-'+batch.importedAt.slice(0,19).replace(/:/g,'-')+'.txt';
  document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
@@ -2584,8 +2852,9 @@ function auHome(a){
  const timelinePanel=auPanel(t('Покрытие по датам','Coverage by date'),'<div class="auBars">'+bands+'</div><div class="between"><small>'+csvDate(a.from)+'</small><small>'+csvDate(a.end)+'</small></div><div class="auLegend">'+dot('var(--accent)')+t('Полный набор','Complete')+dot('var(--gold)')+t('Частичный','Partial')+dot('var(--down)')+t('Нет списка','No roster')+'</div>',auGo('aLog',t('Журнал','Log')+' · '+auNum(a.log.length)));
  const ruleTable=table([t('Проверка','Test'),t('Совпало','Passed'),t('Разница','Mismatch'),t('Нет данных','No data')],auRules().map(([name],i)=>tr([cmd('auRule',i,name+' ↗','more'),...a.totals[i].map((n,j)=>'<b class="'+(j===1&&n?'negative':j===0?'positive':'')+'">'+auNum(n)+'</b>')])).join(''));
  const checks=auPanel(t('Сверка отчётности','Statement checks'),ruleTable,auGo('aDiff',t('Подробнее','Details')));
- const summary=auPanel(t('Состав импорта','Import breakdown'),'<div class="auItems">'+[[t('Основные CSV','Core CSVs'),audit.used],[t('Дополнительные банковские и страховые','Bank and insurance supplements'),audit.aux],[t('Прочие CSV','Other CSVs'),audit.other],[t('Исключено при загрузке','Excluded on import'),audit.log.length]].map(([l,z])=>'<div class="between"><span>'+l+'</span><b>'+auNum(z)+'</b></div>').join('')+'</div><small>'+t('Состав импорта указан для всей папки. Диаграммы и сверки учитывают даты в шапке.','Import counts cover the full folder. Charts and checks follow the header dates.')+'</small>',auGo('aSource',t('Источники','Sources')));
- return '<div class="cmKpis auKpis">'+kpis+'</div><div class="auPair">'+coverage+timelinePanel+checks+summary+'</div>'
+ const summary=auPanel(t('Состав импорта','Import breakdown'),'<div class="auItems">'+[[t('Основные CSV','Core CSVs'),audit.used],[t('Дополнительные банковские и страховые','Bank and insurance supplements'),audit.aux],[t('Прочие CSV','Other CSVs'),audit.other],[t('Исключено при загрузке','Excluded on import'),audit.log.length],...(audit.rollback?.excluded?[[t('Исключено при откате','Excluded after rollback'),audit.rollback.excluded]]:[])].map(([l,z])=>'<div class="between"><span>'+l+'</span><b>'+auNum(z)+'</b></div>').join('')+'</div><small>'+t('Состав импорта указан для всей папки. Диаграммы и сверки учитывают даты в шапке.','Import counts cover the full folder. Charts and checks follow the header dates.')+'</small>',auGo('aSource',t('Источники','Sources')));
+ const flagged=audit.rollback?'<div class="panel rbSummary between"><b>'+t('Спорных дат','Flagged dates')+' · '+audit.rollback.rows.length+'　'+t('Исключено','Excluded')+' · '+rollbackExcluded(audit.rollback).size+'</b>'+auGo('aRollback',t('Изменить решение','Change decision'))+'</div>':'';
+ return '<div class="cmKpis auKpis">'+kpis+'</div>'+flagged+'<div class="auPair">'+coverage+timelinePanel+checks+summary+'</div>'
 }
 function auMap(a){
  const t=L22,rows=[...a.names].filter(([key])=>key.includes(norm(auSearch))).sort((a,b)=>a[1].localeCompare(b[1]));
@@ -2629,6 +2898,7 @@ function auList(a){
 function auContent(){
  const a=auCalculate(),t=L22,kind=tab(),title=auTabs().find(x=>x[0]===kind)[1];
  if(kind==='aHome')return auHome(a);
+ if(kind==='aRollback')return rollbackEditor();
  if(kind==='aSource'){
   const tools=cmd('pick','main',E(main)+' ▾','action')+pickerSelect(auField,'auMetric');
   return auPanel(title,auSource(main,stampOf(y),grain,auField,true)+'<p class="note">'+t('Значения справа приведены как в CSV. Скобки обозначают отрицательное число. Формула относится к выбранному периоду.','Raw values match the CSV. Parentheses indicate negative values. The formula uses the selected period.')+'</p>',tools)
@@ -2653,15 +2923,106 @@ function auContent(){
 function auHelp(){
  modal(L22('Как работает аудит','How the audit works'),'<p>'+L22('Для каждой известной компании на дату проверяем баланс, прибыль и движение денег. Пропущенная выгрузка отмечается отдельно. При смешанной частоте ожидаем шаг самой частой серии.','For every company known on a date we expect a balance sheet, income statement and cash flow statement. Missing exports are flagged separately. Mixed histories use the finest frequency.')+'</p><p>'+L22('В балансе сопоставляем активы с суммой обязательств и капитала. Складываем операционную и прочую прибыль. Если в отчёте есть строка Profit Tax, вычитаем налог. Результат сравниваем с чистой прибылью. Денежные потоки проверяем по видам деятельности, остаткам и балансу.','Assets are checked against liabilities plus equity. We add operating and other profit, subtract tax if the report includes a Profit Tax row, then compare the result with net profit. Cash is checked against activity totals, opening and closing amounts and the balance sheet.')+'</p><p>'+L22('При отсутствии Year-to-date сверяем прибыль по Lifetime. Разницу до $2 включительно допускаем из-за округления. Пропуски исключаются из числа успешных сверок. Совпадение сумм за периоды проверяет согласованность расчёта. Оно не подтверждает правильность исходных данных игры.','Profit uses Lifetime when Year-to-date is absent. Rounding tolerance is $2. Missing values never count as passes. Matching period sums confirm internal consistency only. The game’s underlying data may still contain errors.')+'</p>')
 }
-function makeData(docs){
+function rollbackTotals(dates,files,total,pending=false){
+ const t=tr21;
+ return (pending?t('После применения','After applying'):t('Сейчас','Current'))+' · '+
+  t('исключено дат','dates excluded')+' '+dates+' / '+total+' · '+files+' CSV'
+}
+function rollbackEditor(){
+ const t=tr21,state=audit.rollback;
+ if(!state)return auPanel(t('Спорные даты','Flagged dates'),'<p class="note">'+t('В текущей партии нет спорных дат. При обновлении CapMetrics проверит порядок выгрузок снова.','No flagged dates in this game. Refresh to check export order again.')+'</p>');
+ const excluded=rollbackExcluded(state),stamp=new Intl.DateTimeFormat(locale(),{dateStyle:'short',timeStyle:'medium',hour12:false});
+ const date=s=>E(english?s:s.split('-').reverse().join('.'));
+ const tools=cmd('rollbackSelect','include',t('Вернуть все','Include all'),'action')+cmd('rollbackSelect','exclude',t('Исключить все','Exclude all'),'action');
+ const head=[t('Дата выгрузки','Export date'),t('Время записи Corporations','Corporations modified'),t('Опорная дата и время записи','Reference date and timestamp'),'CSV',t('Учитывать в расчётах','Include in calculations')];
+ const rows=state.rows.map(r=>{
+  const flag=r.partial?t('Неполная замена','Partial update'):r.marketOnly?t('Только Corporations','Corporations only'):'';
+  const cell=(i,body)=>'<div data-label="'+head[i]+'">'+body+'</div>';
+  const toggle='<label><input type="checkbox" data-rb-date="'+E(r.date)+'" aria-label="'+head[4]+' · '+date(r.date)+'" '+(excluded.has(r.date)?'':'checked')+'><span>'+t('Учтена','Included')+'</span><span>'+t('Исключена','Excluded')+'</span></label>';
+  return '<div class="rbEntry">'+cell(0,'<b>'+date(r.date)+'</b>'+(flag?'<small>'+flag+'</small>':''))+
+   cell(1,r.modified?stamp.format(r.modified):'—')+cell(2,date(r.base)+'<small>'+stamp.format(r.baseModified)+'</small>')+
+   cell(3,r.count)+cell(4,toggle)+'</div>'
+ }).join('');
+ const info=t('Здесь показаны все спорные даты партии, включая даты за пределами выбранного периода. Оставь галочки у тех, которые нужно учитывать.','All flagged dates are shown, including dates outside the selected range. Check the dates to include.');
+ return auPanel(t('Спорные даты','Flagged dates')+' · '+state.rows.length,
+  '<div id="rbEditor"><p>'+info+'</p><div class="rbGrid"><div class="rbEntry rbColumns">'+head.map(s=>'<div>'+s+'</div>').join('')+'</div>'+rows+'</div>'+
+  '<div class="between rbConfirm"><b id="rbTotals" aria-live="polite">'+rollbackTotals(excluded.size,state.excluded,state.rows.length)+'</b>'+
+  '<div class="row">'+cmd('rollbackSelect','reset',t('Сбросить изменения','Reset changes'),'more','disabled')+
+  cmd('rollbackApply','',t('Применить','Apply'),'primary','disabled')+'</div></div>'+
+  '<small>'+t('После применения показатели пересчитаются из кэша. Файлы игры останутся без изменений.','Applying recalculates metrics from cache. Your game files stay unchanged.')+'</small></div>',tools)
+}
+function rollbackPreview(action){
+ const state=audit.rollback,old=rollbackExcluded(state),next=new Set();
+ for(const field of $('rbEditor').querySelectorAll('[data-rb-date]')){
+  const date=field.dataset.rbDate;
+  if(action)field.checked=action==='reset'?!old.has(date):action==='include';
+  if(!field.checked)next.add(date)
+ }
+ const dirty=next.size!==old.size||[...next].some(date=>!old.has(date));
+ const files=state.rows.reduce((n,r)=>n+(next.has(r.date)?r.count:0),0);
+ $('rbTotals').textContent=rollbackTotals(next.size,files,state.rows.length,dirty);
+ for(const button of $('rbEditor').querySelectorAll('.rbConfirm button'))button.disabled=!dirty;
+ return next
+}
+
+// Older snapshots already contain excluded CSVs, but files also contains rejected
+// duplicates, conflicting copies and auxiliary reports. Only recover eligible paths.
+function rollbackDocuments(cache,meta,excluded){
+ const old=rollbackExcluded(meta.rollback);
+ const rejected=new Set(meta.log.filter(x=>x.code==='duplicate'||x.code==='conflict').map(x=>x.file));
+ const counts=new Map(),docs=[];
+ for(const [path,{doc}] of cache.files){
+  if(!cache.accepted.has(doc)&&!(old.has(doc.date)&&auNames[doc.type]&&!rejected.has(path)))continue;
+  counts.set(doc.date,(counts.get(doc.date)||0)+1);
+  if(!excluded.has(doc.date))docs.push(doc)
+ }
+ if(meta.rollback.rows.some(r=>counts.get(r.date)!==r.count)||!docs.some(d=>d.type==='market'))throw Error('Incomplete rollback cache');
+ return docs
+}
+async function applyRollback(){
+ if(busy||!reportCache||!audit?.rollback)return;
+ const t=tr21,excluded=rollbackPreview(),state=audit.rollback;
+ if($('rbEditor').querySelector('[data-a="rollbackApply"]').disabled)return;
+ const dlg=$('dlg'),prevent=e=>e.preventDefault();
+ busy=true;dlg.addEventListener('cancel',prevent);
+ try{
+  modal(t('Пересчёт показателей','Recalculating metrics'),'<p>'+t('Применяю выбор из кэша…','Applying cached reports…')+'</p>',false);
+  const docs=rollbackDocuments(reportCache,audit,excluded);
+  const before=rollbackExcluded(state);
+  const changed=new Set(state.rows.filter(r=>before.has(r.date)!==excluded.has(r.date)).map(r=>auStamp(r.date)));
+  const data=makeData(docs,changed);
+  readLedger(data,src,true,true);
+  navigate(6);switchTab('aRollback');
+  reportCache.accepted=new Set(docs);
+  audit={...audit,rollback:rollbackSelection(state.rows,excluded),used:docs.length,
+   markets:new Set(docs.filter(d=>d.type==='market').map(d=>auStamp(d.date)))};
+  auCache=ivCache=null;auOffset=0;auFocus=null;auIssue='';
+  let persisted=true;
+  try{await reportStorage(reportCache)}catch{persisted=false}
+  importSummary=[docs.length,audit.importedAt,audit.log.length,persisted&&importSummary[3],persisted];
+  notice=reportStatus(...importSummary);
+  dlg.close();render();
+  feedback(persisted?t('Выбор сохранён. Показатели пересчитаны.','Selection saved. Metrics recalculated.'):
+   t('Показатели пересчитаны только в этой вкладке. Не удалось сохранить выбор.','Recalculated in this tab only. Could not save your selection.'))
+ }catch(err){
+  modal(t('Не удалось пересчитать данные','Could not recalculate reports'),'<p>'+t('Проверь целостность кэша или обнови отчёты из папки.','Check the cache or refresh reports from the folder.')+'</p>')
+ }finally{busy=false;dlg.removeEventListener('cancel',prevent)}
+}
+function makeData(docs,changed=null){
  const seen=new Set(),out={};
+ // Raw snapshots depend only on files for their own date. Periods and trailing totals
+ // are derived later, from the entire updated ledger, including any removed dates.
+ if(changed){
+  for(const [stamp,rows] of ledger)if(!changed.has(stamp))out[stamp]=[...rows.values()];
+  docs=docs.filter(d=>changed.has(auStamp(d.date)))
+ }
  for(const d of docs){
  const id=[d.date,d.type,norm(d.company)].join('|');
  if(seen.has(id))throw Error((uiText(47)+' ')+d.name+uiText(48));
  seen.add(id);
  if(d.type==='market'&&new Set(d.entries.map(x=>norm(x.name))).size!==d.entries.length)throw Error((uiText(49)+' ')+d.name)
  }
- if(!docs.some(d=>d.type==='market'))throw Error(uiText(50));
+ if(!changed&&!docs.some(d=>d.type==='market'))throw Error(uiText(50));
  for(const [stamp,companies] of dataset(docs)){
  const rows=[];
  for(const a of companies.values()){
@@ -2679,12 +3040,12 @@ function makeData(docs){
 
 let view,pages,bench,colors,metrics;
 localizedLabels(()=>{
-view='C',pages=[uiText(51),uiText(52),uiText(53),uiText(54),uiText(55),uiText(56),L22('Аудит','Audit'),tr21('Анализ','Analysis')],bench=[uiText(57),uiText(58),uiText(59),uiText(60)],colors=['var(--accent)','var(--gold)','var(--up)','#fa8196','#35c9de','#a2c864'];
+view='C',pages=[uiText(51),uiText(52),uiText(53),uiText(54),uiText(55),uiText(56),L22('Аудит','Audit'),tr21('Анализ','Analysis'),tr21('Инвестиции','Investments')],bench=[uiText(57),uiText(58),uiText(59),uiText(60)],colors=['var(--accent)','var(--gold)','var(--up)','#fa8196','#35c9de','#a2c864'];
 metrics={c:uiText(61),p:uiText(62),r:uiText(63),op:uiText(64),other:uiText(65),before:uiText(25),tax:uiText(66),net:uiText(67),bank:uiText(68),ins:uiText(69),asset:uiText(70),growth:uiText(71),debt:uiText(72),e:uiText(73),h:uiText(11),free:uiText(74),leverage:uiText(75),liquid:uiText(76),roe:uiText(77),pb:uiText(78),pe:uiText(79),share:uiText(80),rank:uiText(81)};
 Object.assign(metrics,{shares:uiText(82),sharesDiff:uiText(83),paid:uiText(84),loans:uiText(36),issued:uiText(85),retained:uiText(86)});for(const [id,[title]] of Object.entries({...otherFields,...assets,...cashFields}))metrics[id]=title;A.forEach((f,i)=>metrics[D[i]]=(uiText(87)+' ')+assets[f][0]);Object.assign(metrics,{opMargin:uiText(88),netMargin:uiText(89),eps:uiText(90),dps:uiText(91),bvps:uiText(92)});
 });
 const perShare=['eps','dps','bvps'];
-const keys=Object.keys(metrics),flows=['op','other','tax','net','bank','ins',...O],ratios=['opMargin','netMargin','leverage','liquid','roe','share'],unit=k=>['shares','sharesDiff'].includes(k)?uiText(93):ratios.includes(k)?'%':k==='pb'||k==='pe'?'×':k==='rank'?uiText(94):k==='idx'?uiText(95):'USD';
+const keys=Object.keys(metrics),flows=['op','other','tax','net','bank','ins',...O],ratios=['opMargin','netMargin','leverage','liquid','roe','share'],unit=k=>k==='ivCount'?'':['shares','sharesDiff'].includes(k)?uiText(93):ratios.includes(k)?'%':k==='pb'||k==='pe'?'×':k==='rank'?uiText(94):k==='idx'?uiText(95):'USD';
 const sum=a=>a.length?a.reduce((x,y)=>x+y,0):null,ratio=(a,b,f=1)=>good(a)&&b>0?f*a/b:null,sub=(a,b)=>good(a)&&good(b)?a-b:null,sign=a=>a>0?'+':'';
 let db,ys,y,main,others,src,page=0,k='c',span=5,mode=0,style=0,basket=0,ref=-1,sort='c',desc=true,query='',only='',plot,notice='';
 const get=(n,t=y)=>db.get(t)?.by.get(norm(n)),val=(n,key,t=y)=>get(n,t)?.[key]??null;
@@ -2727,7 +3088,7 @@ function init(raw,label,refresh=false,changing=false){
  others=db.get(y).ranked.filter(c=>c.n!==main).slice(0,1).map(c=>c.n)
 }
 function show(a,key='c',full=false){
- if(!good(a))return '—';if(perShare.includes(key))return money(a,'p',full);if(key==='pct')return sign(a)+fmt(a,2)+' %';if(unit(key)===uiText(93))return '≈ '+(full||Math.abs(a)<1e6?fmt(a,0):fmt(a/1e6,2)+(' '+uiText(1)))+(' '+uiText(93));
+ if(!good(a))return '—';if(key==='ivPP')return sign(a)+fmt(a,2)+' '+uiText(242);if(key==='ivCount')return fmt(a,1);if(perShare.includes(key))return money(a,'p',full);if(key==='pct')return sign(a)+fmt(a,2)+' %';if(unit(key)===uiText(93))return '≈ '+(full||Math.abs(a)<1e6?fmt(a,0):fmt(a/1e6,2)+(' '+uiText(1)))+(' '+uiText(93));
  return unit(key)==='USD'?money(a,key,full):key==='rank'?'№ '+a:fmt(a,full?4:2)+' '+unit(key)
 }
 function paintPlot(node,ss,gid,ctx={plot,mode,style,guide}){
@@ -2736,7 +3097,8 @@ function paintPlot(node,ss,gid,ctx={plot,mode,style,guide}){
  const {ts,key}=chart,values=ss.flatMap(s=>s.arr).filter(good),bars=kind||mix();
  if(!values.length){node.innerHTML=('<div class="message">'+uiText(98)+'</div>');return}
  const W=node.clientWidth,H=node.clientHeight,l=W<480?72:102,r=W-20,b=H-28,t=13,ns=ts.length;
- const axis=chart.separate&&display?chart.ss.flatMap(s=>s.arr).filter(good):values;let lo=Math.min(...axis),hi=Math.max(...axis);
+ const axis=chart.separate&&display?chart.ss.flatMap(s=>s.arr).filter(good):values; 
+ let lo=Math.min(...axis),hi=Math.max(...axis);
  if(display===3){hi=Math.max(0,hi);lo=Math.min(0,lo)}if(bars||lo>0&&lo<hi*.3)lo=Math.min(0,lo);
  if(bars)hi=Math.max(0,hi);
  if(hi===lo){hi+=Math.max(1,Math.abs(hi)*.08);lo-=Math.max(1,Math.abs(lo)*.08)}
@@ -2762,6 +3124,9 @@ function paintPlot(node,ss,gid,ctx={plot,mode,style,guide}){
  s.arr.forEach((v,i)=>{
  if(!good(v))return;
  let xx=X(i),yy=Y(v);
+ if(display===2&&key==='pct'&&ss.length===1&&v>=9900&&step>24){
+  svg+='<text x="'+xx+'" y="'+Math.max(12,yy-9)+'" text-anchor="middle" style="fill:var(--gold);font-size:13px">⚠</text>'
+ }
  if(isBar){if(display===3&&ss.length===1&&step>84)svg+='<text x="'+xx+'" y="'+(v>=0?Math.max(11,yy-6):Math.min(b+8,yy+13))+'" text-anchor="middle">'+signedAmount(v,key)+'</text>';svg+='<rect rx="2" x="'+(xx+(j-count/2)*bw)+'" y="'+Math.min(yy,Y(0))+'" width="'+bw*.91+'" height="'+Math.max(.7,Math.abs(Y(0)-yy))+'" fill="'+(chart.gap?cvTone(-v):display===3&&chart.ss.length===1?(v<0?'var(--down)':'var(--up)'):j||gid||page===3?s.color:'url(#seriesBlue)')+'"/>';return}
  d+=(good(s.arr[i-1])?' L':' M')+xx+' '+yy;
  dots+='<circle cx="'+xx+'" cy="'+yy+'" r="'+(i===ns-1?4.7:step>14?3:1.6)+'" fill="'+s.color+'" stroke="var(--panel)" stroke-width="1"/>'
@@ -2793,10 +3158,10 @@ function dateControls(){
  const ranges=ruler();
  let compact='';
  if(ranges){
-  const heatView=tab()==='heat',value=heatView?heatYears:tab()==='moves'?moveYears:span;
-  compact=('<select id="compactPeriod" aria-label="'+uiText(100)+'">')+(heatView?menuRanges():[...menuRanges(),0]).map(n=>'<option value="'+n+'" '+(n===value?'selected ':'')+(n&&!db.has(y-n)?'disabled':'')+'>'+periodsLabel[n]+'</option>').join('')+'</select>'
+  const value=span;
+  compact=('<select id="compactPeriod" aria-label="'+uiText(100)+'">')+(value&&!menuRanges().includes(value)?opt(value,tr21('Свой период','Custom'),value):'')+[...menuRanges(),0].map(n=>'<option value="'+n+'" '+(n===value?'selected ':'')+(n&&!db.has(y-n)?'disabled':'')+'>'+periodsLabel[n]+'</option>').join('')+'</select>'
  }
- return '<div class="dateControls">'+ranges+compact+('<select id="date" aria-label="'+uiText(101)+'" title="'+uiText(101)+'">')+ys.slice().reverse().map(t=>opt(t,time(t),y)).join('')+'</select></div>'
+ return '<div class="dateControls">'+ranges+compact+rangePicker('<label class="cmTo">'+tr21('До','To')+('<select id="date" aria-label="'+uiText(101)+'" title="'+uiText(101)+'">')+ys.slice().reverse().map(t=>opt(t,(partialPeriod(t)?'◐ ':'')+time(t),y)).join('')+'</select></label>')+'</div>'
 }
 
 function startScreen(brand,misc){
@@ -2813,27 +3178,28 @@ function startScreen(brand,misc){
  const rows=files.map(([name,note],i)=>'<div class="cmFile"><b>'+name+'</b><small>'+note+'</small></div>').join('');
  const actions=(directory?cmd('refresh','',icon('refresh')+uiText(108),'action cmLoad'):'')+cmd('folder','',icon('folder')+uiText(103),directory?'action':'action cmLoad');
  $('root').className='C';
- $('root').innerHTML='<section class="cmWelcome panel"><div class="cmIntro"><span class="over">CAPITALISM LAB · CSV</span><h1>'+title+'</h1><p>'+intro+'</p>'+(directory?'<b>'+E(directory.name)+'</b>':'')+'<div class="row">'+actions+'</div><small>'+t('Файлы читаются на этом устройстве. Встроенных игровых данных нет.','Your files are read locally. No game data is bundled.')+'</small></div><div class="cmFiles"><h2>'+t('Какие файлы нужны','Report files')+'</h2>'+rows+'<small>'+t('Формат имени файла','Filename format')+'<br><code>Corporations YYYY-MM-01.csv</code></small></div></section>';
- $('foot').innerHTML='<span>CapMetrics · 1.24</span>'+projectLink(false,true)+cmd('help','',uiText(114),'more');
+ $('root').innerHTML='<section class="cmWelcome panel"><div class="cmIntro"><span class="over">CAPITALISM LAB · CSV</span><h1>'+title+'</h1><p>'+intro+'</p><p><strong>'+tr21('CapMetrics 1.26 рассчитана на Capitalism Lab 13.0.10. По отчётам из версий 13.0.13 и выше показатели не рассчитываются. Следующие версии CapMetrics будут поддерживать только Capitalism Lab 13.0.13.','CapMetrics 1.26 supports Capitalism Lab 13.0.10. It cannot calculate metrics from reports exported by 13.0.13 or later. Future CapMetrics releases will support only Capitalism Lab 13.0.13.')+'</strong></p>'+(directory?'<b>'+E(directory.name)+'</b>':'')+'<div class="row">'+actions+'</div><small>'+t('Последняя партия сохраняется в этом браузере и откроется при следующем запуске. Чтобы удалить кэш, нажми «Отключить папку».','The last game is stored in this browser and reopens automatically. Select Disconnect folder to clear the cache.')+'</small></div><div class="cmFiles"><h2>'+t('Какие файлы нужны','Report files')+'</h2>'+rows+'<small>'+t('Формат имени файла','Filename format')+'<br><code>Corporations YYYY-MM-01.csv</code></small></div></section>';
+ $('foot').innerHTML='<span>CapMetrics · 1.26</span>'+projectLink(false,true)+cmd('help','',uiText(114),'more');
 }
 function unloadReports(){
- auReset();ledger.clear();timeline=[];grain=nativeStep=12;labelUpdates.forEach(fn=>fn());external=false;setDirectory(null);importSummary=null;notice='';src='';
+ reportCache=null;
+ iv=ivCache=null;auReset();ledger.clear();timeline=[];grain=nativeStep=12;labelUpdates.forEach(fn=>fn());external=false;directory=null;importSummary=null;notice='';src='';
  db=ys=main=others=y=plot=rk=fc=cmpData=ixChart=null;fcPlots=[];page=0;query=only='';$('folder').value='';$('feedback').hidden=$('tip').hidden=true;
  resetUI()
 }
 
 function toolbar(){
  document.body.dataset.theme=theme;
- const brand='<div class="brand"><i>'+icon('logo')+'</i><span>CapMetrics</span>'+cmd('version','','1.24','version',('title="'+uiText(102)+'"'))+'</div>';
+ const brand='<div class="brand"><i>'+icon('logo')+'</i><span>CapMetrics</span>'+cmd('version','','1.26','version',('title="'+uiText(102)+'"'))+'</div>';
  // Display Analysis after Overview while keeping page IDs stable for internal links.
- const nav='<nav>'+[0,7,1,2,3,4,5,6].map(i=>cmd('page',i,pages[i],i===page?'active':'')).join('')+'</nav>';
+ const nav='<nav>'+[0,7,1,2,3,4,8,5,6].map(i=>cmd('page',i,pages[i],i===page?'active':'')).join('')+'</nav>';
  const pick=cmd('folder','',icon('folder')+('<span>'+uiText(103)+'</span>'),'action pickFolder',('title="'+uiText(104)+'" aria-label="'+uiText(104)+'"'));
  const label=directory?uiText(105)+directory.name+(english?'”':'»'):external?uiText(106):uiText(107);
  const refresh=cmd('refresh','',icon('refresh')+('<span>'+uiText(108)+'</span>'),'action refreshFolder','title="'+E(label)+'" aria-label="'+E(label)+'"');
  const misc=cmd('theme',theme==='dark'?'light':'dark',themeIcon(theme==='dark'),'action',('aria-label="'+uiText(109)+'" title="'+uiText(109)+'"'))+cmd('help','',icon('info'),'action',('aria-label="'+uiText(110)+'" title="'+uiText(110)+'"'));
  if(!db)return startScreen(brand,misc);
  $('lab').innerHTML='<div class="labinner">'+brand+nav+'<div class="actions">'+pick+refresh+misc+headerExtras()+'</div><div class="cmTimeline">'+grainTools()+dateControls()+'</div></div>';
- $('foot').innerHTML='<span>'+E(src)+' · '+time(ys[0])+' — '+time(ys.at(-1))+' · '+ys.length+(' '+uiText(111)+' ')+db.get(y).rows.length+(' '+uiText(112)+' ')+time(y)+' '+E(notice)+'</span><div class="row">'+projectLink(false,true)+(external?cmd('reset','',uiText(113),'more'):'')+cmd('help','',uiText(114),'more')+'</div>'
+ $('foot').innerHTML='<span>'+E(src)+' · '+time(ys[0])+' — '+time(ys.at(-1))+' · '+ys.length+(' '+uiText(111)+' ')+db.get(y).rows.length+(' '+uiText(112)+' ')+time(y)+' '+E(notice)+'</span><div class="row">'+rollbackBadge()+projectLink(false,true)+(external?cmd('reset','',uiText(113),'more'):'')+cmd('help','',uiText(114),'more')+'</div>'
 }
 function sourceLabel(){
  const recent=!external&&directory;
@@ -2859,47 +3225,258 @@ function pickList(q){
 function setMain(n){
  if(!get(n))return;
  const prev=main;main=get(n).n;others=others.map(q=>q===main?prev:q).filter(q=>q!==main);
- if(mode===1&&!(val(main,k,start())>0))mode=0
+ if(mode===1&&!(val(main,k,baseDate())>0))mode=0
 }
 function pickYear(t){
  y=t;if(!db.has(y-span))span=0;
  main=get(main)?.n||db.get(y).ranked[0]?.n||db.get(y).rows[0].n;
  others=others.map(n=>get(n)?.n).filter(n=>n&&n!==main);
- if(mode===1&&page<2&&!(val(main,k,start())>0))mode=0
+ if(mode===1&&page<2&&!(val(main,k,baseDate())>0))mode=0
 }
-// Folder references and watchlist names are browser-local. No CSV contents are persisted.
-let directory=null,external=false,busy=false,fallbackRefresh=false,folderRevision=0,feedbackTimer;
+// Older 1.26 snapshots stored a single choice for the whole group.
+function rollbackExcluded(state){
+ return new Set(state?.rows.filter(r=>r.excluded??(state.choice==='exclude')).map(r=>r.date))
+}
+function rollbackSelection(rows,excluded){
+ const selected=rows.map(r=>({...r,excluded:excluded.has(r.date)}));
+ return {choice:!excluded.size?'keep':excluded.size===rows.length?'exclude':'mixed',rows:selected,
+  excluded:selected.reduce((sum,r)=>sum+(r.excluded?r.count:0),0)}
+}
+// Compare export dates with file modification times, never with the browser clock.
+// Only accepted CSVs participate: duplicate copies can have arbitrary timestamps.
+function rollbackCandidates(docs,files,previous){
+ const groups=new Map();
+ for(const doc of docs){
+  let g=groups.get(doc.date);
+  if(!g){g={date:doc.date,market:0,times:[],count:0};groups.set(doc.date,g)}
+  const stamp=files.get(doc.path)?.modified;
+  g.count++;
+  if(!good(stamp)||stamp<=0||stamp>8640000000000000)continue;
+  if(doc.type==='market')g.market=stamp;
+  else g.times.push(stamp)
+ }
+ const excluded=rollbackExcluded(previous);
+ const held=new Map(previous?.rows.filter(r=>excluded.has(r.date)).map(r=>[r.date,r]));
+ const rows=[];
+ let peak=null;
+ for(const date of [...groups.keys()].sort()){
+  const {market,times,count}=groups.get(date),old=held.get(date);
+  // The interval must cover Corporations and both middle financial timestamps.
+  // Disjoint intervals imply a strict majority on each side, even for an even count.
+  times.sort((a,b)=>a-b);
+  const low=Math.min(market,times[(times.length-1)>>1]??market);
+  const high=Math.max(market,times[times.length>>1]??market);
+  const complete=market>0&&times.length===count-1;
+  const reversed=complete&&peak&&high<peak.low;
+  // A partial rewrite of an excluded period must not bring it back prematurely.
+  if(peak&&old&&(!complete||low<=Math.max(old.threshold,peak.low))){
+   const base=peak.low>=old.threshold?{base:peak.date,baseModified:peak.market,threshold:peak.low}:old;
+   rows.push({...old,...base,count,modified:market,partial:!complete||high>=base.threshold,marketOnly:count===1||peak.count===1});
+   continue
+  }
+  if(reversed){
+   rows.push({date,count,modified:market,base:peak.date,baseModified:peak.market,
+    threshold:peak.low,marketOnly:count===1||peak.count===1});
+  }else if(complete&&(!peak||low>=peak.low))peak={date,low,market,count}
+ }
+ return rows
+}
+
+async function checkRollback(batch,files,previous){
+ const rows=rollbackCandidates(batch.docs,files,previous);
+ if(!rows.length)return true;
+ const known=new Map(previous?.rows.map(r=>[r.date,r]));
+ const excluded=new Set(),prior=rollbackExcluded(previous);
+ const review=rows.filter(r=>{
+  const old=known.get(r.date);
+  if(prior.has(r.date)){excluded.add(r.date);return false}
+  return !old||old.base!==r.base||old.baseModified!==r.baseModified||old.modified!==r.modified
+ });
+ if(review.length){
+  const choice=await askRollback(review);
+  if(choice==='cancel')return false;
+  if(choice==='exclude')for(const r of review)excluded.add(r.date)
+ }
+ if(excluded.size){
+  batch.docs=batch.docs.filter(d=>!excluded.has(d.date));
+  batch.used=batch.docs.length
+ }
+ // Audit metadata and document membership are committed together in IndexedDB.
+ batch.rollback=rollbackSelection(rows,excluded);
+ return true
+}
+
+function rollbackDetails(rows,excluded){
+ const t=tr21,stamp=new Intl.DateTimeFormat(locale(),{dateStyle:'short',timeStyle:'medium',hour12:false});
+ const date=s=>english?s:s.split('-').reverse().join('.');
+ const item=(d,ms,note,cls)=>'<div class="rbDate '+cls+'"><b>'+E(date(d))+'</b><span>'+note+'</span><time>'+(ms?E(stamp.format(ms)):'—')+'</time></div>';
+ let last='',list='';
+ for(const r of rows){
+  if(last!==r.base)list+=item(r.base,r.baseModified,t('Опорная дата','Reference date'),'rbBase');
+  last=r.base;
+  const status=excluded?(excluded.has(r.date)?t('Исключена','Excluded'):t('Учтена','Included'))+' · ':'';
+  list+=item(r.date,r.modified,status+(r.partial?t('Неполная замена','Partial update'):r.count+' CSV'),'')
+ }
+ return '<div class="rbPanel"><p>'+t('Порядок записи CSV расходится с игровыми датами. Такое бывает после загрузки старого сохранения или ручной правки файлов.','File timestamps disagree with the order of game dates. This can happen after loading an earlier save or editing CSVs manually.')+'</p>'+
+  '<div class="rbHead"><b>'+t('Спорных дат','Dates to review')+' · '+rows.length+'</b><small>'+t('Время изменения Corporations','Corporations modified')+'</small></div>'+
+  '<div class="rbList" tabindex="0">'+list+'</div>'+
+  (rows.some(r=>r.marketOnly)?'<small>'+t('Для части дат доступен только Corporations. Проверь порядок выгрузок.','Some dates only have Corporations. Check the export order.')+'</small>':'')+
+  '<small>'+t('Исключение действует только в CapMetrics. Файлы игры останутся на диске.','Exclusions apply only in CapMetrics. Your files stay on disk.')+'</small></div>'
+}
+function askRollback(rows){
+ const t=tr21,dlg=$('dlg');
+ const button=(id,label,cls)=>'<button data-rollback="'+id+'" class="'+cls+'">'+label+'</button>';
+ modal(t('Возможный откат сохранения','Possible save rollback'),rollbackDetails(rows)+
+  '<div class="row rbActions">'+button('exclude',t('Исключить спорные даты','Exclude flagged dates'),'primary')+
+  button('keep',t('Оставить всё','Keep all'),'action')+button('cancel',t('Отмена','Cancel'),'more')+'</div>',false);
+ return new Promise(resolve=>{
+  const finish=choice=>{
+   dlg.removeEventListener('cancel',cancel);
+   dlg.removeEventListener('click',click);
+   if(choice!=='cancel')modal(uiText(130),'<p id="progress">'+t('Обрабатываю отчёты…','Processing reports…')+'</p>',false);
+   resolve(choice)
+  };
+  const cancel=()=>finish('cancel'),click=e=>{
+   const button=e.target.closest('[data-rollback]');
+   if(button)finish(button.dataset.rollback)
+  };
+  dlg.addEventListener('cancel',cancel);
+  dlg.addEventListener('click',click);
+  dlg.querySelector('[data-rollback="cancel"]').focus({preventScroll:true})
+ })
+}
+function rollbackBadge(){
+ const state=audit?.rollback;
+ if(!state)return '';
+ const n=rollbackExcluded(state).size;
+ return cmd('rollbackInfo','',n?tr21('Исключено дат','Dates excluded')+' · '+n+(n<state.rows.length?' / '+state.rows.length:''):tr21('Спорные даты учтены','Flagged dates included')+' · '+state.rows.length,'more rbBadge')
+}
+function rollbackInfo(){
+ const state=audit.rollback,t=tr21;
+ modal(state.excluded?t('Исключено из расчётов','Excluded from calculations')+' · '+state.excluded+' CSV':t('Сохранена вся история','Full history retained'),
+  rollbackDetails(state.rows,rollbackExcluded(state))+'<div class="row rbActions">'+cmd('rollbackEdit','',t('Изменить решение','Change decision'),'primary')+'<small>'+t('Аудит → Спорные даты','Audit → Flagged dates')+'</small></div>')
+}
+let directory=null,external=false,busy=false,fallbackRefresh=false,feedbackTimer;
+// An explicit folder selection always reloads, even after a successful restore.
+let reportCache=null;
+function beginReportScan(handle,label,refresh){
+ const previous=refresh&&reportCache&&reportCache.handle===handle&&reportCache.label===label?reportCache:null;
+ const files=new Map();
+ let reused=0,added=0,updated=0,removed=0;
+ return {
+  previous,files,
+  lookup(path,file){
+   const old=previous?.files.get(path);
+   if(!old||!good(file.size)||!(file.lastModified>0)||old.size!==file.size||old.modified!==file.lastModified)return null;
+   files.set(path,old);reused++;
+   return old.doc
+  },
+  save(path,file,doc){
+   if(previous?.files.has(path))updated++;else added++;
+   files.set(path,{size:file.size,modified:file.lastModified,doc})
+  },
+  finish(docs){
+   // Compare accepted documents after resolving duplicates and conflicts, even for cache hits.
+   const accepted=new Set(docs),changed=previous?new Set():null;
+   if(previous){
+    for(const path of previous.files.keys())if(!files.has(path))removed++;
+    for(const d of accepted)if(!previous.accepted.has(d))changed.add(auStamp(d.date));
+    for(const d of previous.accepted)if(!accepted.has(d))changed.add(auStamp(d.date))
+   }
+   const stats=!previous?'':!added&&!updated&&!removed?tr21('Без изменений','No changes')+' · '+reused+' CSV':
+    tr21('Новых','New')+' '+added+' · '+tr21('Изменено','Changed')+' '+updated+' · '+tr21('Удалено','Removed')+' '+removed+' · '+tr21('Без изменений','Unchanged')+' '+reused;
+   return {changed,stats,cache:{handle,label,files,accepted}}
+  }
+ }
+}
 const canPickDirectory=()=>typeof window.showDirectoryPicker==='function'&&window.isSecureContext;
-function lastDirectory(value){
+// One snapshot per HTML path. Keep the manifest and all chunks in one transaction
+// so an interrupted write cannot mix reports from different games.
+function reportStorage(value){
  return new Promise((resolve,reject)=>{
+  const key=location.pathname,range=IDBKeyRange.bound([key,0],[key,Infinity]);
   const open=indexedDB.open('CapMetrics.Share.Graphite.sources',1);
   open.onupgradeneeded=()=>open.result.createObjectStore('folders');
   open.onerror=()=>reject(open.error);
+  open.onblocked=()=>{
+   open.onsuccess=()=>open.result.close();
+   reject(Error('Storage blocked'))
+  };
   open.onsuccess=()=>{
    const cache=open.result;
+   let tx;
    try{
-    const tx=cache.transaction('folders',value===undefined?'readonly':'readwrite'),store=tx.objectStore('folders');
-    const req=value===undefined?store.get('recent'):value===null?store.delete('recent'):store.put(value,'recent');
-    tx.oncomplete=()=>{cache.close();resolve(req.result)};
-    tx.onabort=()=>{cache.close();reject(tx.error)}
-   }catch(e){cache.close();reject(e)}
+    tx=cache.transaction('folders',value===undefined?'readonly':'readwrite');
+    const store=tx.objectStore('folders');
+    tx.onabort=()=>reject(tx.error);
+    if(value===undefined){
+     const parts=store.getAll(range),recent=store.get('recent');
+     tx.oncomplete=()=>resolve({parts:parts.result,recent:recent.result});
+     return
+    }
+    store.delete(range);
+    if(value?.handle)store.put(value.handle,'recent');else store.delete('recent');
+    if(value){
+     const {handle,label,files,accepted}=value;
+     let index=0,chunk=[];
+     // Store membership alongside each doc. A Set cloned separately would lose
+     // object identity and make every date look changed on first refresh.
+     for(const [path,file] of files){
+      chunk.push([path,file,accepted.has(file.doc)]);
+      if(chunk.length===256){store.put(chunk,[key,++index]);chunk=[]}
+     }
+     if(chunk.length)store.put(chunk,[key,++index]);
+     store.put({schema:1,handle,label,audit,cvKey,count:files.size,chunks:index},[key,0])
+    }
+    tx.oncomplete=()=>resolve()
+   }catch(e){reject(e);tx?.abort()}
+   finally{cache.close()}
   }
  })
 }
-async function restoreDirectory(){
- if(!canPickDirectory())return;
- const revision=folderRevision;
- try{
-  const saved=await lastDirectory();
-  if(revision===folderRevision&&!busy&&!external&&saved?.kind==='directory'){
-   directory=saved;toolbar();revealPeriod();
-   const label=document.querySelector('.sourceLabel');if(label)label.outerHTML=sourceLabel()
-  }
- }catch{}
+function unpackReports([info,...chunks]){
+ if(info?.schema!==1||chunks.length!==info.chunks||!Array.isArray(info.audit?.log)||
+    !(info.audit.markets instanceof Set)||!good(Date.parse(info.audit.importedAt))||
+    typeof info.label!=='string'||!info.cvKey?.startsWith('CapMetrics.watch.v1.'))throw Error('Invalid snapshot');
+ const files=new Map(),accepted=new Set();
+ for(const chunk of chunks)for(const [path,file,used] of chunk){
+  if(file.doc.path!==path||!Array.isArray(file.doc.rows))throw Error('Invalid report');
+  files.set(path,file);
+  if(used)accepted.add(file.doc)
+ }
+ if(files.size!==info.count||accepted.size!==info.audit.used)throw Error('Incomplete snapshot');
+ return {handle:canPickDirectory()?info.handle:null,label:info.label,files,accepted}
 }
-function setDirectory(handle){
- folderRevision++;directory=handle;
- lastDirectory(handle).catch(()=>{})
+async function restoreDirectory(){
+ let saved;
+ try{saved=await reportStorage()}catch{if(!busy&&!external)render();return}
+ if(busy||external)return;
+ if(saved.parts.length){
+  try{
+   const cache=unpackReports(saved.parts),info=saved.parts[0];
+   readLedger(makeData([...cache.accepted]),cache.label+' · CSV',false);
+   cvLoadKey(info.cvKey);
+   auReset(info.audit);
+   reportCache=cache;directory=cache.handle;external=true;
+   importSummary=[audit.used,audit.importedAt,audit.log.length,true];notice=reportStatus(...importSummary);
+   render();
+   feedback(tr21('Открыт кэш. Для проверки новых CSV нажми «Обновить».','Opened cached reports. Click Refresh to check for new CSVs.'));
+   return
+  }catch{
+   unloadReports();
+   feedback(tr21('Не удалось восстановить кэш. Загрузи отчёты из папки.','Could not restore the cache. Load reports from the folder.'))
+  }
+ }
+ if(canPickDirectory()&&saved.recent?.kind==='directory')directory=saved.recent;
+ render()
+}
+async function disconnectReports(){
+ if(busy)return;
+ busy=true;
+ let cleared=true;
+ try{await reportStorage(null)}catch{cleared=false}finally{busy=false}
+ unloadReports();render(true);
+ if(!cleared)feedback(tr21('Не удалось очистить кэш. Проверь настройки хранилища браузера.','Could not clear the cache. Check browser storage settings.'))
 }
 function feedback(text){
  const box=$('feedback');clearTimeout(feedbackTimer);box.textContent=text;box.hidden=false;
@@ -2953,29 +3530,39 @@ async function loadReports(handle,files,refresh){
   if(handle)await collectReports(handle,list);
   else for(const file of files)if(/\.csv$/i.test(file.name))list.push(file);
   if(!list.length)throw Error(uiText(132)+label+uiText(133));
-  const batch=await auImport(list,progress),{docs,log:skipped}=batch;
-  if(!docs.some(d=>d.type==='market')||refresh&&batch.log.some(r=>!['duplicate','naming'].includes(r.code)))return auFailed(batch,refresh);
-
-
-
-
-
-
-
-
-
-
-  const data=makeData(docs);
-  const prior=y,oldCompany=main,oldSpan=span;
-  readLedger(data,label+' · CSV',refresh);
-  await cvLoad(handle,label,refresh);
-  const meta={...batch,markets:new Set(docs.filter(d=>d.type==='market').map(d=>auStamp(d.date)))};delete meta.docs;if(!refresh)auReset(meta);else{audit=meta;auCache=null;auOffset=0;auFocus=null;auIssue=''}
-  external=true;setDirectory(handle);
-  const when=new Date().toLocaleTimeString(locale(),{hour12:false});
-  importSummary=[docs.length,when,skipped.length];notice=reportStatus(...importSummary);
+  const scan=beginReportScan(handle,label,refresh);
+  const batch=await auImport(list,progress,scan),skipped=batch.log;
+  if(!batch.docs.some(d=>d.type==='market')||refresh&&skipped.some(r=>!['duplicate','naming'].includes(r.code)))return auFailed(batch,refresh);
+  if(!await checkRollback(batch,scan.files,scan.previous?audit?.rollback:null)){
+   dlg.close();return
+  }
+  const {docs}=batch;
+  const {changed,stats,cache}=scan.finish(docs);
+  const prior=y,oldCompany=main,oldSpan=span,rebuild=!changed||changed.size>0;
+  if(rebuild){
+   readLedger(makeData(docs,changed),label+' · CSV',refresh,!!audit?.rollback);
+   await cvLoad(handle,label,refresh)
+  }
+  const meta={...batch,markets:new Set(docs.filter(d=>d.type==='market').map(d=>auStamp(d.date)))};delete meta.docs;
+  if(!refresh)auReset(meta);
+  else{
+   failedImport=null;audit=meta;
+   if(rebuild){auCache=null;auOffset=0;auFocus=null;auIssue=''}
+  }
+  reportCache=cache;
+  external=true;directory=handle;
+  progress(tr21('Сохраняю отчёты в браузере…','Saving reports in this browser…'));
+  let persisted=true;
+  try{await reportStorage(cache)}catch{
+   persisted=false;
+   // Keep the last working snapshot on a failed refresh, never a different game.
+   if(!scan.previous)try{await reportStorage(null)}catch{}
+  }
+  importSummary=[docs.length,meta.importedAt,skipped.length,false,persisted];notice=reportStatus(...importSummary);
   dlg.close();render(!refresh);
-  const status=label+' · '+docs.length+(' '+uiText(140)+' ')+time(ys.at(-1));
+  const status=stats||label+' · '+docs.length+(' '+uiText(140)+' ')+time(ys.at(-1));
   if(skipped.length)auWarnings(batch,status);
+  else if(!persisted)feedback(tr21('Отчёты открыты только в этой вкладке. Не удалось сохранить кэш.','Reports are available only in this tab. The cache could not be saved.'));
   else feedback((refresh?uiText(143):uiText(144))+' · '+status+(refresh&&prior!==y?(' '+uiText(145)+' ')+time(y):'')+(refresh&&oldCompany!==main&&page<2?(' '+uiText(146)+' ')+main:'')+(refresh&&oldSpan!==span?(' '+uiText(147)):''))
  }catch(err){importError(err)}
  finally{busy=false;dlg.removeEventListener('cancel',prevent)}
@@ -2988,7 +3575,7 @@ function tooltip(e){const fa=e.target.closest('[data-fa]');if(fa)return faTip(fa
  const point=e.target.closest('[data-point]');if(point)return pointTip(point,e);
  const h=e.target.closest('[data-i]'),tip=$('tip');if(!h||!plot){tip.hidden=true;return}
  const i=+h.dataset.i,{ss,key,ts}=plot;
- tip.innerHTML='<b>'+time(ts[i])+'</b>'+ss.map(s=>'<div class="between"><span>'+dot(s.color)+' '+E(s.label)+'</span><b>'+(mode===3?signedAmount(s.arr[i],key,true):show(s.arr[i],key,true))+'</b></div>'+((unit(plot.field??k)==='USD'||mix())&&mode!==3?tipYear(s,plot.field??k,ts[i]):'')).join('');
+ tip.innerHTML='<b>'+time(ts[i])+'</b>'+ss.map(s=>'<div class="between"><span>'+dot(s.color)+' '+E(s.label)+'</span><b>'+(mode===3?signedAmount(s.arr[i],key,true):show(s.arr[i],key,true))+'</b></div>'+baseTip(s,ts[i],plot.field??k)+((unit(plot.field??k)==='USD'||mix())&&mode!==3?tipYear(s,plot.field??k,ts[i]):'')).join('');
  positionTip(h,e)
 }
 function positionTip(h,e){
@@ -3230,7 +3817,10 @@ async function cvFolderId(handle,label){
 async function cvLoad(handle,label,refresh){
  const key='CapMetrics.watch.v1.'+await cvFolderId(handle,label);
  if(refresh&&cvKey===key)return;
- cvReset();cvKey=key;cvStars=new Map();cvSaved=true;
+ cvLoadKey(key)
+}
+function cvLoadKey(key){
+ cvReset();cvKey=key;ivReset();cvStars=new Map();cvSaved=true;
  try{
   const saved=JSON.parse(localStorage.getItem(key)||'[]');
   for(const name of saved)if(typeof name==='string'&&name)cvStars.set(norm(name),name)
@@ -3388,8 +3978,8 @@ function cvMonitor(rows,ts){
  const leaders=rows.filter(r=>good(r.gain)).sort((a,b)=>b.gain-a.gain);
  const side=head(l('Финансовый результат','Profit breakdown'),time(y))+mix+
   head(names[f],cmd('sub','race',l('Гонка ↗','Race ↗'),'more'))+
-  '<div class="quick legend"><span>'+l('Компания','Company')+'</span><span>'+uiText(292)+'</span><span>'+uiText(264)+' '+start()+'</span></div>'+
-  top.map(r=>cmd('cvPeer',r.n,'<span><small>'+E(r.n)+' ↗</small><b>'+money(r[f])+'</b></span>'+change(r[f],val(r.n,f,y-1),f)+change(r[f],val(r.n,f,start()),f),'quick')).join('')+
+  '<div class="quick legend"><span>'+l('Компания','Company')+'</span><span>'+uiText(292)+'</span><span>'+uiText(264)+' '+baseDate()+'</span></div>'+
+  top.map(r=>cmd('cvPeer',r.n,'<span><small>'+E(r.n)+' ↗</small><b>'+money(r[f])+'</b></span>'+change(r[f],val(r.n,f,y-1),f)+change(r[f],val(r.n,f,baseDate()),f),'quick')).join('')+
   faNote(l('Лидер роста прибыли','Largest profit gain')+' · '+(leaders[0]?.gain>0?cvCompare(leaders[0].n)+' '+cvDelta(leaders[0].gain):'—'))+
   faNote(l('Максимальное снижение','Largest decline')+' · '+(leaders.at(-1)?.gain<0?cvCompare(leaders.at(-1).n)+' '+cvDelta(leaders.at(-1).gain):'—'));
  return trendCards(6,cards)+'<div class="layout">'+line+panel(side,'side trendPeers')+'</div>'+
@@ -3492,7 +4082,7 @@ function cvPoint(t){
  modal(cvLabels()[f]+' · '+time(t),table([l('Компания','Company'),l('Значение','Value'),l('Разрыв','Gap')],[{n:main},...rivals].map(({n})=>tr([cmd('cvDetails',JSON.stringify([n,t]),E(n)+' ↗','more'),money(val(n,f,t),'',true),cvDelta(cvGap(n,f,t),true)])).join(''))+faNote(l('Разрыв = конкурент − мы.','Gap = competitor − us.')))
 }
 function faSource(f,t,fromSignals=false){
- const l=tr21,names=faLabels(),x=faRow(main,t),b=fromSignals||tab()==='alerts'?t-1:faBase==='first'?start():faBase==='year'?t-12/grain:t-1,p=faRow(main,b);
+ const l=tr21,names=faLabels(),x=faRow(main,t),b=fromSignals||tab()==='alerts'?t-1:faBase==='first'?baseDate():faBase==='year'?t-12/grain:t-1,p=faRow(main,b);
  const h=dates().filter(v=>v<=t).map(t=>faRow(main,t,f in faItems));
  const d=sub(x[f],p[f]),title=names[f]||f;
  const cards='<div class="faCards">'+cvKpi(time(b),faFmt(p[f],f),'')+cvKpi(time(t),faFmt(x[f],f),'')+cvKpi(l('Изменение','Change'),faFmt(d,f,true),faPct.includes(f)?'':percent(diff(x[f],p[f])),[],cvTone(d))+'</div>';
@@ -3522,7 +4112,7 @@ function faPeriod(t){
 }
 
 function faView(){
- const l=tr21,names=faLabels(),part=tab(),ts=dates(),base=faBase==='first'?start():faBase==='year'?y-12/grain:y-1;
+ const l=tr21,names=faLabels(),part=tab(),ts=dates(),base=faBase==='first'?baseDate():faBase==='year'?y-12/grain:y-1;
  const h=ts.map(t=>faRow(main,t,part==='costs')),x=h.at(-1),p=h.find(v=>v.t===base)||faRow(main,base,part==='costs');
  const delta=f=>sub(x[f],p[f]),title=f=>names[f]||f;
  if(good(x.cost)&&!good(x.reportedCost))names.cost+=' ≈';
@@ -3545,7 +4135,7 @@ function faView(){
  const trend=(f,picker,extra=[])=>hero({field:trendField(f),title:E(title(f)),action:'faDate',picker,
   note:(faFormula(f)||'')+' '+faLink(f,y,l('Подробнее','Details')),
   series:[{label:main,color:colors[0],fn:t=>lookup(t,f)},...extra]});
- const basic=(part==='alerts'?'':'<div class="cmTop between faControls"><div class="row"><b>'+time(y)+'</b><small>'+l('База сравнения','Comparison base')+' · '+time(base)+'</small></div>'+seg('faBase',[['prev',l('Предыдущий период','Previous period')],['year',l('Год назад','Year ago')],['first',l('Начало интервала','Range start')]],faBase)+'</div>')+
+ const basic=(part==='alerts'?'':'<div class="cmTop between faControls"><div class="row"><b>'+time(y)+'</b><small>'+l('База сравнения','Comparison base')+' · '+time(base)+'</small></div>'+seg('faBase',[['prev',l('Предыдущий период','Previous period')],['year',l('Год назад','Year ago')],['first',l('База в шапке','Header base')]],faBase)+'</div>')+
  (part!=='alerts'&&!p.n?faNote(l('На базовую дату отчёта компании нет. Разницы недоступны.','No report for the company on the baseline date. Changes are unavailable.')):'');
  const ranks=(steps,empty=l('Изменений нет или данных недостаточно.','No changes or insufficient data.'))=>{
   const list=steps.filter(s=>good(s.v)&&s.v!==0).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)),max=Math.abs(list[0]?.v)||1;
@@ -3658,13 +4248,13 @@ tabs=[
  [['duel',uiText(153)],['home',uiText(154)],['all',uiText(155)],...cvTabs()],
  [['summary',uiText(156)],['home',uiText(154)],['heat',uiText(157)],['leaders',uiText(158)],['all',uiText(152)]],
  [['indexes',uiText(156)],['home',uiText(154)],['moves',uiText(159)],['members',uiText(160)],['heat',uiText(157)],['leaders',uiText(158)],['all',uiText(152)]],
- [['board',uiText(156)],['home',uiText(155)],['past',uiText(161)],['moves',uiText(159)]], [['forecast',uiText(56)]],auTabs(),faTabs()
+ [['board',uiText(156)],['home',uiText(155)],['past',uiText(161)],['moves',uiText(159)]], [['forecast',uiText(56)]],auTabs(),faTabs(),ivTabs()
 ];
 });
 const activeTab=tabs.map(a=>a[0][0]),tab=()=>activeTab[page];
 const competitorTabs=new Set(cvTabs().map(([id])=>id));
 const inCompetitors=(v=tab())=>page===1&&competitorTabs.has(v);
-let sectionId=-1,moveKey='c',moveYears=1,moveOrder=0,moveFilter='',returnTab='',lastChartStyle=0;
+let sectionId=-1,moveKey='c',moveOrder=0,moveFilter='',returnTab='',lastChartStyle=0;
 let longRanges=periodOptions(grain);
 const menuRanges=()=>grain!==12&&['heat','moves'].includes(tab())?[1,...longRanges]:longRanges;
 const intervals=()=>[...new Set([...ranges,...longRanges.filter(t=>db.has(y-t))])];
@@ -3682,7 +4272,7 @@ function subnav(){if(page===5)return fcNav();
 }
 function switchTab(v){
  if(!tabs[page].some(a=>a[0]===v))return;
- if(page===7||inCompetitors()||inCompetitors(v)){if(mode===3)style=lastChartStyle;mode=0;guide=null;split=false}
+ if(page>=7||inCompetitors()||inCompetitors(v)){if(mode===3)style=lastChartStyle;mode=0;guide=null;split=false}
  activeTab[page]=v;returnTab='';detail='';sectionId=-1
 }
 function toGraph(){
@@ -3782,7 +4372,7 @@ function groupFilter(){
 }
 function selectedSections(){return sections.filter((a,j)=>sectionId<0||sectionId===j)}
 function movesData(){
- const t=inMarket()?start():moveYears?y-moveYears:ys[0],rows=pool(universe()).map(c=>{
+ const t=baseDate(),rows=pool(universe()).map(c=>{
  const a=c[moveKey],b=t===y?null:val(c.n,moveKey,t),d=sub(a,b),rate=diff(a,b);
  return {n:c.n,a,b,d,rate,type:!good(d)?'missing':d>0?'up':d<0?'down':'same'}
  });
@@ -3964,7 +4554,7 @@ function cmpPoint(f,t,b,name=main){
 }
 function cmpModel(){
  const ts=dates().slice(1),annual=ts.map(t=>cmpPoint(cmpKey,t,t-1));
- const points=cmpMode?ts.map(t=>cmpPoint(cmpKey,t,start())):annual;
+ const points=cmpMode?dates().map(t=>cmpPoint(cmpKey,t,baseDate())):annual;
  const valid=annual.filter(p=>good(p.gap)),win=valid.filter(p=>p.gap>1e-8).length,loss=valid.filter(p=>p.gap< -1e-8).length;
  return {ts,annual,points,valid,win,loss,tie:valid.length-win-loss,missing:annual.length-valid.length}
 }
@@ -3983,13 +4573,13 @@ function cmpChartBlock(d){
  const p=d.points.at(-1),f=cmpKey;
  const legend=(label,color,v)=>'<div>'+dot(color)+'<span>'+E(label)+'</span><strong style="color:'+color+'">'+cmpPct(v)+'</strong></div>';
  const selector=('<select id="cmpMetric" aria-label="'+uiText(262)+'">')+cmpKeys.map(key=>opt(key,cmpLabels[key],f)).join('')+'</select>';
- const heading='<div class="between">'+selector+seg('cmpMode',[[0,uiText(263)],[1,(uiText(264)+' ')+start()]],cmpMode)+'</div>';
+ const heading='<div class="between">'+selector+seg('cmpMode',[[0,uiText(263)],[1,(uiText(264)+' ')+baseDate()]],cmpMode)+'</div>';
  const vals='<div class="cmpLegend">'+legend(main,colors[0],p?.company)+legend(cmpShort(),colors[1],p?.market)+'<small>'+(p?p.b+' → '+y:uiText(265))+'</small></div>';
  const gap=('<div class="between cmpGapHead"><h3>'+uiText(255)+' <small>'+uiText(266)+'</small></h3>')+cmpGap(p?.gap)+'</div>';
  return panel(heading+vals+'<div id="cmpLines" class="cmpPlot"></div>'+gap+'<div id="cmpBars" class="cmpPlot"></div><div class="between cmpFoot"><small>'+dot('var(--up)')+(uiText(267)+'　')+dot('var(--down)')+(uiText(268)+'</small>')+cmd('cmpHistory','', uiText(269),'more')+'</div>','cmpChart')
 }
 function cmpScore(d){
- const b=cmpMode&&start()<y?start():y-1;
+ const b=cmpMode&&baseDate()<y?baseDate():y-1;
  const rows=cmpKeys.map(f=>{
   const p=cmpPoint(f,y,b);
   return '<button data-a="cmpMetric" data-v="'+f+'" class="cmpRow '+(f===cmpKey?'selected':'')+'" aria-pressed="'+(f===cmpKey)+'"><span>'+cmpLabels[f]+'</span><span title="'+E(show(p.a0,f,true)+' → '+show(p.a,f,true))+'">'+cmpPct(p.company)+'</span><span title="'+E(show(p.m0,f,true)+' → '+show(p.m,f,true))+'">'+cmpPct(p.market)+'</span>'+cmpGap(p.gap)+'</button>'
@@ -3999,7 +4589,7 @@ function cmpScore(d){
 }
 function cmpHistory(){
  const d=cmpData;
- const body=d.annual.slice().reverse().map(p=>tr([p.b+' → '+p.t,show(p.a,cmpKey),cmpPct(p.company),show(p.m,cmpKey),cmpPct(p.market),cmpGap(p.gap),p.resilient?uiText(275):p.reverse?uiText(276):!p.pair?uiText(195):'—'])).join('');
+ const body=d.annual.slice().reverse().map(p=>tr([p.b+' → '+p.t,show(p.a,cmpKey),cmpPct(p.company)+growthMark(p.a,p.a0,cmpKey),show(p.m,cmpKey),cmpPct(p.market)+growthMark(p.m,p.m0,cmpKey),cmpGap(p.gap),p.resilient?uiText(275):p.reverse?uiText(276):!p.pair?uiText(195):'—'])).join('');
  modal((uiText(277)+' ')+cmpLabels[cmpKey],'<p class="cmpAnnualTable">'+E(main)+(' '+uiText(278)+' ')+E(cmpTitle(0))+(' '+uiText(279)+'</p>')+table([uiText(100),uiText(212),uiText(280),uiText(53),uiText(280),uiText(272),uiText(281)],body)+('<p>'+uiText(282)+'</p>'))
 }
 function cmpAnnual(d){
@@ -4019,7 +4609,7 @@ function cmpShares(){
  const shares=['c','r','net','asset'].map(f=>{
   const portion=t=>ratio(val(main,f,t),aggregate(f,t),100),a=portion(y);
   const vs=dates().map(portion),extra=cmpExclude?('<small>'+uiText(291)+' ')+show(ratio(val(main,f),cmpAggregate(f),100),'share')+'</small>':'';
-  return cmd('cmpShare',f,'<span>'+cmpLabels[f]+'</span><strong>'+show(a,'share')+'</strong>'+spark(vs)+('<span class="pair">'+uiText(292)+' ')+change(a,portion(y-1),'share')+(start()<y-1?(' '+uiText(264)+' ')+start()+' '+change(a,portion(start()),'share'):'')+'</span>'+extra,'cmpShare',('title="'+uiText(293)+' ')+cmpLabels[f]+'"')
+  return cmd('cmpShare',f,'<span>'+cmpLabels[f]+'</span><strong>'+show(a,'share')+'</strong>'+spark(vs)+('<span class="pair">'+uiText(292)+' ')+change(a,portion(y-1),'share')+(baseDate()<y-1?(' '+uiText(264)+' ')+baseDate()+' '+change(a,portion(baseDate()),'share'):'')+'</span>'+extra,'cmpShare',('title="'+uiText(293)+' ')+cmpLabels[f]+'"')
  }).join('');
  return panel(head(uiText(294),(uiText(295)+' ')+E(main))+'<div class="cmpShares">'+shares+'</div>','cmpSharePanel')
 }
@@ -4041,7 +4631,7 @@ function cmpEfficiency(){
  return panel(head(uiText(305),time(y))+('<div class="cmpEffRow cmpKeys"><span>'+uiText(271)+'</span><span>')+dot(colors[0])+(uiText(212)+'</span><span>')+dot(colors[1])+(uiText(53)+'</span><span>'+uiText(272)+'</span></div>')+rows+('<small>'+uiText(306)+'</small>'),'cmpEff')
 }
 function cmpRivals(){
- const f=cmpKey,base=start();
+ const f=cmpKey,base=baseDate();
  const names=cmpNames();
  const rows=names.map((n,i)=>{
   const p=cmpPoint(f,y,base,n);if(base===y){p.company=null;p.gap=null}
@@ -4112,7 +4702,7 @@ function cmpTip(el,e){
  clearCmp();
  const charts='[data-cmp-index="'+i+'"]',years='[data-cmp-year="'+p.t+'"]';
  document.querySelectorAll(!cmpMode?charts+','+years:byYear?years:charts).forEach(h=>h.classList.add('cmpLinked'));
- const line=(name,v,v0,rate,color)=>'<div class="between">'+dot(color)+'<span class="cmpTipName">'+E(name)+'</span><b>'+cmpPct(rate)+'</b></div><small>'+show(v0,cmpKey,true)+' → '+show(v,cmpKey,true)+'</small>';
+ const line=(name,v,v0,rate,color)=>'<div class="between">'+dot(color)+'<span class="cmpTipName">'+E(name)+'</span><b>'+cmpPct(rate)+growthMark(v,v0,cmpKey)+'</b></div><small>'+show(v0,cmpKey,true)+' → '+show(v,cmpKey,true)+'</small>';
  const note=p.resilient?uiText(319):p.reverse?uiText(320):!good(p.gap)?uiText(321):'';
  $('tip').innerHTML=periodHTML('<b>'+cmpLabels[cmpKey]+' · '+p.b+' → '+p.t+'</b>'+line(main,p.a,p.a0,p.company,colors[0])+line(cmpShort(),p.m,p.m0,p.market,colors[1])+('<div class="between yoyTip"><span>'+uiText(272)+'</span>')+cmpGap(p.gap)+'</div>'+(note?'<small>'+note+'</small>':''));
  positionTip(el,e)
@@ -4121,7 +4711,7 @@ for(const type of ['pointerout','focusout'])document.addEventListener(type,e=>{
  if(e.target.closest('[data-cmp-index],[data-cmp-year]')){clearCmp();$('tip').hidden=true}
 });
 
-const appVersion='1.24',releaseKey='CapMetrics.releases.v1',releaseDay=86400000;
+const appVersion='1.26',releaseKey='CapMetrics.releases.v1',releaseDay=86400000;
 const releaseState={auto:true,latest:'',checked:0,busy:false,failed:false};
 let releaseTimer;
 function releaseNumber(tag){
@@ -4208,9 +4798,8 @@ async function checkRelease(){
   clearTimeout(timeout);releaseState.busy=false;paintRelease();scheduleReleaseCheck()
  }
 }
-
 function versionNotes(){
- modal('CapMetrics · 1.24','<p>'+L22('В разделе «Сравнение» → «Конкуренты» можно следить за избранными компаниями, событиями и разрывом по капитализации, прибыли и активам. В «Анализе» нажми на столбец сигналов, чтобы увидеть события и показатели за период.','Open Compare to track competitors, manage your watchlist and see how gaps in market cap, profit and assets change over time. In Analysis, select a signal bar to see that period’s events and metrics.')+'</p><div class="cmProjectActions">'+projectLink(false)+projectLink(true)+'</div>')
+ modal('CapMetrics · 1.26','<p><strong>'+tr21('CapMetrics 1.26 рассчитана на Capitalism Lab 13.0.10. По отчётам из версий 13.0.13 и выше показатели не рассчитываются. Следующие версии CapMetrics будут поддерживать только Capitalism Lab 13.0.13.','CapMetrics 1.26 supports Capitalism Lab 13.0.10. It cannot calculate metrics from reports exported by 13.0.13 or later. Future CapMetrics releases will support only Capitalism Lab 13.0.13.')+'</strong></p><p>'+tr21('Выбирай начало, конец и базу сравнения в шапке. Нажми «Сравнить», чтобы сопоставить прирост и CAGR за разные сроки. ⚠ отмечает низкую базу. Последняя партия открывается из кэша браузера. При обновлении читаются только новые и изменённые CSV. В разделе «Аудит → Спорные даты» можно исключать и возвращать даты из кэша без повторного выбора папки.','Choose the range and base date in the header. Use Compare to check growth and CAGR across dates. ⚠ flags a low base. The last game reopens from the browser cache. Refresh reads new and changed CSVs and removes deleted reports. Use Audit → Flagged dates to exclude or restore cached dates without selecting your folder again.')+'</p><div class="cmProjectActions">'+projectLink(false)+projectLink(true)+'</div>')
 }
 
 // Прогнозы. Модели видят только закрытую часть годового ряда.
@@ -4665,7 +5254,7 @@ function fcDashboard(){
  const short=fc.models.c.xs.length<4?(uiText(553)+' '):'';
  return '<div class="fc">'+tools+('<div class="between"><b>'+uiText(493)+' ')+time(fc.target)+'</b><small>'+short+note+(uiText(554)+' ')+time(y)+(' '+uiText(555)+'</small></div>')+fcForecastCards()+fcHero()+fcFinances()+fcRace()+fcSignalView()+fcMarketView()+fcAccuracy()+fcJournal()+'</div>'
 }
-function content(){if(inCompetitors())return cvView();if(page===7)return faView();if(page===6)return auContent();if(page===5)return fcDashboard();
+function content(){if(page===8)return ivView();if(inCompetitors())return cvView();if(page===7)return faView();if(page===6)return auContent();if(page===5)return fcDashboard();
  switch(tab()){
  case 'calendar':return calendarView();
  case 'board':return rkDashboard();
@@ -4684,7 +5273,7 @@ function content(){if(inCompetitors())return cvView();if(page===7)return faView(
 }
 
 
-let guide=null,split=false,heatKey='c',heatYears=1,detail='other',indexMode=0;
+let guide=null,split=false,heatKey='c',detail='other',indexMode=0;
 let ranges,periodsLabel,sections;
 localizedLabels(()=>{
 longRanges=periodOptions(grain);ranges=grain===12?[1,3,5,10]:grain===1?[1,3,6,12]:[1,2,4,8];periodsLabel=Object.fromEntries([0,...ranges,...longRanges].map(n=>[n,durationLabel(n)]));
@@ -4726,21 +5315,21 @@ function change(a,b,f){
  else v=d===0?uiText(577):d>0?uiText(582):uiText(583);
  const abs=f==='rank'||unit(f)==='%'?v:sign(d)+show(d,f,true);
  const desc=good(rate)?' · '+(d===0?uiText(584):(d>0?(uiText(585)+' '):(uiText(586)+' '))+v.slice((uiText(587)+' ').length))+(a===0?(' '+uiText(588)):''):'';
- return '<span class="delta '+(d>0?'positive':d<0?'negative':'flat')+(good(rate)?' lossRate':'')+'" title="'+E(show(b,f,true)+' → '+show(a,f,true)+' · Δ '+abs+(desc?desc:b<=0&&f!=='rank'&&unit(f)!=='%'?(' '+uiText(589)):''))+'">'+(good(rate)&&d!==0?(uiText(578)+' <span class="lossAmount">')+E(v.slice((uiText(578)+' ').length))+'</span>':E(v))+'</span>'
+ return '<span class="delta '+(d>0?'positive':d<0?'negative':'flat')+(good(rate)?' lossRate':'')+'" title="'+E(show(b,f,true)+' → '+show(a,f,true)+' · Δ '+abs+(desc?desc:b<=0&&f!=='rank'&&unit(f)!=='%'?(' '+uiText(589)):''))+'">'+(good(rate)&&d!==0?(uiText(578)+' <span class="lossAmount">')+E(v.slice((uiText(578)+' ').length))+'</span>':E(v))+growthMark(a,b,f)+'</span>'
 }
 function pickerSelect(sel=k,id='metric'){
  return ('<select aria-label="'+uiText(271)+'" id="')+id+'">'+(page===0&&id==='metric'?opt('mix',uiText(590),sel):'')+sections.map(([g,fs])=>'<optgroup label="'+g+'">'+fs.map(f=>opt(f,metrics[f],sel)).join('')+'</optgroup>').join('')+'</select>'
 }
-const ruler=()=>tab()==='moves'?periodUI('moveYears',moveYears):tab()==='heat'?periodUI('heatYears',heatYears,false):['leaders'].includes(tab())?'':periodUI('span',span);
+const ruler=()=>tab()==='leaders'?'':periodUI('span',span);
 
 function bar(){if(page===6)return auTop();
- const title=page<2||page===5||page===7?'<div class="identity">'+mark(get(main))+'<div><div class="over">'+[uiText(591),uiText(307),'','','',uiText(56),'',tr21('Финансовый анализ','Financial analysis')][page]+'</div>'+cmd('pick','main','<h1>'+E(main)+'</h1>'+icon('down'),'company')+'</div></div>':'<div><div class="over">Capitalism Lab · '+db.get(y).ranked.length+(' '+uiText(135)+' ')+db.get(y).rows.length+(' '+uiText(592)+'</div><h1>')+['','',uiText(593),uiText(481),uiText(594)][page]+'</h1></div>';
+ const title=page<2||page===5||page>=7?'<div class="identity">'+mark(get(main))+'<div><div class="over">'+[uiText(591),uiText(307),'','','',uiText(56),'',tr21('Финансовый анализ','Financial analysis'),pages[8]][page]+'</div>'+cmd('pick','main','<h1>'+E(main)+'</h1>'+icon('down'),'company')+'</div></div>':'<div><div class="over">Capitalism Lab · '+db.get(y).ranked.length+(' '+uiText(135)+' ')+db.get(y).rows.length+(' '+uiText(592)+'</div><h1>')+['','',uiText(593),uiText(481),uiText(594)][page]+'</h1></div>';
  return '<div class="bar">'+title+'<div class="actions">'+(page===0?cmd('compareCompany',1,uiText(595),'action'):page===3&&!ixOverview()?seg('basket',ixShort.map((s,i)=>[i,s]),basket):'')+sourceLabel()+'</div></div>'
 }
-function dual(fn,f,base=y-1){
- const other=base===start()?y-1:start();
+function dual(fn,f,base=y-1,begin=baseDate()){
+ const other=base===begin?y-1:begin;
  const badge=t=>'<span>'+(t===y-1?uiText(186):uiText(264)+' '+t)+' '+change(fn(y),fn(t),f)+'</span>';
- return '<span class="pair">'+badge(base)+(other!==base&&start()<y?badge(other):'')+'</span>'
+ return '<span class="pair">'+badge(base)+(other!==base&&begin<y?badge(other):'')+'</span>'
 }
 function current(f,t=y){return page>=2?aggregate(f,t,universe()):val(main,f,t)}
 function quotes(summaryFields){
@@ -4750,11 +5339,11 @@ function quotes(summaryFields){
  return cmd(page===1?'company':'metric',f,'<span class="label">'+E(label)+'</span><strong>'+show(a,key)+'</strong>'+dual(fn,key)+spark(dates().map(fn)),'card '+(page===1?f===main?'on':'':!summaryFields&&k===key?'on':''),hint(a,key))
  }).join('')+'</div>'
 }
-function series(custom){
- const ts=dates(),out=[];
+function series(custom,ts=dates(),points=false){
+ const out=[];
  function add(label,fn,id=null,color=null){
- let base=fn(guide??start());
- const arr=ts.map(t=>mode===3?sub(fn(t),fn(t-1)):mode?diff(fn(t),mode===2?fn(t-1):base):fn(t));
+ const base=fn(baseDate());
+ const arr=ts.map(t=>mode===3?sub(fn(t),fn(t-1)):mode?(points?sub:diff)(fn(t),mode===2?fn(t-1):base):fn(t));
  out.push({label,arr,id,fn,color:color??(page===1?(id?peerColor(out.length):colors[1]):colors[out.length])})
  }
  if(custom){for(const {label,fn,color} of custom)add(label,fn,null,color);return out}
@@ -4780,31 +5369,36 @@ function explain(f){
  if(D.includes(f)||f==='growth')return uiText(603);
  return ({p:uiText(604),c:uiText(605),shares:uiText(606),sharesDiff:uiText(607),roe:uiText(608),pb:uiText(609),pe:uiText(610),share:uiText(611),rank:uiText(612)})[f]||metrics[f]+' · '+unit(f)
 }
-function changes(ss,f){
- const cols=[...new Set([...intervals().map(x=>y-x),start()])].filter(t=>t<y);
- return '<div class="strip">'+table([uiText(613),...cols.map(t=>cmd('guide',t,(periodsLabel[y-t]||uiText(100))+' · '+t,guide===t?'more':'',db.has(t)?'':'disabled'))],ss.map(s=>tr([dot(s.color)+E(s.label),...cols.map(t=>cmd('guide',t,change(s.fn(y),s.fn(t),f),guide===t?'chosen':'',db.has(t)?'':'disabled'))])).join(''))+'</div>'
+function changes(ss,f,begin=start()){
+ const cols=[...new Set([...intervals().map(x=>y-x),begin,baseDate(),...extraBases.map(dateSlot).filter(baseAvailable)])].filter(t=>t<y&&(page!==8||t>=begin));
+ return '<div class="strip">'+table([uiText(613),...cols.map(t=>cmd('guide',t,(t===baseDate()?tr21('База','Base'):periodsLabel[y-t]||tr21('С','From'))+' · '+t,baseDate()===t?'more':'',t>=begin&&db.has(t)?'':'disabled'))],ss.map(s=>tr([dot(s.color)+E(s.label),...cols.map(t=>cmd('guide',t,change(s.fn(y),s.fn(t),f),baseDate()===t?'chosen':'',t>=begin&&db.has(t)?'':'disabled'))])).join(''))+'</div>'
 }
 function hero(view=null){
  const f=view?.field??(mix()?'net':k);
  if(view&&mode===3&&unit(f)!=='USD'){mode=0;style=lastChartStyle}
- const ss=series(view?.series),ts=dates(),key=mode&&mode!==3?'pct':f,cur=ss[mix()?2:0].fn(y),separate=split&&ss.length>1&&!mix();
+ const ts=view?.ts??dates();
+
+ const points=unit(f)==='%';
+ const ss=series(view?.series,ts,points),key=mode&&mode!==3?(points?'ivPP':'pct'):f,cur=ss[mix()?2:0].fn(y),separate=split&&ss.length>1&&!mix();
  plot={ss,ts,key,separate,field:f,title:view?.title,action:view?.action};
  const compare=!view&&page<2&&!mix()?('<select id="benchmark" aria-label="'+uiText(614)+'">')+opt(-1,uiText(284),ref)+bench.map((s,i)=>opt(i,'+ '+refName(i),ref)).join('')+'</select>':'';
- let line=mode===1?(uiText(615)+' ')+(guide??start())+(' '+uiText(616)):mode===2?uiText(617):mode===3?uiText(618):'';
+ const pointText=mode===1?tr21('Изменение в п.п. с ','Change in pp since ')+(baseDate()):tr21('Изменение в п.п. к предыдущему периоду','Change in pp from previous period');
+ let line=mode===1?(uiText(615)+' ')+(baseDate())+(' '+uiText(616)):mode===2?uiText(617):mode===3?uiText(618):'';
  const legend=(s,i)=>'<span>'+dot(s.color)+E(s.label)+' <b>'+(mode===3?signedAmount(s.arr.at(-1),key):show(s.arr.at(-1),key))+'</b>'+(page===1&&i&&s.id?cmd('remove',s.id,'✕','more',('aria-label="'+uiText(248)+' ')+E(s.id)+'"'):'')+'</span>';
- return '<section class="panel hero" id="chart"><div class="between">'+(view?.picker??pickerSelect())+'<div class="row">'+compare+(mix()?'':seg('mode',[[0,unit(f)==='USD'?'USD':uiText(309)],[1,uiText(619)],[2,uiText(620)],...(unit(f)==='USD'?[[3,uiText(621)]]:[])],mode))+'</div></div>'+
- '<div class="between"><div class="row"><strong class="big" '+hint(cur,f)+'>'+show(cur,f)+'</strong>'+(unit(f)==='USD'?yearlyUSD(ss[mix()?2:0],f,y):'')+dual(ss[mix()?2:0].fn,f)+'</div><small>'+time(start())+' — '+time(y)+'</small></div>'+
- '<div class="between"><div class="row legend">'+(separate?(mode?('<small>'+uiText(622)+' ')+(mode===3?'USD':'%')+'</small>':('<small>'+uiText(623)+'</small>')):ss.map(legend).join(''))+'</div><div class="row">'+(mix()?'':seg('style',[[0,uiText(231)],[1,uiText(232)]],style)+(ss.length>1?cmd('split','',separate?uiText(624):uiText(625),'more'):''))+'</div></div>'+
- (mode===3?'<small>'+line+(uiText(626)+'</small>'):mode?'<small>'+line+(' '+uiText(627)+'</small>'):'')+
+ return '<section class="panel hero" id="chart"><div class="between">'+(view?.picker??pickerSelect())+'<div class="row">'+compare+(mix()?'':seg('mode',[[0,unit(f)==='USD'?'USD':uiText(309)],[1,points?tr21('От базы, п.п.','From base, pp'):uiText(619)],[2,points?tr21('За период, п.п.','Period, pp'):uiText(620)],...(unit(f)==='USD'?[[3,uiText(621)]]:[])],mode))+'</div></div>'+
+ '<div class="between"><div class="row"><strong class="big" '+hint(cur,f)+'>'+show(cur,f)+'</strong>'+(unit(f)==='USD'?yearlyUSD(ss[mix()?2:0],f,y):'')+dual(ss[mix()?2:0].fn,f,y-1,baseDate())+'</div><small>'+time(ts[0])+' — '+time(y)+'</small></div>'+
+ '<div class="between"><div class="row legend">'+(separate?(mode?('<small>'+uiText(622)+' ')+(mode===3?'USD':points?uiText(242):'%')+'</small>':('<small>'+uiText(623)+'</small>')):ss.map(legend).join(''))+'</div><div class="row">'+(mix()?'':seg('style',[[0,uiText(231)],[1,uiText(232)]],style)+(ss.length>1?cmd('split','',separate?uiText(624):uiText(625),'more'):''))+'</div></div>'+
+ baseSummary(ss,f,ts)+
+ (mode===3?'<small>'+line+(uiText(626)+'</small>'):key==='ivPP'?'<small>'+pointText+'</small>':mode?'<small>'+line+(' '+uiText(627)+'</small>'):'')+
  (separate?'<div class="plots">'+ss.map((s,i)=>'<div><div class="legend row">'+legend(s,i)+'</div><div class="canvas" id="canvas'+i+'"></div></div>').join('')+'</div>':'<div class="canvas" id="canvas"></div>')+
- changes(ss,f)+'<div class="chartfoot"><span>'+(guide!==null?(uiText(628)+' ')+guide+'　'+cmd('guide',guide,uiText(629),'more'):uiText(630))+'</span>'+cmd('history','',uiText(269),'more')+'</div><small>'+ (view?view.note:explain(f)+((page>=2||ref>=0)?' '+(mean(f)?uiText(631):uiText(632))+(' '+uiText(633)):''))+'</small></section>'
+ changes(ss,f,ts[0])+'<div class="chartfoot"><span>'+(guide!==null?(uiText(628)+' ')+guide+'　'+cmd('applyBase','',uiText(629),'more'):uiText(630))+'</span>'+cmd('history','',uiText(269),'more')+'</div><small>'+ (view?view.note:explain(f)+((page>=2||ref>=0)?' '+(mean(f)?uiText(631):uiText(632))+(' '+uiText(633)):''))+'</small></section>'
 }
 function draw(){if(!db)return;if(page===5){fcDraw();return}
  if(page===4&&tab()==='board'){drawRanks();return}
  if(ixOverview()){drawIndices();return}
  if(page===1&&tab()==='duel'){drawCmp();return}
  if(inMarket()){marketFocus=null;marketKeys.forEach(paintMarket);return}
- if(page===7||inCompetitors())drawTrends($('root'));
+ if(page>=7||inCompetitors())drawTrends($('root'));
  if($('dlg').open)drawTrends($('dlg'));
  if(!plot)return;
  if(plot.separate)plot.ss.forEach((s,i)=>paintPlot($('canvas'+i),[s],i));
@@ -4812,7 +5406,7 @@ function draw(){if(!db)return;if(page===5){fcDraw();return}
 }
 function historyTable(){
  const {ts,ss,key}=plot;
- modal(plot.title||(mix()?uiText(590):metrics[k]),'<p>'+(mode===1?(uiText(634)+' ')+(guide??start())+(' '+uiText(635)):mode===2?uiText(636):mode===3?uiText(637):uiText(638))+'</p>'+table([uiText(297),...ss.map(s=>E(s.label))],ts.map((t,i)=>tr([time(t),...ss.map(s=>show(s.arr[i],key,true))])).reverse().join('')))
+ modal(plot.title||(mix()?uiText(590):metrics[k]),'<p>'+(key==='ivPP'?(mode===1?tr21('Изменение в п.п. с ','Change in pp since ')+(baseDate()):tr21('Изменение в п.п. к предыдущему периоду','Change in pp from previous period')):mode===1?(uiText(634)+' ')+(baseDate())+(' '+uiText(635)):mode===2?uiText(636):mode===3?uiText(637):uiText(638))+'</p>'+table([uiText(297),...ss.map(s=>E(s.label))],ts.map((t,i)=>tr([time(t)+(partialPeriod(t)?' ◐':''),...ss.map(s=>show(s.arr[i],key,true)+(key==='pct'?growthMark(s.fn(t),s.fn(mode===1?baseDate():t-1),plot.field):''))])).reverse().join('')))
 }
 
 
@@ -4849,7 +5443,7 @@ function side(){
  return head(metrics[k],uiText(654))+names.map((n,i)=>'<div class="peer">'+companyBtn(n)+'<div class="between"><strong>'+dot(peerColor(i))+show(val(n,k),k)+'</strong>'+dual(t=>val(n,k,t),k)+'</div></div>').join('')+(others.length<4?cmd('pick','add',uiText(655),'action'):'')+('<small>'+uiText(656)+'</small>')
  }
  return head(page===0?uiText(212):page===3?bench[basket]+(' '+uiText(657)):uiText(57),page===0?cmd('metric','mix',uiText(658),'more'):(uiText(557)+' ')+time(y))+
- ('<div class="quick legend"><span>'+uiText(271)+'</span><span>'+uiText(292)+'</span><span>'+uiText(264)+' ')+start()+'</span></div>'+fs.map(f=>cmd('metric',f,'<span><small>'+(page===0&&f==='opMargin'?uiText(659):metrics[f])+'</small><b>'+show(current(f),f)+'</b></span>'+change(current(f),current(f,y-1),f)+change(current(f),current(f,start()),f),'quick '+(k===f?'active':''))).join('')+
+ ('<div class="quick legend"><span>'+uiText(271)+'</span><span>'+uiText(292)+'</span><span>'+uiText(264)+' ')+baseDate()+'</span></div>'+fs.map(f=>cmd('metric',f,'<span><small>'+(page===0&&f==='opMargin'?uiText(659):metrics[f])+'</small><b>'+show(current(f),f)+'</b></span>'+change(current(f),current(f,y-1),f)+change(current(f),current(f,baseDate()),f),'quick '+(k===f?'active':''))).join('')+
  (page===0?cmd('sub','all',uiText(660),'more'):cmd('sub','heat',uiText(661),'more'))
 }
 function detailView(){
@@ -4860,8 +5454,8 @@ function detailView(){
  if(id==='shares')notes=uiText(662);
  if(id==='growth')notes=uiText(663);
  const history=table([uiText(271),...dates().slice().reverse().map(t=>time(t))],[...new Set([blocks[id][1],...fs,...(id==='shares'?perShare:id==='profit'?['opMargin','netMargin','roe']:[])])].map(f=>tr([markKey(f),...dates().reverse().map(t=>cell(main,f,t))],f===k)).join(''));
- html+=grid(breakdown(id,true)+panel(head(uiText(664),uiText(665))+table([uiText(666),uiText(667),uiText(327),(uiText(264)+' ')+start()],fs.map(f=>tr([markKey(f),cmd('metric',f,spark(dates().map(t=>current(f,t)))||'—','spark'),change(current(f),current(f,y-1),f),change(current(f),current(f,start()),f)])).join(''))+(notes?'<p class="note">'+notes+'</p>':'') )+insightFor(id));
- if(id==='growth')html+=panel(head(uiText(668),time(start())+' → '+time(y))+table([uiText(666),uiText(669),uiText(670),uiText(671),uiText(214)],[...A,'asset'].map(f=>tr([markKey(f),cell(main,f,start()),cell(main,f,y),show(sub(current(f),current(f,start()))),change(current(f),current(f,start()),f)],f==='asset')).join('')));
+ html+=grid(breakdown(id,true)+panel(head(uiText(664),uiText(665))+table([uiText(666),uiText(667),uiText(327),(uiText(264)+' ')+baseDate()],fs.map(f=>tr([markKey(f),cmd('metric',f,spark(dates().map(t=>current(f,t)))||'—','spark'),change(current(f),current(f,y-1),f),change(current(f),current(f,baseDate()),f)])).join(''))+(notes?'<p class="note">'+notes+'</p>':'') )+insightFor(id));
+ if(id==='growth')html+=panel(head(uiText(668),time(baseDate())+' → '+time(y))+table([uiText(666),uiText(669),uiText(670),uiText(671),uiText(214)],[...A,'asset'].map(f=>tr([markKey(f),cell(main,f,baseDate()),cell(main,f,y),show(sub(current(f),current(f,baseDate()))),change(current(f),current(f,baseDate()),f)],f==='asset')).join('')));
 
  return html+panel(head(uiText(672),blocks[id][0])+history)
 }
@@ -4873,9 +5467,9 @@ info=uiText(673);
 });
 function allStats(){
  const ts=dates(),wide=page>=2;
- return panel(head((sectionId<0?uiText(674):sections[sectionId][0])+' · '+selectedSections().flatMap(a=>a[1]).length,uiText(675))+'<p class="note">'+info+'</p>'+table([uiText(271),uiText(676),time(y),...yearsHead(),(uiText(264)+' ')+start(),...(wide?[uiText(500)]:[uiText(677),uiText(678)])],selectedSections().map(([g,fs])=>'<tr class="category"><td colspan="'+(wide?5:6)+intervals().length+'">'+g+'</td></tr>'+fs.map(f=>{
+ return panel(head((sectionId<0?uiText(674):sections[sectionId][0])+' · '+selectedSections().flatMap(a=>a[1]).length,uiText(675))+'<p class="note">'+info+'</p>'+table([uiText(271),uiText(676),time(y),...yearsHead(),(uiText(264)+' ')+baseDate(),...(wide?[uiText(500)]:[uiText(677),uiText(678)])],selectedSections().map(([g,fs])=>'<tr class="category"><td colspan="'+(wide?5:6)+intervals().length+'">'+g+'</td></tr>'+fs.map(f=>{
  const fn=t=>current(f,t),arr=ts.map(fn),a=arr.filter(good),rows=pool(universe());
- return tr([markKey(f),cmd('metric',f,spark(arr)||'—','spark'),page===0?cmd('auValue',f,show(fn(y),f)+' ↗','more',hint(fn(y),f)):cmd('metric',f,show(fn(y),f),'',hint(fn(y),f)),...intervals().map(j=>cmd('at',JSON.stringify([f,j]),change(fn(y),fn(y-j),f),'',db.has(y-j)?'':'disabled')),change(fn(y),fn(start()),f),...(wide?[rows.filter(c=>good(c[f])).length+' / '+rows.length]:['min','max'].map(fn=>cmd('metric',f,a.length?show(Math[fn](...a),f):'—')))],k===f)
+ return tr([markKey(f),cmd('metric',f,spark(arr)||'—','spark'),page===0?cmd('auValue',f,show(fn(y),f)+' ↗','more',hint(fn(y),f)):cmd('metric',f,show(fn(y),f),'',hint(fn(y),f)),...intervals().map(j=>cmd('at',JSON.stringify([f,j]),change(fn(y),fn(y-j),f),'',db.has(y-j)?'':'disabled')),change(fn(y),fn(baseDate()),f),...(wide?[rows.filter(c=>good(c[f])).length+' / '+rows.length]:['min','max'].map(fn=>cmd('metric',f,a.length?show(Math[fn](...a),f):'—')))],k===f)
  }).join('')).join('')))
 }
 function comparison(){
@@ -4886,7 +5480,7 @@ function comparison(){
   const baseline=cmd('cmpDetail',f,show(cmpAggregate(f),f),'',hint(cmpAggregate(f),f))+dual(t=>cmpAggregate(f,t),f);
   return tr([markKey(f),...companyValues,baseline],k===f)
  }).join('')).join('');
- return panel(head(uiText(679),(uiText(557)+' ')+time(y)+(' '+uiText(680)+' ')+start())+table([uiText(271),...names.map((n,i)=>dot(peerColor(i))+companyBtn(n)),label],body))
+ return panel(head(uiText(679),(uiText(557)+' ')+time(y)+(' '+uiText(680)+' ')+baseDate())+table([uiText(271),...names.map((n,i)=>dot(peerColor(i))+companyBtn(n)),label],body))
 }
 
 // Общая шкала мест для сводки, истории и таблицы.
@@ -4895,7 +5489,7 @@ const rkPalette=['var(--accent)','var(--gold)','var(--up)','#fb8599','#38c5cc'];
 const rkName=f=>f==='net'?uiText(182):metrics[f];
 const rkLabel=p=>good(p)?'№ '+p:'—';
 const rkField=()=>sort==='rank'?'c':sort;
-const rkBase=()=>rkAnnual?y-1:start();
+const rkBase=()=>rkAnnual?y-1:baseDate();
 function rkSnapshot(t,f){
  const list=pool(0,t).filter(c=>good(c[f])&&(f!=='c'||c.c>=0)).sort((a,b)=>b[f]-a[f]||a.n.localeCompare(b.n));
  const places=new Map();
@@ -4945,7 +5539,7 @@ function rkRules(){
 }
 function rkControls(){
  const selector=pickerSelect(sort,'rkField').replace(/<option value="rank"[^>]*>[^<]*<\/option>/,'');
- const periods=seg('rkAnnual',[[1,uiText(292)],[0,(uiText(264)+' ')+start()]],Number(rkAnnual));
+ const periods=seg('rkAnnual',[[1,uiText(292)],[0,(uiText(264)+' ')+baseDate()]],Number(rkAnnual));
  return '<div class="between rkTools"><div class="row">'+selector+('<small>'+uiText(689)+' ')+rk.now.length+(' '+uiText(135)+' ')+pool(0).length+'</small></div><div class="row">'+periods+cmd('rkHelp','',(uiText(251)+' ')+icon('info'),'more')+'</div></div>'
 }
 function rkCard(label,r,mode,shade){
@@ -5181,7 +5775,7 @@ heatSortLabels={cap:uiText(61),percent:uiText(789),amount:uiText(790),value:uiTe
 });
 function orderedHeat(){
  const items=pool(universe()).map(c=>{
- const a=c[heatKey],b=val(c.n,heatKey,y-heatYears),d=lossRate(a,b,heatKey)??diff(a,b),delta=sub(a,b);
+ const a=c[heatKey],b=val(c.n,heatKey,baseDate()),d=lossRate(a,b,heatKey)??diff(a,b),delta=sub(a,b);
  return {c,a,b,d,delta,value:({cap:c.c,percent:d,amount:delta,value:a,name:c.n})[heatSort]}
  });
  return items.sort((a,b)=>{
@@ -5199,7 +5793,7 @@ function heat(){
  return cmd('heatCompany',c.n,'<b><span class="num">'+(i+1)+'　</span>'+E(c.n)+'</b><strong>'+change(a,b,heatKey)+'</strong><span>'+bottom+'</span>','tile','style="background:rgba('+col+','+strength+')" title="'+E(c.n+' · '+show(b,heatKey,true)+' → '+show(a,heatKey,true)+' · Δ '+signedAmount(delta,heatKey,true))+'"')
  }).join('');
  const sortBy=('<div class="heatSort"><span>'+uiText(796)+'</span><select id="heatSort" aria-label="'+uiText(797)+'">')+Object.entries(heatSortLabels).map(([v,s])=>opt(v,s,heatSort)).join('')+'</select>'+cmd('heatDir','',heatDesc?'↓':'↑','action','title="'+label+(' '+uiText(798)+'" aria-label="')+label+(' '+uiText(798)+'"'))+'</div>';
- return ('<section class="panel anchor" id="heat"><div class="heading"><div><h2>'+uiText(799)+' ')+rows.length+'</h2><small>'+time(y-heatYears)+' — '+time(y)+('</small></div><div class="row"><select id="heatKey" aria-label="'+uiText(800)+'">')+movesOptions.map(f=>opt(f,metrics[f],heatKey)).join('')+'</select>'+sortBy+'</div></div><div class="tiles">'+tiles+'</div><p class="note">'+metrics[heatKey]+' · '+(y-heatYears)+' → '+y+(uiText(801)+'</p></section>')
+ return ('<section class="panel anchor" id="heat"><div class="heading"><div><h2>'+uiText(799)+' ')+rows.length+'</h2><small>'+time(baseDate())+' — '+time(y)+('</small></div><div class="row"><select id="heatKey" aria-label="'+uiText(800)+'">')+movesOptions.map(f=>opt(f,metrics[f],heatKey)).join('')+'</select>'+sortBy+'</div></div><div class="tiles">'+tiles+'</div><p class="note">'+metrics[heatKey]+' · '+(baseDate())+' → '+y+(uiText(801)+'</p></section>')
 }
 
 
@@ -5245,7 +5839,7 @@ function ixSeries(){
  const ts=dates(),key=ixMode?'pct':ixField;
  const ss=ixIds.map(i=>{
   const fn=t=>aggregate(ixField,t,i);
-  const arr=ts.map(t=>ixMode?diff(fn(t),fn(ixMode===2?t-1:start())):fn(t));
+  const arr=ts.map(t=>ixMode?diff(fn(t),fn(ixMode===2?t-1:baseDate())):fn(t));
   return {i,fn,label:bench[i],arr,color:ixColors[i]}
  });
  return {ts,key,ss,separate:false}
@@ -5255,10 +5849,10 @@ function ixPlotBlock(){
  const select=('<select id="ixField" aria-label="'+uiText(824)+'">')+ixFields.map(f=>opt(f,cmpLabels[f],ixField)).join('')+'</select>';
  const legend=ixChart.ss.map(s=>cmd('ixToggle',s.i,dot(s.color)+E(ixShort[s.i])+' <b>'+show(s.arr.at(-1),ixChart.key)+'</b>',ixHidden.has(s.i)?'mutedLine':'','aria-pressed="'+!ixHidden.has(s.i)+('" title="'+uiText(825)+' ')+s.label+'"')).join('');
  const note=ixMode?uiText(826):uiText(827);
- return panel('<div class="between">'+select+seg('ixMode',[[0,'USD'],[1,(uiText(264)+' ')+start()+', %'],[2,uiText(620)]],ixMode)+'</div><div class="ixLegend">'+legend+'</div><div id="ixLines"></div><div class="between"><small>'+note+'</small>'+cmd('ixYears','',uiText(269),'more')+'</div>','ixMain')
+ return panel('<div class="between">'+select+seg('ixMode',[[0,'USD'],[1,(uiText(264)+' ')+baseDate()+', %'],[2,uiText(620)]],ixMode)+'</div><div class="ixLegend">'+legend+'</div><div id="ixLines"></div><div class="between"><small>'+note+'</small>'+cmd('ixYears','',uiText(269),'more')+'</div>','ixMain')
 }
 function ixMatrix(){
- const b=ixMode===2?y-1:start();
+ const b=ixMode===2?y-1:baseDate();
  const heading=ixMode?uiText(270):uiText(828);
  const rows=ixFields.map(f=>{
   const cells=ixIds.map(i=>{
@@ -5272,7 +5866,7 @@ function ixMatrix(){
 }
 function ixYears(){
  const {ts,ss,key}=ixChart;
- modal(cmpLabels[ixField]+' · '+(ixMode===1?(uiText(830)+' ')+start():ixMode===2?uiText(831):'USD'),'<div class="ixHistory">'+table([uiText(297),...bench],ts.map((t,j)=>tr([time(t),...ss.map(s=>show(s.arr[j],key,true)+'<br><small>'+ixCount(s.i,ixField,t)+(' '+uiText(135)+' ')+pool(s.i,t).length+'</small>')])).reverse().join(''))+('</div><p>'+uiText(832)+'</p>'))
+ modal(cmpLabels[ixField]+' · '+(ixMode===1?(uiText(830)+' ')+baseDate():ixMode===2?uiText(831):'USD'),'<div class="ixHistory">'+table([uiText(297),...bench],ts.map((t,j)=>tr([time(t),...ss.map(s=>show(s.arr[j],key,true)+'<br><small>'+ixCount(s.i,ixField,t)+(' '+uiText(135)+' ')+pool(s.i,t).length+'</small>')])).reverse().join(''))+('</div><p>'+uiText(832)+'</p>'))
 }
 function ixDonut(){
  const vs=ixCut(y),total=cap(0),weights=vs.map(v=>ratio(v,total,100));
@@ -5281,7 +5875,7 @@ function ixDonut(){
  const stops=weights.map((w,i)=>{const a=pos;pos+=w;return ixBandColors[i]+' '+a+'% '+pos+'%'}).join(',');
  const ring='<div class="ixRing" style="background:conic-gradient('+stops+(')"><div><small>'+uiText(59)+'</small><strong>')+show(ixWeight(2),'share')+'</strong></div></div>';
  const labels=ixBands.map((s,i)=>'<div class="ixSlice">'+dot(ixBandColors[i])+'<span>'+s+'<small>'+show(vs[i])+'</small></span><b>'+show(weights[i],'share')+'</b></div>').join('');
- return panel(head(uiText(833),time(y))+'<div class="ixRingBox">'+ring+'<div>'+labels+('</div></div><div class="between ixFoot"><small>'+uiText(835)+' ')+start()+'</small>'+change(ixWeight(2),ixWeight(2,start()),'share')+'</div>','ixPart')
+ return panel(head(uiText(833),time(y))+'<div class="ixRingBox">'+ring+'<div>'+labels+('</div></div><div class="between ixFoot"><small>'+uiText(835)+' ')+baseDate()+'</small>'+change(ixWeight(2),ixWeight(2,baseDate()),'share')+'</div>','ixPart')
 }
 function ixStack(){
  const ts=dates();
@@ -5298,10 +5892,10 @@ function ixAttribution(b){
  return end.map((v,i)=>{const d=b===y?null:sub(v,base[i]);return {d,pp:ratio(d,cap(0,b),100)}})
 }
 function ixContribution(){
- const b=ixAnnual?y-1:start(),vs=ixAttribution(b),max=Math.max(1,...vs.map(r=>Math.abs(r.d||0)));
+ const b=ixAnnual?y-1:baseDate(),vs=ixAttribution(b),max=Math.max(1,...vs.map(r=>Math.abs(r.d||0)));
  const rows=vs.map(({d,pp},i)=>'<div class="ixDriver"><span>'+dot(ixBandColors[i])+ixBands[i]+'</span><b title="'+E(signedAmount(d,'c',true))+'">'+signedAmount(d,'c')+'</b>'+cmpGap(pp)+'<div class="track"><i style="width:'+100*Math.abs(d||0)/max+'%;background:'+(d<0?'var(--down)':ixBandColors[i])+'"></i></div></div>').join('');
  const total=b===y?null:sub(cap(0),cap(0,b));
- return panel(('<div class="between"><h2>'+uiText(837)+'</h2>')+seg('ixAnnual',[[0,(uiText(264)+' ')+start()],[1,uiText(292)]],Number(ixAnnual))+'</div>'+(vs.every(v=>good(v.d))?rows:('<p class="message">'+uiText(838)+'</p>'))+('<div class="between ixFoot"><small>'+uiText(496)+' ')+b+' → '+y+'</small><b>'+signedAmount(total,'c')+'</b>'+change(cap(0),b===y?null:cap(0,b),'c')+'</div>','ixPart ixAttribution')
+ return panel(('<div class="between"><h2>'+uiText(837)+'</h2>')+seg('ixAnnual',[[0,(uiText(264)+' ')+baseDate()],[1,uiText(292)]],Number(ixAnnual))+'</div>'+(vs.every(v=>good(v.d))?rows:('<p class="message">'+uiText(838)+'</p>'))+('<div class="between ixFoot"><small>'+uiText(496)+' ')+b+' → '+y+'</small><b>'+signedAmount(total,'c')+'</b>'+change(cap(0),b===y?null:cap(0,b),'c')+'</div>','ixPart ixAttribution')
 }
 
 function ixRaceData(){
@@ -5325,13 +5919,13 @@ function ixDuel(){
 }
 function ixMovers(){
  const rows=ixIds.map(i=>{
-  const list=pool(i),old=pool(i,start());
+  const list=pool(i),old=pool(i,baseDate());
   const ids=new Set(old.map(c=>norm(c.n))),same=list.filter(c=>ids.has(norm(c.n))).length;
-  const known=list.length&&old.length&&y>start();
+  const known=list.length&&old.length&&y>baseDate();
   const top=list.filter(c=>good(c.c)).sort((a,b)=>b.c-a.c)[0];
   return tr([cmd('ixMembers',i,dot(ixColors[i])+ixShort[i]+' ↗','more'),list.length||'—',known?same:'—',known?String(list.length-same):'—',known?String(old.length-same):'—',top?companyBtn(top.n):'—'])
  }).join('');
- return panel(head(uiText(847),start()+' → '+y)+table([uiText(490),uiText(848),uiText(849),uiText(725),uiText(733),uiText(850)],rows)+('<small>'+uiText(851)+'</small>'),'ixMovers')
+ return panel(head(uiText(847),baseDate()+' → '+y)+table([uiText(490),uiText(848),uiText(849),uiText(725),uiText(733),uiText(850)],rows)+('<small>'+uiText(851)+'</small>'),'ixMovers')
 }
 
 function ixRest(){
@@ -5356,7 +5950,7 @@ function ixDashboard(){
 }
 function drawIndices(){
  const ss=ixChart.ss.filter(s=>!ixHidden.has(s.i));
- paintPlot($('ixLines'),ss,21,{plot:ixChart,mode:ixMode,style:0,guide:null});
+ paintPlot($('ixLines'),ss,21,{plot:ixChart,mode:ixMode,style:0,guide:baseDate()});
  $('ixLines').querySelectorAll('[data-i]').forEach(node=>node.dataset.ixT=ixChart.ts[+node.dataset.i])
 }
 function ixTip(el,e){
@@ -5371,7 +5965,7 @@ function ixTip(el,e){
   const p=ixRaceData()[j-1];if(!p)return;
   html+=' · '+cmpLabels[ixField]+item(ixColors[3],ixShort[3],cmpPct(p.rest))+item(ixColors[2],ixShort[2],cmpPct(p.top))+('<div class="between yoyTip"><span>'+uiText(255)+'</span>')+cmpGap(p.gap)+'</div>'
  }else{
-  html+=' · '+cmpLabels[ixField]+ixChart.ss.filter(s=>!ixHidden.has(s.i)).map(s=>item(s.color,s.label,show(s.arr[j],ixChart.key,true))+'<small>'+(ixMode?show(s.fn(t),ixField,true)+' · ':'')+(uiText(224)+' ')+ixCount(s.i,ixField,t)+(' '+uiText(135)+' ')+pool(s.i,t).length+'</small>').join('')
+  html+=' · '+cmpLabels[ixField]+ixChart.ss.filter(s=>!ixHidden.has(s.i)).map(s=>item(s.color,s.label,show(s.arr[j],ixChart.key,true))+baseTip(s,t,ixField,ixMode)+'<small>'+(uiText(224)+' ')+ixCount(s.i,ixField,t)+(' '+uiText(135)+' ')+pool(s.i,t).length+'</small>').join('')
  }
  $('tip').innerHTML=periodHTML(html);clearIx();
  document.querySelectorAll('[data-ix-t="'+t+'"]').forEach(node=>node.classList.add('ixFocus'));
@@ -5382,15 +5976,15 @@ for(const type of ['pointerout','focusout'])document.addEventListener(type,e=>{
  if(e.target.closest('[data-ix-t]')){clearIx();$('tip').hidden=true}
 });
 function indices(){
- const list=pool(basket).slice().sort((a,b)=>(b.c??-1)-(a.c??-1)),old=pool(basket,start());
+ const list=pool(basket).slice().sort((a,b)=>(b.c??-1)-(a.c??-1)),old=pool(basket,baseDate());
  const before=new Set(old.map(c=>norm(c.n))),now=new Set(list.map(c=>norm(c.n)));
  const lost=old.filter(c=>!now.has(norm(c.n)));
  const summary=table([uiText(490),uiText(61),...yearsHead(),uiText(294),uiText(862),uiText(863)],bench.map((n,i)=>tr([cmd('basket',i,dot(ixColors[i])+n),show(cap(i)),...intervals().map(j=>change(cap(i),cap(i,y-j))),show(ixWeight(i),'share'),ixCovered(i),group(i).base?group(i).pairs+' / '+group(i).base:'—'],i===basket)).join(''));
- const rows=list.map(c=>tr([companyBtn(c.n),show(c.rank,'rank'),cell(c.n,'c',y),show(ratio(c.c,cap(basket),100),'share'),change(c.c,val(c.n,'c',y-1)),change(c.c,val(c.n,'c',start())),show(val(c.n,'rank',start()),'rank'),!old.length?'—':before.has(norm(c.n))?uiText(864):uiText(865)])).join('');
+ const rows=list.map(c=>tr([companyBtn(c.n),show(c.rank,'rank'),cell(c.n,'c',y),show(ratio(c.c,cap(basket),100),'share'),change(c.c,val(c.n,'c',y-1)),change(c.c,val(c.n,'c',baseDate())),show(val(c.n,'rank',baseDate()),'rank'),!old.length?'—':before.has(norm(c.n))?uiText(864):uiText(865)])).join('');
  const note=!list.length?uiText(866):!old.length?uiText(867):(uiText(868)+' ')+(lost.map(c=>E(c.n)).join(', ')||uiText(869));
  const sectors=ixCut(y);
  const band=sectors.every(good)&&cap(0)>0?'<div class="composition">'+sectors.map((v,i)=>'<i style="width:'+100*v/cap(0)+'%;background:'+ixBandColors[i]+'" title="'+ixBands[i]+' · '+show(v)+'"></i>').join('')+'</div><div class="ixBandLegend">'+sectors.map((v,i)=>'<span>'+dot(ixBandColors[i])+ixBands[i]+' · '+show(ratio(v,cap(0),100),'share')+'</span>').join('')+'</div>':'';
- return panel(head(uiText(870),cmd('ixHelp','',uiText(871),'more'))+band+summary)+panel(head(bench[basket]+(' '+uiText(823)),start()+' → '+y)+table([uiText(212),uiText(338),uiText(61),uiText(872),uiText(292),(uiText(264)+' ')+start(),(uiText(873)+' ')+start(),uiText(874)],rows)+'<p class="note">'+note+'</p>')
+ return panel(head(uiText(870),cmd('ixHelp','',uiText(871),'more'))+band+summary)+panel(head(bench[basket]+(' '+uiText(823)),baseDate()+' → '+y)+table([uiText(212),uiText(338),uiText(61),uiText(872),uiText(292),(uiText(264)+' ')+baseDate(),(uiText(873)+' ')+baseDate(),uiText(874)],rows)+'<p class="note">'+note+'</p>')
 }
 
 function race(){
@@ -5405,7 +5999,7 @@ function race(){
  return verdict||'—'
  };
  const body=dates().reverse().map(t=>tr([time(t),show(company(t),k),change(company(t),company(t-1),k),show(market(t),k),change(market(t),market(t-1),k),gap(t,t-1)])).join('');
- return panel(('<details><summary><span>'+uiText(877)+' ')+E(main)+' / '+E(refName(ref))+('</span><span>'+uiText(264)+' ')+(guide??start())+'　'+gap(y,guide??start())+'</span></summary>'+table([uiText(297),E(main),uiText(292),E(refName(ref)),uiText(292),uiText(255)],body)+('<p class="note">'+uiText(878)+'</p></details>'),'race')
+ return panel(('<details><summary><span>'+uiText(877)+' ')+E(main)+' / '+E(refName(ref))+('</span><span>'+uiText(264)+' ')+(guide??baseDate())+'　'+gap(y,guide??baseDate())+'</span></summary>'+table([uiText(297),E(main),uiText(292),E(refName(ref)),uiText(292),uiText(255)],body)+('<p class="note">'+uiText(878)+'</p></details>'),'race')
 }
 
 
@@ -5413,7 +6007,7 @@ function race(){
 function help(){
  modal(uiText(114),cmd('fcHelp','',uiText(879),'more')+'　'+cmd('rkHelp','',uiText(880),'more')+'　'+cmd('ixHelp','',uiText(881),'more')+'　'+cmd('cmpHelp','',uiText(882),'more')+('<h3>'+uiText(883)+'</h3><p>'+uiText(884)+' ')+info+('</p><h3>'+uiText(885)+'</h3><p>'+uiText(886)+'</p><h3>'+uiText(887)+'</h3><p>'+uiText(888)+'</p><h3>'+uiText(492)+'</h3><p>'+uiText(889)+'</p><h3>'+uiText(890)+'</h3><p>'+uiText(891)+'</p>'))
 }
-function resetUI(){faBase='prev';faFocus='net';faExpense='cost';faFilter='all';faPeer='';faRatio='opMargin';fcH=3;fcS=1;fcF='c';fcTest=fcMarket='net';fcGroup='c';rkWatch=null;rkAnnual=true;rkMeasure='places';rkThreshold=10;rkHistoryFilter=rkText='';rkDisplay='pos';sort='c';desc=true;ixField='c';ixMode=1;ixAnnual=false;ixHidden.clear();cmpKey='c';cmpMode=0;cmpExclude=false;marketStyle=0;activeTab.forEach((v,i)=>activeTab[i]=tabs[i][0][0]);sectionId=-1;moveYears=1;moveFilter=returnTab='';moveOrder=0;moveKey='c';guide=null;split=false;detail='';heatYears=1;heatKey='c';style=0;ref=-1;basket=1}
+function resetUI(){fixedStart=fixedBase=null;extraBases=[];faBase='prev';faFocus='net';faExpense='cost';faFilter='all';faPeer='';faRatio='opMargin';fcH=3;fcS=1;fcF='c';fcTest=fcMarket='net';fcGroup='c';rkWatch=null;rkAnnual=true;rkMeasure='places';rkThreshold=10;rkHistoryFilter=rkText='';rkDisplay='pos';sort='c';desc=true;ixField='c';ixMode=1;ixAnnual=false;ixHidden.clear();cmpKey='c';cmpMode=0;cmpExclude=false;marketStyle=0;activeTab.forEach((v,i)=>activeTab[i]=tabs[i][0][0]);sectionId=-1;moveFilter=returnTab='';moveOrder=0;moveKey='c';guide=null;split=false;detail='';heatKey='c';style=0;ref=-1;basket=1}
 function navigate(i){
  if(i===3&&!ixIds.includes(basket))basket=1;
  if(i!==page){if(mode===3)style=lastChartStyle;returnTab='';if(i>=2||page>=2)k='c';ref=-1;mode=i===3?1:0;split=false;guide=null}
@@ -5484,8 +6078,8 @@ function calendarDetail(s){
 function render(up=false){const prevGrid=document.querySelector('#rkHistoryGrid .sheet'),scroll=prevGrid&&!up?[prevGrid.scrollTop,prevGrid.scrollLeft]:null;if(!db){toolbar();if(up)window.scrollTo(0,0);return}
  if(!mix()&&k==='mix')k='net';if(returnTab&&!tabs[page].some(x=>x[0]===returnTab))returnTab='';
  if(mix()){mode=0;ref=-1}
- if(guide!==null&&(!db.has(guide)||guide>=y))guide=null;
- if(!db.has(y-heatYears))heatYears=1;if(moveYears&&!db.has(y-moveYears))moveYears=1;if(page<7&&!inCompetitors()&&mode===3&&unit(k)!=='USD')mode=0;
+ syncRange();
+ if(page<7&&!inCompetitors()&&mode===3&&unit(k)!=='USD')mode=0;
  $('tip').hidden=true;cmpData=null;ixChart=null;plot=null;if(auFocus&&(auFocus>stampOf(y)||span&&auFocus<stampOf(start())))auFocus=null;toolbar();
  revealPeriod();
  const nav=$('lab').querySelector('nav'),currentTab=nav?.querySelector('button.active');
@@ -5493,6 +6087,7 @@ function render(up=false){const prevGrid=document.querySelector('#rkHistoryGrid 
  $('root').className='C';
  rk=page===4&&tab()!=='moves'?rkBuild():null;
  $('root').innerHTML=periodHTML(bar()+subnav()+(page===1&&!inCompetitors()?cmpPeers():'')+'<div class="stack">'+content()+'</div>');
+ annotateBases();
  if($('rkVisible')){const box=document.querySelector('#rkHistoryGrid .sheet');if(box&&scroll)box.scrollTo(scroll[1],scroll[0]);rankScroll()}draw();
  if(inCompetitors()||page===7)for(const sc of document.querySelectorAll('.cvScroll')){
   const active=sc.querySelector('[aria-pressed="true"]');
@@ -5505,6 +6100,7 @@ document.addEventListener('click',e=>{
  const yearHit=e.target.closest('#rkPlot .hit');if(yearHit)return rkYear(+yearHit.dataset.rkYear,+yearHit.dataset.rkYear-1);
  const b=e.target.closest('button[data-a],.marketPlot .hit,.plot .hit[data-a]');if(!b||b.disabled)return;
  const {a,v}=b.dataset;if(b.matches('.plot .hit'))$('tip').hidden=true;let up=false,target='';
+ if(page===8&&a.startsWith('iv'))return ivAction(a,v,b);
  switch(a){
  case 'trendStyle':{
   const widget=b.closest('.trendWidget');
@@ -5571,7 +6167,7 @@ document.addEventListener('click',e=>{
  case 'cmpHistory':return cmpHistory();
  case 'cmpShare':return cmpShareDetails(v);
  case 'cmpHelp':return cmpMethod();
- case 'cmpDetail':case 'cmpGraphs':toGraph();k=v;guide=null;ref=0;split=false;style=0;mode=a==='cmpGraphs'&&val(main,k,start())>0?1:0;up=true;break;
+ case 'cmpDetail':case 'cmpGraphs':toGraph();k=v;guide=null;ref=0;split=false;style=0;mode=a==='cmpGraphs'&&val(main,k,baseDate())>0?1:0;up=true;break;
  case 'rkHelp':return rkRules();
  case 'rkLog':return rkLog(v);
  case 'rkYear':return rkYear(...JSON.parse(v));
@@ -5616,13 +6212,17 @@ document.addEventListener('click',e=>{
  case 'autoRelease':return toggleReleaseChecks();
  case 'order':moveOrder=+v;break;
  case 'bucket':moveFilter=moveFilter===v?'':v;break;
- case 'moveCompany':{const period=inMarket()?span:moveYears;toCompany(v,moveKey);span=period;up=true;break}
+ case 'moveCompany':toCompany(v,moveKey);up=true;break;
  case 'folder':if($('dlg').open)$('dlg').close();return chooseReports(false);
  case 'legacy':$('dlg').close();return pickFallback(false);
  case 'refresh':return chooseReports(true);
- case 'reset':unloadReports();up=true;break;
+ case 'rollbackInfo':return rollbackInfo();
+ case 'rollbackEdit':$('dlg').close();navigate(6);switchTab('aRollback');up=true;break;
+ case 'rollbackSelect':return rollbackPreview(v);
+ case 'rollbackApply':return applyRollback();
+ case 'reset':return disconnectReports();
  case 'close':$('dlg').close();return;
- case 'theme':setTheme(v);toolbar();revealPeriod();draw();return;
+ case 'theme':setTheme(v);toolbar();annotateBases();revealPeriod();draw();return;
  case 'help':return help();
  case 'history':return historyTable();
  case 'compareCompany':if(cmpKeys.includes(k))cmpKey=k;navigate(1);switchTab('duel');up=true;break;
@@ -5632,14 +6232,13 @@ document.addEventListener('click',e=>{
  case 'remove':others=others.filter(n=>n!==v);break;
  case 'company':if(page!==1)toCompany(v);else setMain(v);up=true;break;
  case 'versus':others=[v];navigate(1);switchTab('home');k=sort;cmpKey=cmpKeys.includes(sort)?sort:'c';mode=0;up=true;break;
- case 'span':if(inMarket())moveFilter='';span=+v;guide=null;if(mode===1&&plot&&!plot.ss.some(s=>s.fn(start())>0))mode=0;break;
+ case 'span':moveFilter='';fixedStart=null;span=+v;syncRange();if(mode===1&&plot&&!plot.ss.some(s=>unit(plot.field)==='%'?good(s.fn(baseDate())):s.fn(baseDate())>0))mode=0;break;
  case 'mode':if(mode===3&&+v!==3)style=lastChartStyle;if(mode!==3&&+v===3){lastChartStyle=style;style=1}mode=+v;break;
  case 'style':style=+v;break;
  case 'split':split=!split;break;
  case 'jump':return jump(v);
- case 'heatCompany':toCompany(v,heatKey);span=heatYears;up=true;break;
+ case 'heatCompany':toCompany(v,heatKey);up=true;break;
  case 'heatDir':heatDesc=!heatDesc;break;
- case 'heatYears':heatYears=+v;break;
  case 'detail':detail=v;up=true;break;
  case 'basket':basket=+v;up=true;break;
  case 'ixHelp':return ixHelp();
@@ -5651,18 +6250,22 @@ document.addEventListener('click',e=>{
  case 'ixAnnual':ixAnnual=!!+v;break;
  case 'ixMode':ixMode=+v;break;
  case 'ixToggle':if(ixHidden.has(+v))ixHidden.delete(+v);else if(ixHidden.size<3)ixHidden.add(+v);else ixHidden.clear();break;
- case 'guide':guide=guide===+v?null:+v;if(!mix())mode=plot.ss.some(s=>s.fn(guide??start())>0)?1:0;break;
+ case 'clearBases':extraBases=[];render();return baseReport();
+ case 'baseInfo':return baseReport();
+ case 'applyBase':if($('dlg').open)$('dlg').close();chooseBase(v===''?null:+v);break;
+ case 'guide':chooseBase(+v);if(mode===3)style=lastChartStyle;if(!mix())mode=plot.ss.some(s=>unit(plot.field)==='%'?good(s.fn(baseDate())):s.fn(baseDate())>0)?1:0;break;
  case 'marketStyle':marketStyle=+v;break;
  case 'allChanges':return marketContributions(true);
  case 'metric':if($('dlg').open)$('dlg').close();toGraph();k=v;mode=0;guide=null;up=true;break;
- case 'at':{toGraph();let [f,period]=JSON.parse(v);k=f;guide=y-period;mode=val(main,k,guide)>0&&page<2||page>=2&&current(k,guide)>0?1:0;target='chart';break}
- case 'periodCell':case 'cell':{let [n,f,period]=JSON.parse(v);if(page!==1)navigate(0);toGraph();setMain(n);k=f;guide=period?y-period:null;mode=period&&val(n,k,guide)>0?1:0;target='chart';break}
+ case 'at':{toGraph();let [f,period]=JSON.parse(v);k=f;chooseBase(y-period);mode=val(main,k,baseDate())>0&&page<2||page>=2&&current(k,baseDate())>0?1:0;target='chart';break}
+ case 'periodCell':case 'cell':{let [n,f,period]=JSON.parse(v);if(page!==1)navigate(0);toGraph();setMain(n);k=f;if(period)chooseBase(y-period);mode=period&&val(n,k,baseDate())>0?1:0;target='chart';break}
  case 'sort':desc=sort===v?!desc:v!=='rank';sort=v;break;
  default:return
  }
  render(up);if(target)jump(target)
 });
 document.addEventListener('input',e=>{
+ if(page===8&&iv)ivInput(e.target);
  if(e.target.id==='cvFind'){$('cvDirectory').innerHTML=cvPickerRows(e.target.value);return}
  if(e.target.id==='cvSearch'){cvSearch=e.target.value;$('cvRows').innerHTML=cvList(cvScopeRows());return}
  if(['auSearch','auPeriodSearch','auDiffSearch','auLogSearch'].includes(e.target.id)){const val=e.target.value;switch(e.target.id){case 'auSearch':auSearch=val;break;case 'auPeriodSearch':auPeriodSearch=val;break;case 'auDiffSearch':auDiffSearch=val;break;case 'auLogSearch':auLogSearch=val}auOffset=0;$('auBody').innerHTML=auList(auCalculate());return}
@@ -5673,7 +6276,12 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  const el=e.target,v=el.value;
+ if(el.matches('[data-rb-date]'))return rollbackPreview();
+ if(page===8&&el.id.startsWith('iv'))return ivChange(el.id,v);
  switch(el.id){
+ case 'baseDate':chooseBase(v===''?null:+v);break;
+ case 'viewStart':fixedStart=stampOf(+v);syncRange();break;
+ case 'extraBase':if(v){extraBases.push(stampOf(+v));render();baseReport()}return;
  case 'cvMetric':cvMetric=v;break;case 'cvRule':cvRule=v;break;case 'cvPeer':cvPeer=v;break;case 'cvEvent':cvEvent=v;cvWhen='';break;case 'cvEventFirm':cvEventName=v;break;
  case 'faFocus':faFocus=v;break;case 'faExpense':faExpense=v;break;
  case 'faPeer':faPeer=v;break;
@@ -5690,7 +6298,7 @@ document.addEventListener('change',e=>{
  case 'metric':k=v;mode=0;guide=null;break;
  case 'heatSort':heatSort=v;heatDesc=v!=='name';break;
  case 'heatKey':heatKey=v;break;
- case 'benchmark':ref=+v;if(ref>=0){split=true;mode=val(main,k,start())>0?1:0}else{split=false;mode=0}break;
+ case 'benchmark':ref=+v;if(ref>=0){split=true;mode=val(main,k,baseDate())>0?1:0}else{split=false;mode=0}break;
  case 'groupSelect':sectionId=+v;break;
  case 'moveMetric':moveKey=v;moveFilter='';break;
  case 'filter':only=v;break;
@@ -5701,7 +6309,573 @@ document.addEventListener('change',e=>{
  }
  render()
 });
-resetUI();render();restoreDirectory();
+// Investments · data and calculations use the active game's reports only.
+function ivTabs(){
+ const l=tr21;
+ return [['ivMarket',l('Обзор рынка','Market overview')],['ivScreen',l('Скринер','Screener')],['ivReturn',l('Доходность','Returns')],['ivDiv',l('Дивиденды','Dividends')],['ivValue',l('Оценка стоимости','Valuation')],['ivBook',l('Портфель','Portfolio')],['ivRisk',l('Риски','Risk')]]
+}
+function ivLabels(){
+ const l=tr21;
+ return {c:metrics.c,p:metrics.p,up:l('Растут','Advancers'),down:l('Падают','Decliners'),flat:l('Без изменений','Unchanged'),avg:l('Средняя доходность','Mean return'),mid:l('Медианная доходность','Median return'),paid:l('Выплачено рынком','Market dividends'),pay:l('Дивиденды компании','Dividends paid'),dy:l('Див. доходность ≈','Dividend yield ≈'),po:l('Доля прибыли на выплаты','Payout ratio'),dps:l('Выплата на акцию ≈','Dividend per share ≈'),eps:l('EPS за 12 мес. ≈','EPS · TTM ≈'),roe:'ROE · 12 '+l('мес.','mo'),de:'D/E',pe:'P/E',pb:'P/B',ps:'P/S',price:l('Рост цены','Price return'),total:tab()==='ivBook'?l('Доходность','Return'):l('С дивидендами ≈','Total return ≈'),step:l('За период','Period return'),vol:l('Волатильность','Volatility'),dd:l('Просадка','Drawdown'),worst:l('Макс. просадка','Max drawdown'),annual:l('Выплаты за 12 мес.','Dividends · TTM'),payers:l('Платят дивиденды','Payers'),book:l('Стоимость портфеля','Portfolio value'),gain:l('Результат','Profit / loss'),income:l('Получено дивидендов','Dividends earned'),cash:l('Деньги','Cash'),weight:l('Доля','Weight'),n:l('Компания','Company'),hhi:l('Концентрация HHI','Concentration HHI')}
+}
+const ivScreenKeys=['pe','pb','ps','eps','roe','dy','de'];
+const ivUnits=f=>['pe','pb','ps','de'].includes(f)?'pb':['p','eps','dps'].includes(f)?'p':['up','down','flat','payers'].includes(f)?'ivCount':['c','paid','pay','annual','book','income','gain','cash'].includes(f)?'c':'opMargin';
+const ivFmt=(v,f)=>!good(v)?'—':ivUnits(f)==='ivCount'?fmt(v,0):ivUnits(f)==='p'&&v!==0&&Math.abs(v)<.01?'$'+fmt(v,5):show(v,ivUnits(f));
+const ivSum=a=>a.length&&a.every(good)?sum(a):null;
+const ivMean=a=>a.length?sum(a)/a.length:null;
+function ivMedian(a){
+ const xs=a.filter(good).sort((a,b)=>a-b),i=xs.length>>1;
+ return !xs.length?null:xs.length%2?xs[i]:(xs[i]+xs[i-1])/2
+}
+function ivCorr(a,b){
+ const pairs=a.map((v,i)=>[v,b[i]]).filter(r=>r.every(good));
+ const n=pairs.length,ma=ivMean(pairs.map(r=>r[0])),mb=ivMean(pairs.map(r=>r[1]));
+ let aa=0,bb=0,ab=0;
+ for(const [x,z] of pairs){aa+=(x-ma)**2;bb+=(z-mb)**2;ab+=(x-ma)*(z-mb)}
+ return {n,r:n>=3&&aa*bb>0?Math.max(-1,Math.min(1,ab/Math.sqrt(aa*bb))):null}
+}
+function ivPath(prices){
+ const returns=prices.map((p,i)=>diff(p,prices[i-1])),valid=returns.filter(good),avg=ivMean(valid);
+ const vol=valid.length>1?Math.sqrt(sum(valid.map(x=>(x-avg)**2))/(valid.length-1)):null;
+ let peak=null,high=0,low=0,from=0,worst=null;
+ const dd=prices.map((v,i)=>{
+  if(!good(v))return null;
+  if(peak===null||v>=peak){peak=v;high=i}
+  const d=diff(v,peak);
+  if(good(d)&&(worst===null||d<worst)){worst=d;from=high;low=i}
+  return d
+ });
+ const recovery=good(worst)&&worst<0?prices.findIndex((v,i)=>i>low&&good(v)&&v>=prices[from]):-1;
+ return {returns,vol,dd,worst,from,low,recovery,samples:valid.length}
+}
+// Dividend Paid is a signed YTD outflow. Convert it to a positive amount only once.
+function ivDistribution(n,s,g){
+ const x=snapshot(s,n),old=snapshot(s-g,n);
+ if(!x)return null;
+ const v=g===12&&s%12?sub(x.fDiv,sub(old?.fDiv,snapshot(periodStarts(s),n)?.fDiv)):cashFor(x,old,s-g,'fDiv');
+ return good(v)&&v<=0?Math.abs(v):null
+}
+function ivPayout(n,s,g){
+ let amount=0;
+ for(let a=s-g+nativeStep;a<=s;a+=nativeStep){
+  const x=snapshot(a,n),v=ivDistribution(n,a,nativeStep);
+  if(!good(v))return null;
+  if(!v)continue;
+  const per=x?.p>0?ratio(v,Math.round(x.c/x.p)):null;
+  if(!good(per))return null;
+  amount+=per
+ }
+ return amount
+}
+let ivCache,iv;
+function ivReset(){
+ ivCache=null;
+ iv={metrics:{},sort:'c',asc:false,filters:{},query:'',peers:null,tree:'price',model:'market',portfolio:null,saved:[],savedId:'',msg:'',divScope:'all',matrix:'top'};
+ try{const a=JSON.parse(localStorage.getItem(ivStoreKey())||'[]');if(Array.isArray(a))iv.saved=a.filter(b=>typeof b?.name==='string'&&Array.isArray(b.items)&&b.items.every(i=>typeof i?.n==='string'&&good(i.w))&&good(b.date)&&good(b.amount)&&['cash','reinvest','off'].includes(b.policy))}catch{iv.msg=tr21('Сохранённые портфели недоступны.','Saved portfolios unavailable.')}
+}
+function ivStoreKey(){return 'CapMetrics.portfolio.v1.'+cvKey}
+function ivData(){
+ if(ivCache?.db===db&&ivCache.scope===iv.divScope&&ivCache.y===y&&ivCache.start===start()&&ivCache.base===baseDate())return ivCache;
+ const ts=dates(),market=new Map(),universe=new Map(),series=new Map();
+ // Use the roster on each date for market statistics. Never backfill today's membership.
+ for(const t of ts){
+  const s=stampOf(t),list=[],payments=[];
+  for(const x of db.get(t)?.rows||[]){
+   const pay=ivDistribution(x.n,s,grain),annual=ivDistribution(x.n,s,12);
+   if(good(pay)&&(iv.divScope==='all'||x.p>0))payments.push(pay);
+   if(!(x.p>0)){
+    const path=series.get(norm(x.n))||new Map();
+    path.set(t,{n:x.n,t,pay,annual,po:ratio(annual,x.ttm,100)});
+    series.set(norm(x.n),path);continue
+   }
+   const n=x.n,last=get(n,t-1),e0=snapshot(s-12,n)?.e;
+   const price=diff(x.p,val(n,'p',baseDate())),step=diff(x.p,last?.p);
+   const dps=ivPayout(n,s,grain),yearDps=ivPayout(n,s,12);
+   const path=series.get(norm(n))||new Map(),prev=path.get(t-1);
+   const accumulated=t<baseDate()?null:t===baseDate()?0:ivSum([prev?.accumulated,dps]);
+   const total=diff(ivSum([x.p,accumulated]),val(n,'p',baseDate()));
+   const row={n,t,p:x.p,c:x.c,pe:x.pe,pb:x.pb,ps:ratio(x.c,trailing(s,n,'r')),eps:ratio(x.ttm,x.shares),
+    roe:e0>0&&x.e>0?ratio(x.ttm,(e0+x.e)/2,100):null,de:ratio(ivSum([x.loans,x.issued]),x.e),
+    dy:ratio(yearDps,x.p,100),po:ratio(annual,x.ttm,100),dps,pay,annual,step,price,total,accumulated};
+   path.set(t,row);series.set(norm(n),path);list.push(row)
+  }
+  const rates=list.map(r=>r.step).filter(good);
+  const m={t,eligible:iv.divScope==='all'?(db.get(t)?.rows.length||0):list.length,c:sum(list.map(r=>r.c).filter(good)),paid:sum(payments),payers:payments.length?payments.filter(v=>v>0).length:null,reports:payments.length,
+   up:rates.length?rates.filter(v=>v>0).length:null,down:rates.length?rates.filter(v=>v<0).length:null,flat:rates.length?rates.filter(v=>v===0).length:null,avg:ivMean(rates),mid:ivMedian(rates),count:list.length};
+  market.set(t,m);universe.set(t,list)
+ }
+ const lookup=(n,t)=>series.get(norm(n))?.get(t);
+ for(const path of series.values()){
+  const risk=ivPath(ts.map(t=>path.get(t)?.p));
+  // Expanding sample volatility and peak-to-date drawdown, with no future values.
+  let count=0,mean=0,squares=0,worst=null;
+  ts.forEach((t,i)=>{
+   const a=path.get(t),v=risk.returns[i];
+   if(!a||!(a.p>0))return;
+   if(good(v)){const delta=v-mean;mean+=delta/++count;squares+=delta*(v-mean)}
+   a.dd=risk.dd[i];worst=worst===null?a.dd:Math.min(worst,a.dd);
+   a.worst=worst;a.vol=count>1?Math.sqrt(Math.max(0,squares)/(count-1)):null
+  });
+ }
+ const rows=universe.get(y).sort((a,b)=>b.c-a.c);
+ return ivCache={db,y,scope:iv.divScope,start:start(),base:baseDate(),ts,lookup,rows,market,universe}
+}
+function ivPoint(t){
+ if(!plot)return;
+ const i=plot.ts.indexOf(t);
+ modal((plot.title||pages[8])+' · '+time(t),table([tr21('Ряд','Series'),tr21('Значение','Value'),tr21('На графике','Chart')],plot.ss.map(s=>tr([dot(s.color)+E(s.label),show(s.fn(t),plot.field,true),show(s.arr[i],plot.key,true)])).join('')))
+}
+function ivPick(id,opts,selected,label){
+ return '<select class="action" id="'+id+'" aria-label="'+E(label)+'">'+opts.map(([v,name])=>opt(v,name,selected)).join('')+'</select>'
+}
+const ivSeries=(label,fn,i=0)=>({label,fn,color:pal[i%pal.length]});
+const ivFirm=(n,where='ivReturn')=>cmd('ivFirm',JSON.stringify([n,where]),E(n)+' ↗','more faLink');
+function ivMetric(fs){return fs.includes(iv.metrics[tab()])?iv.metrics[tab()]:fs[0]}
+function ivCards(fs,fn,selected,ts=dates()){
+ const names=ivLabels();
+ return trendCards(fs.length,fs.map(f=>{
+  const data=t=>fn(f,t),label=names[f],v=data(y),key=ivUnits(f);
+  return cmd('ivMetric',f,'<span class="label">'+E(label)+'</span><strong>'+ivFmt(v,f)+'</strong>'+dual(data,key,y-1,baseDate())+spark(ts.map(data)),'card '+(selected===f?'on':''),'title="'+E(label+' · '+ivFmt(v,f))+'" aria-pressed="'+(selected===f)+'"')
+ }).join(''))
+}
+function ivHero(fs,ss,note,ts=dates()){
+ const names=ivLabels(),f=ivMetric(fs);
+ return hero({field:ivUnits(f),title:names[f],series:ss,picker:ivPick('ivMetric',fs.map(z=>[z,names[z]]),f,tr21('Показатель','Metric')),note,ts,action:'ivPoint'})
+}
+const ivLayout=(a,b)=>'<div class="layout">'+a+b+'</div>';
+const ivGrid=(...panels)=>'<div class="trendGrid">'+panels.join('')+'</div>';
+const ivHelp=body=>'<details class="ivHelp"><summary>'+tr21('Как считаем','Methodology')+'</summary>'+faNote(body)+'</details>';
+function ivWidget(title,ss,f,ts=dates(),note=''){
+ return faPanel(title,faLine(ts.map(t=>({t})),ss.map(s=>({...s,values:ts.map(s.fn)})),ivUnits(f),'ivMini')+note)
+}
+function ivRank(title,rows,f,asc=false,where='ivReturn',limit=6){
+ const a=rows.filter(r=>good(r[f])).sort((a,b)=>(a[f]-b[f])*(asc?1:-1)).slice(0,limit),max=Math.max(...a.map(r=>Math.abs(r[f])),1e-10);
+ return faPanel(title,a.map(r=>'<div class="ivRank">'+ivFirm(r.n,where)+'<div class="cvTrack"><i style="width:'+100*Math.abs(r[f])/max+'%;background:'+(r[f]<0?'var(--down)':'var(--accent)')+'"></i></div><b>'+ivFmt(r[f],f)+'</b></div>').join('')||cvNoData())
+}
+function ivRing(entries,big,label){
+ const total=sum(entries.map(x=>x[1]));let s=0;
+ if(!(total>0))return cvNoData();
+ const fill=entries.filter(a=>a[1]>0).map(([,v,c])=>{const from=s;s+=100*v/total;return c+' '+from+'% '+s+'%'}).join(',');
+ return '<div class="cvMix ivMix"><div class="cvRing" style="background:conic-gradient('+fill+')"><div><strong>'+big+'</strong><small>'+label+'</small></div></div><div>'+entries.map(([n,v,c,display])=>'<div class="between">'+dot(c)+'<span>'+E(n)+'</span><b>'+(display??fmt(v,0))+'</b><small>'+fmt(100*v/total,1)+'%</small></div>').join('')+'</div></div>'
+}
+function ivRows(rows){
+ return rows.map(([name,value,detail])=>'<div class="ivRow"><span>'+name+'</span><b>'+value+'</b>'+(detail?'<small>'+detail+'</small>':'')+'</div>').join('')
+}
+function ivPeerList(d){
+ if(!iv.peers)iv.peers=[...new Set([...cvStars.values(),...others])].filter(n=>n!==main&&d.lookup(n,y)?.p>0).slice(0,4);
+ return [main,...iv.peers.filter(n=>norm(n)!==norm(main)&&d.lookup(n,y)?.p>0)]
+}
+function ivPeers(d){
+ const l=tr21,list=ivPeerList(d),opts=d.rows.filter(r=>!list.includes(r.n)).map(r=>[r.n,r.n]);
+ return '<div class="cmpPeers"><div class="row"><small>'+l('Сравнить','Compare')+' · '+list.length+'/5</small>'+list.map((n,i)=>'<div class="cmpChip">'+cmd('ivMain',n,dot(pal[i])+E(n))+(i?cmd('ivRemove',n,'×','','aria-label="'+E(l('Убрать ','Remove ')+n)+'"'):'')+'</div>').join('')+(list.length<5&&opts.length?ivPick('ivAdd',[['',l('+ Добавить компанию','+ Add company')],...opts],'',l('Компания','Company')):'')+'</div>'+cmd('ivStars','',l('★ Из избранного','★ Use watchlist'),'more',cvStars.size?'':'disabled')+'</div>'
+}
+
+// A balanced recursive treemap preserves area even when the viewport changes.
+function ivTree(rows){
+ const l=tr21,items=rows.filter(r=>r.c>0),f=iv.tree,total=sum(items.map(r=>r.c));
+ function cells(a,x,z,w,h){
+  if(!a.length)return '';
+  if(a.length===1){
+   const r=a[0],v=r[f],tone=!good(v)||!v?'var(--muted)':cvTone(v);
+   const detail=[r.n,metrics.c+' · '+money(r.c),ivLabels()[f]+' · '+percent(v),l('Доля','Weight')+' · '+fmt(100*r.c/total,2)+'%'];
+   return cmd('ivFirm',JSON.stringify([r.n,'ivReturn']),'<span>'+E(r.n)+'</span><b>'+percent(v)+'</b>','ivTile','data-fa="'+E(JSON.stringify(detail))+'" aria-label="'+E(detail.join(', '))+'" style="left:'+x+'%;top:'+z+'%;width:'+w+'%;height:'+h+'%;--tone:'+tone+';--s:'+(!good(v)?12:Math.min(78,20+Math.abs(v)*(f==='price'?.35:2)))+'%"')
+  }
+  const cap=sum(a.map(r=>r.c));let i=1,n=a[0].c;
+  while(i<a.length-1&&n+a[i].c/2<cap/2)n+=a[i++].c;
+  const fraction=n/cap;
+  return w*3>=h?cells(a.slice(0,i),x,z,w*fraction,h)+cells(a.slice(i),x+w*fraction,z,w*(1-fraction),h):
+   cells(a.slice(0,i),x,z,w,h*fraction)+cells(a.slice(i),x,z+h*fraction,w,h*(1-fraction))
+ }
+ return faPanel(l('Карта капитализации','Market cap map'),'<div class="ivTree">'+cells(items,0,0,100,100)+'</div>'+faNote(l('Площадь — доля в капитализации. Цвет — изменение цены. Нажми на компанию, чтобы открыть доходность.','Area shows market cap weight. Color shows price change. Select a company for returns.')),seg('ivTree',[['price',l('За интервал','Range')],['step',uiText(292)]],f))
+}
+function ivDivSwitch(){
+ const l=tr21;
+ return '<div class="cmTop between"><small>'+l('Дивиденды по рынку','Market dividends')+'</small>'+seg('ivScope',[['all',l('Все компании','All companies')],['public',l('Биржевые','Listed only')]],iv.divScope)+'</div>'
+}
+function ivOverview(d){
+ const l=tr21,names=ivLabels(),fs=['c','up','down','avg','mid','paid'],f=ivMetric(fs),at=(key,t)=>d.market.get(t)?.[key],m=d.market.get(y);
+ const ss=keys=>keys.map((z,i)=>ivSeries(names[z],t=>at(z,t),i));
+ const note=l('Доходность — изменение цены к предыдущему отчётному периоду. Каждая акция имеет одинаковый вес.','Returns use price changes from the preceding period with equal weight per stock.');
+ const side=panel(head(l('Движение акций','Market breadth'),time(y))+
+  ivRing([['up','var(--up)'],['flat','var(--accent)'],['down','var(--down)']].map(([z,c])=>[names[z],m[z]??0,c]),(m.up||0)+(m.down||0)+(m.flat||0),l('акций','stocks'))+
+  ivRows([[l('С ценой','Quoted stocks'),m.count],[l('Отчёты о выплатах','Payout reports'),m.reports+' / '+m.eligible],[names.payers,ivFmt(m.payers,'payers')],[l('Доля ТОП-5','Top 5 weight'),m.count>=5?ivFmt(ratio(sum(d.rows.slice(0,5).map(r=>r.c)),m.c,100),'weight'):'—']])+
+  cmd('sub','ivScreen',l('Открыть скринер →','Open screener →'),'more'),'side trendPeers');
+ return ivCards(fs,at,f)+ivLayout(ivHero(fs,ss([f]),note),side)+ivTree(d.rows)+ivDivSwitch()+
+ ivGrid(ivWidget(l('Рост и падение','Advancers and decliners'),ss(['up','down']),'up'),ivWidget(l('Доходность за период','Period returns'),ss(['avg','mid']),'avg'),ivWidget(names.paid,ss(['paid']),'paid'))+
+ faPair(ivRank(l('Лидеры роста за период','Period gainers'),d.rows.filter(r=>r.step>0),'step'),ivRank(l('Лидеры падения за период','Period losers'),d.rows.filter(r=>r.step<0),'step',true))+
+ ivHelp(l('Для ценовых показателей нужны биржевые котировки. Дивиденды всех компаний включают частные компании. Для динамики нужны две соседние цены. Суммы учитывают только известные значения.','Price metrics require quotes. All-company dividends include private firms. Price changes require consecutive quotes. Totals include only known values.'))
+}
+function ivScatter(rows,xKey,yKey,title,where){
+ const names=ivLabels(),l=tr21,pts=rows.filter(r=>good(r[xKey])&&good(r[yKey])&&r.c>0);
+ if(!pts.length)return faPanel(title,cvNoData());
+ const bounds=k=>{const a=pts.map(r=>r[k]),lo=Math.min(...a),hi=Math.max(...a);return [lo,hi===lo?lo+1:hi]};
+ const [xmin,xmax]=bounds(xKey),[ymin,ymax]=bounds(yKey),cap=Math.max(...pts.map(r=>r.c));
+ const tick=(v,f)=>ivUnits(f)==='pb'?fmt(v,1)+'×':fmt(v,1)+'%';
+ const axes=Array.from({length:5},(_,i)=>'<i style="bottom:'+i*25+'%"><span>'+tick(ymin+i*(ymax-ymin)/4,yKey)+'</span></i><small style="left:'+i*25+'%">'+tick(xmin+i*(xmax-xmin)/4,xKey)+'</small>').join('');
+ const points=pts.sort((a,b)=>b.c-a.c).map(r=>{
+  const details=[r.n,names[xKey]+' · '+ivFmt(r[xKey],xKey),names[yKey]+' · '+ivFmt(r[yKey],yKey),metrics.c+' · '+money(r.c)];
+  return cmd('ivFirm',JSON.stringify([r.n,where]),'','ivBubble '+(r.n===main?'mine':''),'style="left:'+100*(r[xKey]-xmin)/(xmax-xmin)+'%;bottom:'+100*(r[yKey]-ymin)/(ymax-ymin)+'%;width:'+(8+34*Math.sqrt(r.c/cap))+'px;--tone:'+(r.n===main?'var(--gold)':r[yKey]<0?'var(--down)':'var(--accent)')+'" aria-label="'+E(details.join(', '))+'" data-fa="'+E(JSON.stringify(details))+'"')
+ }).join('');
+ return faPanel(title,'<div class="between"><small>↑ '+names[yKey]+'</small><small>'+l('Размер — капитализация','Size shows market cap')+' · '+dot('var(--gold)')+E(main)+'</small></div><div class="ivScatter">'+axes+points+'</div><div class="ivX">'+names[xKey]+' →</div>','<small>'+pts.length+' / '+rows.length+'</small>')
+}
+function ivMatches(d){
+ return d.rows.filter(r=>norm(r.n).includes(norm(iv.query))&&ivScreenKeys.every(f=>{
+  const [lo,hi]=iv.filters[f]||['',''];return lo===''&&hi===''||good(r[f])&&(lo===''||r[f]>=+lo)&&(hi===''||r[f]<=+hi)
+ })).sort((a,b)=>{
+  const f=iv.sort;
+  if(f!=='n'&&good(a[f])!==good(b[f]))return good(a[f])?-1:1;
+  return (iv.asc?1:-1)*(f==='n'?a.n.localeCompare(b.n):(a[f]-b[f]))||a.n.localeCompare(b.n)
+ })
+}
+function ivResults(d){
+ const l=tr21,names=ivLabels(),keys=['n','c','p',...ivScreenKeys,'price'],rows=ivMatches(d);
+ const headers=keys.map(f=>cmd('ivSort',f,names[f]+(iv.sort===f?iv.asc?' ↑':' ↓':''),'cvSort')).concat(l('Сравнить','Compare'));
+ const peers=ivPeerList(d),summary=ivRows([[l('Компаний','Companies'),rows.length+' / '+d.rows.length],[names.c,money(sum(rows.map(r=>r.c).filter(good)))],...['pe','roe','dy','de'].map(f=>[l('Медиана · ','Median · ')+names[f],ivFmt(ivMedian(rows.map(r=>r[f])),f)])]);
+ const body=rows.map(r=>tr(keys.map(f=>f==='n'?ivFirm(r.n,'ivValue'):f==='price'?dtag(r[f]):ivFmt(r[f],f)).concat(cmd('ivCompare',r.n,r.n===main?'●':peers.includes(r.n)?'✓':'＋','action',r.n===main||peers.length>=5&&!peers.includes(r.n)?'disabled':'')),r.n===main)).join('');
+ return faPanel(l('Результаты','Results')+' · '+rows.length+' / '+d.rows.length,(body?table(headers,body):faNote(l('Нет совпадений. Проверь границы фильтров.','No matches. Check the filter ranges.')))+faNote(l('D/E — кредиты и облигации к капиталу. Прибыль, выручка, ROE и дивиденды берутся за 12 месяцев. Рост цены — за выбранный интервал.','D/E uses loans and bonds over equity. Earnings, sales, ROE and dividends cover 12 months. Price return covers the selection.')),cmd('sub','ivReturn',l('Сравнить','Compare')+' · '+peers.length+'/5 →','more'))+
+ faPair(ivScatter(rows,'pe','roe',l('Стоимость и рентабельность','Valuation and profitability'),'ivValue'),faPanel(l('Профиль выборки','Selection profile'),summary))
+}
+function ivScreen(d){
+ const l=tr21,names=ivLabels();
+ const inputs=ivScreenKeys.map(f=>'<div><b>'+names[f]+(ivUnits(f)==='opMargin'?', %':ivUnits(f)==='p'?', $':'')+'</b><div>'+[l('От','Min'),l('До','Max')].map((s,i)=>'<input class="action" type="number" step="any" data-iv-filter="'+f+'" data-end="'+i+'" placeholder="'+s+'" aria-label="'+names[f]+' '+s+'" value="'+E(iv.filters[f]?.[i]??'')+'">').join('')+'</div></div>').join('');
+ return faPanel(l('Диапазоны показателей','Metric ranges'),'<div class="ivFilters">'+inputs+'</div>','<div class="row"><input class="action" id="ivSearch" type="search" placeholder="'+l('Поиск компании','Search companies')+'" value="'+E(iv.query)+'">'+cmd('ivClear','',l('Сбросить','Reset'),'more')+'</div>')+'<div class="stack" id="ivResults">'+ivResults(d)+'</div>'
+}
+function ivPeriodTable(d,n,fs){
+ const names=ivLabels();
+ return table([tr21('Период','Period'),...fs.map(f=>names[f])],d.ts.slice().reverse().map(t=>tr([time(t),...fs.map(f=>ivFmt(d.lookup(n,t)?.[f],f))])).join(''))
+}
+function ivReturns(d){
+ const l=tr21,names=ivLabels(),list=ivPeerList(d),fs=['price','total','p','step','dd','dps'],f=ivMetric(fs),at=(key,t)=>d.lookup(main,t)?.[key];
+ const ss=list.map((n,i)=>ivSeries(n,t=>d.lookup(n,t)?.[f],i));
+ const side=panel(head(l('От базовой даты','From base date'),time(baseDate())+' — '+time(y))+'<div class="quick legend"><span>'+names.n+'</span><span>'+names.price+'</span><span>'+l('Итого ≈','Total ≈')+'</span></div>'+
+ list.map(n=>cmd('ivMain',n,'<span><small>'+E(n)+'</small><b>'+money(d.lookup(n,y)?.p,'p')+'</b></span>'+dtag(d.lookup(n,y)?.price)+dtag(d.lookup(n,y)?.total),'quick '+(n===main?'active':''))).join('')+
+ ivRows([[l('Цена на базовую дату','Base price'),money(at('p',baseDate()),'p')],[l('Цена в конце','Final price'),money(at('p',y),'p')],[l('Дивиденды на акцию ≈','Dividends per share ≈'),ivFmt(at('accumulated',y),'dps')],[names.vol,ivFmt(at('vol',y),'vol')],[names.worst,ivFmt(at('worst',y),'worst')]])+cmd('sub','ivRisk',l('Открыть риски →','Explore risk →'),'more'),'side trendPeers ivCompareSide');
+ const note=l('Рост цены и доходность с дивидендами считаются от базовой даты. Выплаты накапливаются без реинвестирования.','Price and total returns start at the base date. Dividends accumulate without reinvestment.');
+ return ivPeers(d)+ivCards(fs,at,f)+ivLayout(ivHero(fs,ss,note),side)+
+ ivGrid(ivRank(l('Лидеры роста','Top gainers'),d.rows.filter(r=>r.price>0),'price'),ivRank(l('Лидеры падения','Top losers'),d.rows.filter(r=>r.price<0),'price',true),ivRank(l('С учётом выплат ≈','Including dividends ≈'),d.rows,'total'))+
+ faPair(ivWidget(l('Ценовая и полная доходность','Price and total returns'),['price','total'].map((k,i)=>ivSeries(names[k],t=>at(k,t),i)),'price'),ivWidget(l('Просадки от максимума','Drawdowns from peak'),list.map((n,i)=>ivSeries(n,t=>d.lookup(n,t)?.dd,i)),'dd'))+
+ faPanel(E(main)+' · '+l('История','History'),ivPeriodTable(d,main,['p','step','dps','price','total','dd']))+
+ ivHelp(note+' '+l('Для полной доходности нужна непрерывная история выплат. Цена берётся из игры без корректировки на возможные дробления акций.','Total return needs continuous payout data. Quoted prices are not adjusted for possible splits.'))
+}
+
+function ivDividends(d){
+ const l=tr21,names=ivLabels(),fs=['paid','pay','dps','dy','po','annual','payers'],f=ivMetric(fs);
+ const at=(k,t)=>['paid','payers'].includes(k)?d.market.get(t)?.[k]:d.lookup(main,t)?.[k];
+ const participants=iv.divScope==='all'?db.get(y).rows.map(r=>d.lookup(r.n,y)):d.rows;
+ const paths=participants.map(r=>{
+  const a=d.ts.map(t=>iv.divScope==='all'||d.lookup(r.n,t)?.p>0?d.lookup(r.n,t)?.pay:null),known=a.filter(good),payments=known.filter(v=>v>0);
+  return {...r,seen:known.length,times:payments.length,paid:sum(known),stability:ratio(payments.length,known.length,100)}
+ });
+ const payers=paths.filter(r=>r.paid>0).sort((a,b)=>b.paid-a.paid);
+ const me=paths.find(r=>r.n===main),m=d.market.get(y);
+ const side=panel(head(l('Регулярность выплат','Payment frequency'),E(main))+
+ ivRing([[l('С выплатой','Paid'),me?.times||0,'var(--up)'],[l('Без выплат','No payout'),(me?.seen||0)-(me?.times||0),'var(--accent)'],[l('Нет отчёта','Missing'),d.ts.length-(me?.seen||0),'var(--muted)']],(me?.times||0)+' / '+d.ts.length,l('периодов','periods'))+
+ ivRows([[l('Частота по отчётам','Frequency in reports'),ivFmt(me?.stability,'dy')],[l('Выплачено за интервал','Paid in range'),money(me?.paid)],[l('Плательщиков на рынке','Market payers'),ivFmt(m.payers,'payers')+' / '+m.reports],[l('Компаний с выплатами за интервал','Payers in range'),payers.length]])+cmd('sub','ivReturn',l('Полная доходность →','Total returns →'),'more'),'side trendPeers');
+ const note=l('Для частных компаний доступны суммы без цены акции. Доходность и доля прибыли рассчитаны за 12 месяцев. Выплаты на акцию ≈ сумма выплат, делённых на оценочное число акций на каждую дату.','Private firms have no quoted price. Yield and payout use 12 months. Per-share amounts sum distributions divided by estimated shares at each payment date.');
+ return ivDivSwitch()+ivCards(fs.slice(0,6),at,f)+ivLayout(ivHero(fs,[ivSeries(['paid','payers'].includes(f)?names[f]:main,t=>at(f,t))],note),side)+
+ ivGrid(ivRank(l('Больше всего выплатили','Largest distributions'),payers,'paid',false,'ivDiv'),ivRank(l('Лидеры по доходности','Yield leaders'),paths.filter(r=>r.dy>0),'dy',false,'ivDiv'),ivWidget(l('Число плательщиков','Paying companies'),[ivSeries(names.payers,t=>at('payers',t))],'payers'))+
+ faPanel(l('История выплат','Payout history')+' · '+E(main),ivPeriodTable(d,main,['pay','dps','annual','dy','po']))+
+ faPanel(l('Регулярность по компаниям','Frequency by company'),table([names.n,l('Отчётов','Reports'),l('Выплат','Paid periods'),l('Частота','Frequency'),l('Выплачено','Paid'),names.dy,names.po],paths.sort((a,b)=>b.times-a.times||b.paid-a.paid).map(r=>tr([ivFirm(r.n,'ivDiv'),r.seen+' / '+d.ts.length,r.times,ivFmt(r.stability,'dy'),money(r.paid),ivFmt(r.dy,'dy'),ivFmt(r.po,'po')],r.n===main)).join('')))+
+ ivHelp(note+' '+l('Частота — доля периодов с выплатой среди известных. Суммы по рынку учитывают доступные отчёты. При убытке доля прибыли не рассчитывается.','Frequency is the share of reported periods with payouts. Market totals cover available reports. Payout ratio requires positive earnings.'))
+}
+function ivValuation(d){
+ const l=tr21,names=ivLabels(),fs=['pe','pb','ps','roe','eps','p'],f=ivMetric(fs),at=(k,t)=>d.lookup(main,t)?.[k];
+ const med=(k,t)=>ivMedian((d.universe.get(t)||[]).filter(r=>r.n!==main).map(r=>r[k]));
+ const past=(k,t)=>{const a=d.ts.filter(z=>z<t).map(z=>at(k,z)).filter(good);return a.length>=2?ivMedian(a):null};
+ const reference=iv.model==='market'?med:past,benchmark=iv.model==='market'?l('Медиана рынка','Market median'):l('Своя история','Own history');
+ const targets=['pe','pb','ps'].map(k=>{const multiple=reference(k,y),v=ratio(at('p',y),at(k,y));return {k,multiple,price:good(v)&&multiple>0?v*multiple:null}});
+ const targetsOk=targets.map(r=>r.price).filter(good),fair=ivMedian(targetsOk),price=at('p',y);
+ const side=panel(head(l('Расчётная цена ≈','Implied price ≈'),time(y))+seg('ivModel',[['market',l('Рынок','Market')],['past',l('Своя история','History')]],iv.model)+
+ '<div class="row ivPrice"><strong class="big">'+money(fair,'p')+'</strong>'+dtag(diff(fair,price))+'</div>'+faNote(l('Медиана оценок','Median estimate')+' · '+targetsOk.length+' / 3')+
+ ivRows([[names.p,money(price,'p')],...targets.map(r=>[names[r.k],money(r.price,'p'),benchmark+' · '+ivFmt(r.multiple,r.k)])])+
+ faNote(l('Для каждой модели умножаем показатель на акцию на выбранный ориентир. Это сравнение по отчётам игры, без прогноза будущей цены.','Each model multiplies a per-share metric by its reference multiple. Estimates compare game reports and do not forecast future prices.')),'side');
+ const note=l('Рынок исключает выбранную компанию. История — медиана минимум двух более ранних значений в интервале.','Market excludes the selected company. History uses the median of at least two earlier observations in the range.');
+ const curves=k=>[ivSeries(main,t=>at(k,t)),ivSeries(l('Медиана рынка','Market median'),t=>med(k,t),1),ivSeries(l('Своя история','Own history'),t=>past(k,t),2)];
+ return ivCards(fs,at,f)+ivLayout(ivHero(fs,['eps','p'].includes(f)?curves(f).slice(0,1):curves(f),note),side)+
+ faPair(ivScatter(d.rows,'pe','roe',l('Рентабельность и стоимость','Profitability and valuation'),'ivValue'),faPanel(l('Сравнение с медианой','Median comparison'),table([l('Показатель','Metric'),E(main),l('Рынок','Market'),l('История','History')],ivScreenKeys.map(k=>tr([names[k],ivFmt(at(k,y),k),ivFmt(med(k,y),k),ivFmt(past(k,y),k)])).join(''))+faNote(note)))+
+ ivGrid(...['pe','pb','ps'].map(k=>ivWidget(names[k],curves(k),k)))+
+ ivHelp(l('P/E и P/S используют прибыль и выручку за 12 месяцев. P/B использует собственный капитал. Оценки по неположительным или неизвестным базам исключаются.','P/E and P/S use trailing 12-month profit and revenue. P/B uses book equity. Nonpositive or missing bases are excluded.'))
+}
+// A portfolio is a fixed set of shares. Benchmark membership and weights are frozen at purchase.
+function ivEligible(date){
+ return [...(ledger.get(date)?.values()||[])].filter(x=>x.p>0&&x.c>0).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n))
+}
+function ivEqual(items){
+ if(!items.length)return;
+ const step=Math.floor(10000/items.length);
+ items.forEach((v,i)=>v.w=(step+(i<10000-step*items.length?1:0))/100)
+}
+function ivNew(d){
+ const date=stampOf(start()),eligible=ivEligible(date);
+ const items=ivPeerList(d).filter(n=>eligible.some(x=>x.n===n)).map(n=>({n}));
+ if(!items.length&&eligible.length)items.push({n:eligible[0].n});
+ ivEqual(items);iv.savedId='';
+ iv.portfolio={date,items,amount:10000000,name:'',policy:'cash'}
+}
+function ivValidate(b){
+ const l=tr21;
+ if(!b||!ledger.has(b.date)||b.date>stampOf(y))return l('Выбери дату покупки не позже даты в шапке.','Choose a purchase date on or before the header date.');
+ if(!good(b.amount)||b.amount<=0)return l('Укажи положительный капитал.','Enter positive capital.');
+ if(!b.items.length)return l('Выбери хотя бы одну компанию.','Select at least one company.');
+ if(new Set(b.items.map(i=>norm(i.n))).size!==b.items.length)return l('Компания выбрана дважды.','Duplicate holding.');
+ if(b.items.some(i=>!(snapshot(b.date,i.n)?.p>0)))return l('Нет цены на дату покупки. Измени дату или состав портфеля.','Missing purchase quote. Change the date or holdings.');
+ if(b.items.some(i=>!good(i.w)||i.w<=0)||Math.abs(sum(b.items.map(i=>i.w))-100)>1e-6)return l('Все доли должны быть положительными и давать в сумме 100%.','Use positive weights that add up to 100%.');
+ return ''
+}
+function ivSim(b,ts){
+ const holdings=b.items.map(({n,w})=>({n,w,initial:b.amount*w/100,shares:b.amount*w/100/snapshot(b.date,n).p,income:0,values:new Map()}));
+ const byDate=new Map(),outputs=new Set(ts.map(stampOf)),exits=[];
+ for(let s=b.date;s<=stampOf(y);s+=nativeStep){
+  const hasRoster=audit?.markets?.has(s);
+  for(const a of holdings){
+   const x=snapshot(s,a.n);
+   // Only a missing company on a reported date closes a holding. Never infer a
+   // sale from a missing export or a blank price. Closed holdings stay in cash.
+   if(!a.exit&&hasRoster&&!x&&a.lastPrice>0&&good(a.shares)){
+    a.exit={n:a.n,date:s,quoteDate:a.lastDate,price:a.lastPrice,shares:a.shares,proceeds:a.shares*a.lastPrice};
+    exits.push(a.exit);
+    a.shares=0
+   }
+   if(!a.exit&&x?.p>0){a.lastPrice=x.p;a.lastDate=s}
+   if(!a.exit&&s>b.date&&b.policy!=='off'){
+    const dps=ivPayout(a.n,s,nativeStep),paid=good(a.shares)&&good(dps)?a.shares*dps:null;
+    a.income=ivSum([a.income,paid]);
+    if(b.policy==='reinvest')a.shares=good(paid)&&x?.p>0?a.shares+paid/x.p:null
+   }
+   if(outputs.has(s)){
+    const pos=a.exit?0:good(a.shares)&&x?.p>0?(s===b.date?a.initial:a.shares*x.p):null;
+    const proceeds=a.exit?.proceeds??0,cash=ivSum([proceeds,b.policy==='cash'?a.income:0]);
+    a.values.set(s,{pos,proceeds,cash,amount:ivSum([pos,cash]),income:a.income,shares:a.shares})
+   }
+  }
+  if(!outputs.has(s))continue;
+  const values=holdings.map(a=>a.values.get(s)),book=s===b.date?b.amount:ivSum(values.map(a=>a.amount)),income=ivSum(values.map(a=>a.income)),cash=ivSum(values.map(a=>a.cash));
+  const weights=values.map(a=>ratio(a.pos,book,100)).concat(ratio(cash,book,100));
+  byDate.set(slotBase+s/grain-1,{book,income,cash,gain:sub(book,b.amount),total:diff(book,b.amount),hhi:weights.every(good)?sum(weights.map(w=>w*w)):null,weights})
+ }
+ return {holdings,byDate,exits,at:(t,k='book')=>byDate.get(t)?.[k]}
+}
+function ivSimulation(d){
+ if(!iv.portfolio)ivNew(d);
+ const b=iv.portfolio,error=ivValidate(b);
+ if(error)return {error};
+ const ts=d.ts.filter(t=>stampOf(t)>=b.date),base=ivEligible(b.date),sim=ivSim(b,ts);
+ const refs=[5,10,0].map((n,i)=>{
+  const list=n?base.slice(0,n):base,cap=sum(list.map(r=>r.c));
+  const other=list.length>=n&&cap>0?ivSim({...b,items:list.map(r=>({n:r.n,w:100*r.c/cap}))},ts):null;
+  return {name:n?tr21('ТОП-','TOP ')+n:tr21('Весь рынок','Market'),at:(t,k)=>other?.at(t,k),exits:other?.exits||[],i:i+1}
+ });
+ return {b,ts,sim,refs}
+}
+function ivEditor(b){
+ const l=tr21,eligible=ivEligible(b.date),held=new Set(b.items.map(a=>a.n)),add=eligible.filter(x=>!held.has(x.n));
+ const sumW=sum(b.items.map(a=>a.w))||0,datesAvailable=timeline.filter(s=>s<=stampOf(y));
+ const label=(title,body)=>'<label>'+title+body+'</label>';
+ const picker=ivPick('ivLoad',[['',l('Без сохранения','Unsaved')],...iv.saved.map((p,i)=>[String(i),p.name])],iv.savedId,l('Портфели','Portfolios'));
+ const form='<div class="ivForm">'+label(l('Название','Name'),'<input class="action" id="ivName" maxlength="64" placeholder="'+l('Мой портфель','My portfolio')+'" value="'+E(b.name)+'">')+
+ label(l('Покупка','Purchase'),ivPick('ivDate',[...new Set([...datesAvailable,b.date])].sort((a,b)=>a-b).map(s=>[s,periodName(s,nativeStep)]),b.date,l('Дата покупки','Purchase date')))+
+ label(l('Капитал, USD','Capital, USD'),'<input id="ivAmount" class="action" type="number" step="any" min="0" value="'+E(b.amount)+'">')+
+ label(l('Дивиденды','Dividends'),ivPick('ivPolicy',[['cash',l('Оставлять деньгами','Hold as cash')],['reinvest',l('Реинвестировать','Reinvest')],['off',l('Только цена','Price only')]],b.policy,l('Дивиденды','Dividends')))+'</div>';
+ const names=b.items.map((a,i)=>'<div class="ivHolding">'+dot(ivColor(i))+'<span>'+E(a.n)+'</span><input aria-label="'+E(a.n)+' %" type="number" min="0" max="100" step="any" data-iv-w="'+i+'" value="'+a.w+'">%'+cmd('ivDrop',i,'×','more','aria-label="'+E(l('Убрать ','Remove ')+a.n)+'"')+'</div>').join('');
+ return faPanel(l('Виртуальный портфель','Virtual portfolio'),form+'<div class="row ivHoldings">'+names+(add.length?ivPick('ivBuy',[['',l('+ Добавить акцию','+ Add stock')],...add.map(r=>[r.n,r.n])],'',l('Акция','Stock')):'')+'</div>'+
+ '<div class="between"><div class="row"><b id="ivSum">'+fmt(sumW,3)+' %</b>'+cmd('ivEqual','',l('Поровну','Equal weights'),'more')+'<small>'+l('При добавлении и удалении доли выравниваются.','Adding or removing stocks equalizes weights.')+'</small></div><div class="row">'+cmd('ivApply','',l('Рассчитать','Calculate'),'action ivPrimary')+cmd('ivSave','',l('Сохранить','Save'),'action')+'</div></div><div id="ivMsg" role="status">'+E(iv.msg)+'</div>',
+ '<div class="row">'+picker+cmd('ivNew','',l('+ Новый','+ New'),'more')+(iv.savedId!==''?cmd('ivDelete','',l('Удалить','Delete'),'more'):'')+'</div>')
+}
+function ivColor(i){return i<pal.length?pal[i]:'hsl('+Math.round((i*137)%360)+' 65% 58%)'}
+function ivSave(){
+ const b=iv.portfolio,l=tr21,problem=ivValidate(b);
+ if(problem){iv.msg=problem;return}
+ const name=b.name.trim();
+ if(!name){iv.msg=l('Для сохранения введи название.','Enter a name to save.');return}
+ const id=iv.saved.findIndex(v=>norm(v.name)===norm(name));
+ if(id>=0&&String(id)!==iv.savedId){iv.msg=l('Название занято. Выбери портфель в списке или укажи другое имя.','Name in use. Load that portfolio or enter a new name.');return}
+ const list=iv.saved.slice(),next=id<0?list.length:id;
+ list[next]=JSON.parse(JSON.stringify({...b,name}));
+ ivPersist(list,String(next),l('Сохранено в этом браузере для текущей партии.','Saved in this browser for this game.'))
+}
+function ivPersist(list,id,text){
+ try{localStorage.setItem(ivStoreKey(),JSON.stringify(list));iv.saved=list;iv.savedId=id;iv.msg=text}
+ catch{iv.msg=tr21('Браузер не разрешил запись. Изменения не сохранены.','Browser storage failed. Changes were not saved.')}
+}
+
+function ivStacked({ts,sim}){
+ const l=tr21,lines=sim.holdings.map((a,i)=>[a.n,ivColor(i)]);if(sim.at(y,'cash')>0)lines.push([l('Деньги','Cash'),'#8498ce']);
+ const w=1000,h=240,x=i=>ts.length===1?500:i*w/(ts.length-1);
+ const bands=ts.map(t=>{const values=sim.at(t,'weights');if(!values?.every(good))return null;let top=h;return values.map(v=>{const prev=top;top-=h*v/100;return [prev,top]})});
+ let svg='';
+ for(let i=0;i<ts.length;){
+  if(!bands[i]){i++;continue}
+  let j=i;while(j+1<ts.length&&bands[j+1])j++;
+  const ids=Array.from({length:j-i+1},(_,a)=>i+a);
+  lines.forEach(([,color],k)=>{
+   const coords=i===j?[[x(i)-3,bands[i][k][0]],[x(i)+3,bands[i][k][0]],[x(i)+3,bands[i][k][1]],[x(i)-3,bands[i][k][1]]]:
+   [...ids.map(a=>[x(a),bands[a][k][0]]),...ids.slice().reverse().map(a=>[x(a),bands[a][k][1]])];
+   svg+='<polygon points="'+coords.join(' ')+'" fill="'+color+'" opacity=".85"/>'
+  });i=j+1
+ }
+ const targets=ts.map((t,i)=>{
+  const details=[time(t),...lines.map(([n],k)=>n+' · '+ivFmt(sim.at(t,'weights')?.[k],'weight'))];
+  return cmd('ivPositions',t,'','','style="left:'+Math.max(0,(i-.5)*100/Math.max(1,ts.length-1))+'%;right:'+Math.max(0,100-(i+.5)*100/Math.max(1,ts.length-1))+'%" aria-label="'+E(time(t))+'" data-fa="'+E(JSON.stringify(details.slice(0,9)))+'"')
+ }).join('');
+ return faPanel(l('Структура по времени','Allocation over time'),'<div class="legend row">'+lines.map(([n,c])=>'<span>'+dot(c)+E(n)+'</span>').join('')+'</div><div class="ivStack"><svg viewBox="0 0 1000 240" preserveAspectRatio="none">'+svg+'</svg>'+targets+'</div><div class="between"><small>'+time(ts[0])+'</small><small>'+time(y)+'</small></div>','<small>100%</small>')
+}
+function ivHoldings(sim,t){
+ const l=tr21;
+ return table([l('Акция','Stock'),l('Вложено','Invested'),l('Акций','Shares'),l('Дивиденды','Dividends'),l('Стоимость акций','Stock value'),l('От продажи','Sale proceeds'),l('Результат','Gain'),l('Вклад, п.п.','Contribution, pp')],sim.holdings.map((a,i)=>{
+  const q=a.values.get(stampOf(t)),gain=sub(q?.amount,a.initial),pp=ratio(gain,iv.portfolio.amount,100);
+  return tr([dot(ivColor(i))+E(a.n),money(a.initial),good(q?.shares)?fmt(q.shares,3):'—',iv.portfolio.policy==='off'?'—':money(q?.income),money(q?.pos),money(q?.proceeds),cvDelta(gain),good(pp)?sign(pp)+fmt(pp,2):'—'])
+ }).join(''))
+}
+function ivPositions(t){
+ const {sim}=ivSimulation(ivData());
+ if(sim)modal(tr21('Позиции','Positions')+' · '+time(t),ivHoldings(sim,t))
+}
+function ivAllocation(sim,t){
+ const l=tr21,w=sim.at(t,'weights');
+ if(!w?.every(good))return cvNoData();
+ const rows=sim.holdings.map((a,i)=>[a.n,w[i],ivColor(i),money(a.values.get(stampOf(t))?.pos)]).filter(row=>row[1]>0);
+ const active=rows.length;
+ if(w.at(-1)>0)rows.push([l('Деньги','Cash'),w.at(-1),'#8498ce',money(sim.at(t,'cash'))]);
+ return ivRing(rows,active,l('компаний','holdings'))
+}
+function ivExitLog({sim,b,refs}){
+ const l=tr21;
+ const baskets=[{name:l('Портфель','Portfolio')+(b.name?' · '+b.name:''),exits:sim.exits},...refs];
+ const events=baskets.flatMap(r=>r.exits.map(e=>({...e,basket:r.name}))).sort((a,b)=>b.date-a.date);
+ const title=l('Журнал выбывших компаний','Company exit log');
+ const note=l('Условная продажа по последней известной цене, если компания исчезла из выгрузки со списком Corporations. Деньги остаются в том же портфеле или индексе. Повторной покупки нет.','When a company disappears from an export with a Corporations list, we simulate a sale at its last known price. Proceeds stay in that portfolio or index as cash. There is no automatic repurchase.');
+ const body=events.length?table([l('Дата выгрузки','Exit export'),l('Компания','Company'),l('Портфель или индекс','Portfolio or index'),l('Дата котировки CSV','Quote export'),l('Цена акции','Share price'),l('Акций','Shares'),l('От продажи','Sale proceeds')],
+  events.map(e=>tr([csvDate(e.date),E(e.n),E(e.basket),csvDate(e.quoteDate),money(e.price,'p'),fmt(e.shares,4),money(e.proceeds,'',true)])).join('')):faNote(l('С даты покупки выбытий не было.','No exits since purchase.'));
+ return faPanel(title,body+faNote(note),'<small>'+l('Условных продаж','Simulated sales')+' · '+events.length+'</small>')
+}
+function ivBookView(d){
+ const ctx=ivSimulation(d),editor=ivEditor(iv.portfolio),l=tr21,names=ivLabels();
+ if(ctx.error)return editor+faPanel(l('Проверь состав','Check allocation'),faNote(ctx.error));
+ const {sim,b,ts,refs}=ctx,fs=b.policy==='off'?['book','total','gain','cash','dd']:['book','total','gain','income','cash','dd'],f=ivMetric(fs);
+ const paths=[{name:b.name||l('Портфель','Portfolio'),at:sim.at,i:0},...refs].map(r=>{
+  const risk=ivPath(ts.map(t=>r.at(t)));
+  return {...r,get:(t,k)=>k==='dd'?risk.dd[t-ts[0]]:r.at(t,k)}
+ });
+ const at=(k,t)=>paths[0].get(t,k),ss=paths.map(r=>ivSeries(r.name,t=>r.get(t,f),r.i));
+ const side=panel(head(l('Результат с покупки','Since purchase'),periodName(b.date,nativeStep))+
+ '<div class="quick legend"><span>'+l('Набор','Basket')+'</span><span>'+l('Доход','Return')+'</span><span>'+l('Выплаты','Dividends')+'</span></div>'+
+ paths.map((r,i)=>cmd('ivMetric','book','<span><small>'+dot(pal[i])+E(r.name)+'</small><b>'+money(r.get(y,'book'))+'</b></span>'+dtag(r.get(y,'total'))+'<small>'+(b.policy==='off'?'—':money(r.get(y,'income')))+'</small>','quick')).join('')+
+ ivRows([[l('Вложено','Invested'),money(b.amount)],[l('Результат','Gain'),cvDelta(at('gain',y))]])+cmd('sub','ivRisk',l('Риски портфеля →','Portfolio risk →'),'more'),'side trendPeers');
+ const note=l('Начальные веса индексов определяются по капитализации на дату покупки. При выбытии компании её акции условно продаются по последней известной цене. См. журнал ниже.','Initial weights use market cap at purchase. Exits are simulated sales at the last known price. See the exit log below.');
+ const missing=paths.some(r=>ts.some(t=>!good(r.get(t,'book'))));
+ return editor+ivCards(fs,at,f,ts)+ivLayout(ivHero(fs,ss,note,ts),side)+
+ (missing?faNote(l('Пропуски означают нехватку цен, выплат или состава ТОП. Для проверки только по ценам выбери «Только цена».','Gaps indicate missing quotes, payouts or benchmark constituents. Use Price only to exclude dividends.')):'')+
+ ivExitLog(ctx)+faPair(ivStacked(ctx),faPanel(l('Текущее распределение','Current allocation'),ivAllocation(sim,y)))+
+ faPanel(l('Вклад в результат с покупки','Contributions since purchase'),ivHoldings(sim,y))+
+ ivHelp(note+' '+l('Покупка по цене закрытия, дробные акции, без комиссий и налогов. Выплаты после даты покупки остаются деньгами или идут на покупку той же акции по цене на дату исходного отчёта. Веса меняются без ребалансировки. Шапка ограничивает видимую историю. Для расчёта стоимости на дату нужны котировки всех позиций.','Fractional shares at closing prices, no fees or taxes. Subsequent dividends stay in cash or buy the same stock at the underlying report price. No rebalancing. The header limits chart dates. Every holding needs a quote for a valuation.'))
+}
+function ivMatrix(d,list){
+ const l=tr21,names=[...new Set(list)],r=names.map(n=>ivPath(d.ts.map(t=>d.lookup(n,t)?.p)).returns);
+ const map=table([l('Акция','Stock'),...names.map(E)],names.map((n,i)=>tr([E(n),...names.map((other,j)=>{
+  const p=ivCorr(r[i],r[j]);
+  const details=[n+' · '+other,l('Корреляция','Correlation')+' · '+(good(p.r)?fmt(p.r,3):'—'),l('Пар наблюдений','Pairs')+' · '+p.n];
+  return '<span class="ivCorr" tabindex="0" data-fa="'+E(JSON.stringify(details))+'" style="background:color-mix(in srgb,'+(p.r<0?'var(--down)':'var(--accent)')+' '+(good(p.r)?Math.abs(p.r)*44:0)+'%,var(--panel))">'+(good(p.r)?fmt(p.r,2):'—')+'</span>'
+ })])).join(''));
+ return faPanel(d.portfolio?l('Корреляция позиций','Holding correlations'):l('Корреляция доходностей','Return correlation'),map+faNote(l('Корреляция Пирсона по совпадающим изменениям цен. Нужны минимум три пары и ненулевая изменчивость обеих серий.','Pearson correlation uses matching price changes. At least three pairs and variation in both series are required.')),d.portfolio?'':seg('ivMatrix',[['top',l('ТОП-10','Top 10')],['chosen',l('Выбранные','Selected')]],iv.matrix))
+}
+function ivRiskView(d){
+ const l=tr21,names=ivLabels(),list=ivPeerList(d),fs=['dd','worst','vol','step','price','p'],f=ivMetric(fs),ctx=ivSimulation(d);
+ const risks=list.map(n=>({n,r:ivPath(d.ts.map(t=>d.lookup(n,t)?.p))})),r=risks[0].r;
+ const ss=list.map((n,i)=>ivSeries(n,t=>d.lookup(n,t)?.[f],i));
+ const recovery=r=>!(r.worst<0)?'—':r.recovery<0?l('Не зафиксировано','Not observed'):time(d.ts[r.recovery])+' · '+durationLabel(r.recovery-r.low);
+ const side=panel(head(l('Самая глубокая просадка','Deepest drawdown'),E(main))+
+ '<strong class="big" style="color:var(--down)">'+ivFmt(r.worst,'dd')+'</strong>'+
+ ivRows([[l('Пик','Peak'),r.worst<0?time(d.ts[r.from]):'—'],[l('Минимум','Trough'),r.worst<0?time(d.ts[r.low]):'—'],[l('Восстановление от дна','Recovery from trough'),recovery(r)],[names.vol,ivFmt(r.vol,'vol')],[l('Наблюдений','Observations'),r.samples+' / '+(d.ts.length-1)],[names.price,ivFmt(d.lookup(main,y)?.price,'price')]])+cmd('sub','ivBook',l('Портфель →','Portfolio →'),'more'),'side');
+ const note=l('Показатели считаются с начала интервала до каждой даты. Просадка — от максимума цены. Волатильность — выборочное стандартное отклонение доходности за период, без пересчёта на год.','Metrics use the range start through each date. Drawdown uses the running high. Volatility is the sample standard deviation of period returns, not annualized.');
+ let portfolio='';
+ if(ctx.sim){
+  const {sim,ts,b}=ctx,w=sim.at(y,'weights'),hhi=sim.at(y,'hhi'),risk=ivPath(ts.map(t=>sim.at(t)));
+  const holders=b.items.map(i=>i.n);
+  portfolio=faPair(faPanel(l('Концентрация портфеля','Portfolio concentration')+' · '+E(b.name||periodName(b.date,nativeStep)),ivRows([[l('Крупнейшая доля','Largest weight'),good(hhi)?ivFmt(Math.max(...w),'weight'):'—'],['HHI',good(hhi)?fmt(hhi,0)+' / 10 000':'—'],[names.worst,ivFmt(risk.worst,'dd')],[names.vol,ivFmt(risk.vol,'vol')]])+faNote(l('HHI — сумма квадратов долей в процентах. Деньги считаются отдельно. Выше индекс — сильнее концентрация.','HHI sums squared percentage weights with cash separate. Higher values mean greater concentration.')),cmd('sub','ivBook',l('Изменить ↗','Edit ↗'),'more')),ivWidget(l('Просадка портфеля','Portfolio drawdown'),[ivSeries(l('Портфель','Portfolio'),t=>risk.dd[t-ts[0]])],'dd',ts))+
+  faPanel(l('Вклад позиций с даты покупки','Holding contributions since purchase'),ivHoldings(sim,y))+(holders.length>1?ivMatrix({...d,ts,portfolio:true},holders):'')
+ }else portfolio=faPanel(l('Портфель','Portfolio'),faNote(ctx.error),cmd('sub','ivBook',l('Настроить →','Configure →'),'more'));
+ return ivPeers(d)+ivCards(fs,(k,t)=>d.lookup(main,t)?.[k],f)+ivLayout(ivHero(fs,ss,note),side)+faPair(ivScatter(d.rows,'vol','price',l('Риск и доходность','Risk and return'),'ivRisk'),ivMatrix(d,iv.matrix==='top'?d.rows.slice(0,10).map(r=>r.n):list))+
+ faPanel(l('История просадок','Drawdown history'),table([names.n,names.worst,l('Пик','Peak'),l('Дно','Trough'),l('Восстановление','Recovery'),names.vol],risks.map(({n,r})=>tr([E(n),ivFmt(r.worst,'dd'),r.worst<0?time(d.ts[r.from]):'—',r.worst<0?time(d.ts[r.low]):'—',recovery(r),ivFmt(r.vol,'vol')])).join('')))+portfolio+
+ ivHelp(note+' '+l('Восстановление — первый отчёт после минимума с ценой не ниже прежнего пика. При пропусках используются только видимые точки, без интерполяции.','Recovery is the first reported price at or above the prior peak after the trough. Gaps are not interpolated.'))
+}
+function ivView(){
+ if(!iv)ivReset();
+ const d=ivData(),l=tr21;
+ const body=({ivMarket:ivOverview,ivScreen,ivReturn:ivReturns,ivDiv:ivDividends,ivValue:ivValuation,ivBook:ivBookView,ivRisk:ivRiskView})[tab()](d);
+ const note=!(d.lookup(main,y)?.p>0)&&!['ivMarket','ivScreen','ivBook','ivDiv'].includes(tab())?faNote(E(main)+' · '+l('Цена акции недоступна на выбранную дату. Выбери другую компанию.','No quote on this date. Select another company.')):'';
+ return note+body
+}
+
+function ivChooseMetric(f){
+ iv.metrics[tab()]=f;guide=null;if(mode===3)style=lastChartStyle;mode=0
+}
+function ivAction(a,v,b){
+ const d=ivData(),l=tr21,p=iv.portfolio;
+ iv.msg='';
+ switch(a){
+  case 'ivPoint':return ivPoint(+v);
+  case 'ivMini':{
+   const chart=JSON.parse(b.closest('[data-trend]').dataset.trend),i=chart.ts.indexOf(+v);
+   return modal(time(+v),table([l('Ряд','Series'),l('Значение','Value')],chart.ss.map(s=>tr([dot(s.color)+E(s.label),show(s.arr[i],chart.key,true)])).join('')))
+  }
+  case 'ivPositions':return ivPositions(+v);
+  case 'ivMetric':ivChooseMetric(v);break;
+  case 'ivScope':iv.divScope=v;break;
+  case 'ivMatrix':iv.matrix=v;break;
+  case 'ivModel':iv.model=v;break;
+  case 'ivTree':iv.tree=v;break;
+  case 'ivFirm':{const [n,where]=JSON.parse(v);setMain(n);switchTab(where);if(where==='ivDiv')ivChooseMetric('pay');return render(true)}
+  case 'ivMain':iv.peers=ivPeerList(d).filter(n=>n!==v);setMain(v);break;
+  case 'ivCompare':ivPeerList(d);iv.peers=iv.peers.includes(v)?iv.peers.filter(n=>n!==v):[...ivPeerList(d).slice(1),v].slice(0,4);break;
+  case 'ivStars':iv.peers=[...cvStars.values()].filter(n=>n!==main&&d.lookup(n,y)?.p>0).slice(0,4);break;
+  case 'ivRemove':iv.peers=iv.peers.filter(n=>n!==v);break;
+  case 'ivSort':iv.asc=iv.sort===v?!iv.asc:v==='n';iv.sort=v;break;
+  case 'ivClear':iv.filters={};iv.query='';break;
+  case 'ivNew':ivNew(d);break;
+  case 'ivApply':break;
+  case 'ivEqual':ivEqual(p.items);break;
+  case 'ivDrop':p.items.splice(+v,1);ivEqual(p.items);break;
+  case 'ivSave':ivSave();break;
+  case 'ivDelete':return modal(l('Удалить портфель?','Delete portfolio?'),'<p>'+E(iv.saved[+iv.savedId].name)+'</p><div class="row">'+cmd('ivDeleteOk','',l('Удалить','Delete'),'action')+cmd('close','',l('Отмена','Cancel'),'action')+'</div>');
+  case 'ivDeleteOk':$('dlg').close();ivPersist(iv.saved.filter((_,i)=>String(i)!==iv.savedId),'',l('Сохранённый портфель удалён.','Saved portfolio removed.'));break;
+  default:return
+ }
+ render()
+}
+function ivChange(id,v){
+ const p=iv.portfolio;
+ iv.msg='';
+ switch(id){
+  case 'ivMetric':ivChooseMetric(v);break;
+  case 'ivAdd':if(v)iv.peers=[...ivPeerList(ivData()).slice(1),v].slice(0,4);break;
+  case 'ivDate':p.date=+v;guide=null;break;
+  case 'ivPolicy':p.policy=v;break;
+  case 'ivBuy':if(v&&!p.items.some(i=>i.n===v)){p.items.push({n:v,w:0});ivEqual(p.items)}break;
+  case 'ivLoad':if(v==='')ivNew(ivData());else{iv.savedId=v;iv.portfolio=JSON.parse(JSON.stringify(iv.saved[+v]))}guide=null;break;
+  default:return
+ }
+ render()
+}
+function ivInput(el){
+ const f=el.dataset.ivFilter;
+ if(f||el.id==='ivSearch'){
+  if(f){iv.filters[f]??=['',''];iv.filters[f][+el.dataset.end]=el.value}else iv.query=el.value;
+  $('ivResults').innerHTML=periodHTML(ivResults(ivData()));return
+ }
+ const b=iv.portfolio;if(!b)return;
+ if(el.id==='ivName'){b.name=el.value;iv.msg='';$('ivMsg').textContent='';return}
+ if(el.id==='ivAmount')b.amount=+el.value;
+ else if(el.dataset.ivW!==undefined)b.items[+el.dataset.ivW].w=+el.value;
+ else return;
+ $('ivSum').textContent=fmt(sum(b.items.map(i=>i.w))||0,3)+' %';
+ $('ivMsg').textContent=ivValidate(b)||tr21('Нажми «Рассчитать», чтобы обновить результат.','Select Calculate to update results.');
+ el.closest('.stack').classList.add('ivPending')
+}
+
+resetUI();
+document.body.dataset.theme=theme;
+$('root').innerHTML='<div class="cmBoot" role="status"><div class="brand"><i>'+icon('logo')+'</i>CapMetrics</div><small>'+tr21('Загружаем отчёты…','Loading reports…')+'</small></div>';
+restoreDirectory();
 scheduleReleaseCheck();
 
 
