@@ -1,87 +1,71 @@
-# CapMetrics
+# CapMetrics 2.0 for Capitalism Lab
 
-**A local dashboard for Capitalism Lab.** Track your company, compare rivals and see how fast the rest of the market is growing. Open one HTML file in your browser and choose your game's CSV export folder.
+CapMetrics is a local dashboard for Capitalism Lab. Follow the money from sales to cash, see which rivals are gaining ground and find the routes that lose money. Open one HTML file to explore your Insight exports.
 
-## [↓ Download CapMetrics 1.26 · HTML](https://github.com/VelTraher/CapMetrics/releases/download/v1.26/CapMetrics-v1.26.html)
+**[Download CapMetrics 2.0 for Chrome or Edge](https://github.com/VelTraher/CapMetrics/releases/download/v2.0/CapMetrics-v2.0.html)** · [Release notes](https://github.com/VelTraher/CapMetrics/releases/tag/v2.0) · [Gallery](images/2.0/Gallery.md) · [По-русски](#по-русски)
 
-[Latest release](https://github.com/VelTraher/CapMetrics/releases/latest) · [Changelog](CHANGELOG.md) · [Screenshots](#screenshots) · [Capitalism Lab forum](https://capitalism2.com/forum/viewtopic.php?t=10869) · [Инструкция на русском](#по-русски) · [Report an issue](https://github.com/VelTraher/CapMetrics/issues) · [Support the project](https://www.donationalerts.com/r/vitaliivanilla)
-
-[![Hexaturn Rotor market cap and financial metrics from 1980 to 1983](images/overview.png)](images/overview.png)
-
-> **Game compatibility** — Capitalism Lab 13.0.10 is the latest game version supported by CapMetrics 1.26. It cannot calculate metrics from reports exported by 13.0.13 or later. Future CapMetrics releases will support only Capitalism Lab 13.0.13.
+[![Market map of 65 companies. Tile size shows market capitalization and color shows the monthly change.](images/2.0/features/01-market-map.png)](images/2.0/features/01-market-map.png)
 
 ## Quick start
 
-1. Download **CapMetrics-v1.26.html** above and open it in a recent desktop version of Chrome or Edge. The first launch defaults to English.
-2. Enable report exports in Capitalism Lab. Monthly exports give you monthly, quarterly and annual views. If you already have quarterly or annual reports, you can start with those.
-3. Click **Open folder** and select the subfolder for **one game** inside `Documents\My Games\Capitalism Lab\EXPORT`. Allow read access when prompted.
-4. Choose your company, date and time range. After the game exports more reports, click **Refresh**.
+1. In [Capitalism Lab 13.0.13 or later](https://capitalism2.com/forum/viewtopic.php?t=10838), open **Insight**, select **all companies**, enable **monthly exports** and click **Export Now**.
+2. Open **CapMetrics-v2.0.html** in desktop Chrome or Edge. Click **Select EXPORT** and choose the entire `Documents\My Games\Capitalism Lab\EXPORT` folder. For the beta, use the corresponding game folder.
+3. Pick a game. Game artwork is optional. Choose **Standard** for a first look or **Extended** to keep a longer history.
+4. Check the company and export date, then click **Start analysis**. Select the CapMetrics logo to return to the game library.
 
-The folder should include **Corporations** CSV files. For detailed metrics, include **Balance Sheet**, **Income Statement** and **Cash Flow Statement** files. Keep the original file names. An export dated January 1 closes the previous December.
+One export can show a starting balance. Trends and comparisons need more periods. For older CSV reports from Capitalism Lab 13.0.10, [CapMetrics 1.26](https://github.com/VelTraher/CapMetrics/releases/tag/v1.26) is still available.
 
 ## Explore your game
 
-| Tab | What you can do |
+Use the grid in the top bar to open any of the 13 modules. Use the pencil to pin or rearrange them.
+
+| Module | What you can do |
 | --- | --- |
-| Overview | Check margins, asset growth and cash flow. Open Calendar to spot seasonal changes. |
-| Analysis | Trace changes in profit, expenses, assets and cash flow. Compare ratios and open a period to inspect its signals. |
-| Compare | Compare up to five companies, track competitors on a watchlist and see who is closing the gap in market cap, profit or assets. |
-| Market | Follow operating, net, banking and insurance profit across companies. |
-| Indices | Compare the top 5, top 10, the whole market and companies outside the top 10. |
-| Rankings | Trace position changes and find the biggest gainers and losers. |
-| Investments | Explore the market map, screen stocks, compare returns and dividends, check valuations and test a virtual portfolio against three benchmarks. |
-| Forecasts | Explore three scenarios and compare saved projections with actual results. |
-| Audit | Locate missing reports and duplicates, reconcile totals and inspect the CSV rows behind a metric. |
+| Company | Trace revenue through expenses to net income, reconcile cash flows and break down changes in return on equity. |
+| Compare | Put rivals side by side, find products they both sell or compare your company with the rest of the market. |
+| Market | Explore the heat map, follow changes in rank and compare the top 5 and top 10 with everyone else. |
+| Investments | Build a virtual portfolio, reinvest dividends and compare returns with market benchmarks. |
+| Forecasts | Adjust assumptions, save scenarios and check them against later results. |
+| Firms | Rank cities and industries by performance, then open an individual firm’s report. |
+| Products | Spot shortages, compare prices and trace a product’s production chain. |
+| Logistics | Find loss-making routes and check freight costs and unused capacity. |
+| Technology | Track competing research projects and compare advertising channels. |
+| Finance | Compare banks and insurers, deposits, profits and upcoming debt payments. |
+| People | Examine executives’ careers, shareholdings and investment portfolios. |
+| Nation | Compare cities by GDP, jobs, rent and housing demand. |
+| Politics | Follow elections, party funds, cities won and mayoral approval. |
+
+## Keep your history
+
+**Standard** reads the reports currently in the game folder. **Extended** saves closed months, stock prices and report snapshots in a separate folder. Choose a writable folder outside `EXPORT`. Long games can take more time and memory to process.
+
+Keep monthly exports enabled. With **Auto-sync** on, leave CapMetrics open while playing. With it off, select **Check now** every **24 in-game months** to reduce the risk of gaps. A new history folder can only save periods still in your exports.
+
+From **My games**, reopen a cached report, connect older archives or check which periods are available. Open **Audit** to investigate missing reports and inconsistent totals. If you loaded an earlier save, check the rollback date before merging histories.
 
 ## Screenshots
 
-These screenshots show the earlier 1.22 interface. All 11 use reports from the same Capitalism Lab game, covering January 1980 through December 1983. Follow Hexaturn Rotor as it climbs the rankings alongside Blue Spade and Shining Star. Click any image for the full 1920 × 1080 view.
-
-| Company vs. market | Company rankings |
+| Company summary · dark | Business overlap · light |
 | --- | --- |
-| [![Monthly market cap growth of Hexaturn Rotor compared with the rest of the market](images/compare.png)](images/compare.png) | [![Monthly positions of the five leading companies and the top 10 by market cap](images/rankings.png)](images/rankings.png) |
+| [![Company summary with a market cap chart, financial indicators and both sidebars](images/2.0/screens/01-company-summary.png)](images/2.0/screens/01-company-summary.png) | [![Products shared by two companies, with separate business mixes](images/2.0/screens/08-business-overlap.png)](images/2.0/screens/08-business-overlap.png) |
+| **Retail demand · light** | **Freight and routes · dark** |
+| [![Retail supply compared with demand for hamburgers across cities](images/2.0/features/10-consumer-demand.png)](images/2.0/features/10-consumer-demand.png) | [![Freight profits and losses by route, alongside capacity and cargo statistics](images/2.0/features/03-freight.png)](images/2.0/features/03-freight.png) |
 
-| Profit calendar | Financial results |
-| --- | --- |
-| [![Profit after tax by month across four years](images/calendar.png)](images/calendar.png) | [![Operating profit, other profit, taxes and margins for Hexaturn Rotor](images/profit.png)](images/profit.png) |
+[View all 30 screenshots and 20 collages in QHD](images/2.0/Gallery.md)
 
-| Asset breakdown | Market overview |
-| --- | --- |
-| [![Asset mix, changes by item and liquidity](images/assets.png)](images/assets.png) | [![Operating, net, banking and insurance profit and total asset growth across companies](images/market.png)](images/market.png) |
+## Local data and updates
 
-| Quarterly indices | Rank history |
-| --- | --- |
-| [![Market cap growth for the full market, top 5, top 10 and companies outside the top 10](images/indices.png)](images/indices.png) | [![Monthly ranking changes for Hexaturn Rotor and its competitors](images/history.png)](images/history.png) |
-
-| Six-month forecast | Data audit |
-| --- | --- |
-| [![Three net profit scenarios for Hexaturn Rotor through June 1984](images/forecasts.png)](images/forecasts.png) | [![Report coverage and statement checks across 48 months](images/audit.png)](images/audit.png) |
-
-## Offline use and updates
-
-Reopen the same HTML in the same browser to restore your last game from the local cache. **Refresh** reads new and changed files and removes deleted reports from the dashboard. **Disconnect folder** clears the cache and leaves the original CSVs untouched.
-
-Your CSVs stay on your device. CapMetrics works offline. By default, it checks GitHub for the latest release on first use and once a day while open. The update button turns green when a newer release is available. Select it to download the new HTML from GitHub or disable automatic checks. Saved portfolios, forecasts and preferences are stored locally in the browser and may not transfer to a new file.
+Your reports stay on your computer. Analysis works offline. The optional update check contacts GitHub for release information. Keep your exports and Extended history folder when changing browsers or computers. The browser cache is local to your profile.
 
 ## По-русски
 
-> **Совместимость** — Последняя поддерживаемая версия Capitalism Lab для CapMetrics 1.26 — 13.0.10. По отчётам из версий 13.0.13 и выше показатели не рассчитываются. Следующие версии CapMetrics будут поддерживать только Capitalism Lab 13.0.13.
+1. В [Capitalism Lab 13.0.13 или новее](https://capitalism2.com/forum/viewtopic.php?t=10838) открой **Insight**, выбери все компании, включи ежемесячный экспорт и нажми **Export Now**.
+2. [Скачай CapMetrics 2.0](https://github.com/VelTraher/CapMetrics/releases/download/v2.0/CapMetrics-v2.0.html), открой HTML в Chrome или Edge и выбери **EN → Русский** в верхней панели.
+3. Нажми **«Выбрать EXPORT»** и укажи папку `Документы\My Games\Capitalism Lab\EXPORT` целиком. Выбери партию. Графику можно пропустить.
+4. Для просмотра выбери **«Стандартный»**, для накопления истории — **«Расширенный»** и отдельную папку вне `EXPORT`. Нажми **«Начать анализ»**. Без автосинхронизации нажимай **«Проверить сейчас»** каждые 24 игровых месяца.
 
-**CapMetrics** помогает анализировать игровые отчёты Capitalism Lab, сравнивать компании с рынком и проверять, как меняются прибыль, активы и позиции в рейтинге.
+---
 
-1. [Скачай CapMetrics-v1.26.html](https://github.com/VelTraher/CapMetrics/releases/download/v1.26/CapMetrics-v1.26.html) и открой файл в Chrome или Edge на компьютере.
-2. Включи экспорт отчётов в Capitalism Lab. Ежемесячный экспорт даёт доступ ко всем трём режимам.
-3. Нажми **«Выбрать папку»** и укажи папку одной партии внутри `Documents\My Games\Capitalism Lab\EXPORT`.
-4. Выбери компанию и период. После следующей выгрузки нажми **«Обновить»**. Если отчёта не хватает, открой **«Аудит» → «Полнота»**.
-
-В **«Анализе»** нажми на столбец сигналов, чтобы увидеть изменения за период. В **«Сравнении»** добавь конкурентов в избранное и открой «Гонку компаний», чтобы проследить разрыв по капитализации, прибыли или активам.
-
-В **«Инвестициях»** выбери компанию на карте рынка, чтобы посмотреть её доходность. В разделе **«Портфель»** задай дату покупки, капитал и доли акций. Сравни результат с ТОП-5, ТОП-10 и всем рынком. Условные продажи можно проверить в журнале выбывших компаний.
-
-Последняя партия сохраняется в кэше браузера. Нажми «Обновить», чтобы учесть изменения в папке. В разделе «Аудит → Спорные даты» можно исключить или вернуть отчёты после отката игры. «Отключить папку» очищает кэш и сохраняет исходные CSV.
-
-При первом открытии и затем раз в сутки, пока страница открыта, CapMetrics проверяет версию на GitHub. Если есть обновление, кнопка в шапке станет зелёной. Нажми её, чтобы перейти к скачиванию или отключить автопроверку. CSV остаются на устройстве. С отчётами можно работать без интернета.
-
-[Скриншоты из партии 1980–1983 годов](#screenshots) · [Тема CapMetrics на форуме Capitalism Lab](https://capitalism2.com/forum/viewtopic.php?t=10869) · [Журнал изменений (EN)](CHANGELOG.md) · [Все выпуски](https://github.com/VelTraher/CapMetrics/releases)
+[Changelog](CHANGELOG.md) · [Capitalism Lab forum](https://capitalism2.com/forum/viewtopic.php?t=10869) · [Report an issue](https://github.com/VelTraher/CapMetrics/issues) · [Support the project](https://www.donationalerts.com/r/vitaliivanilla)
 
 CapMetrics is an independent fan project for Capitalism Lab.

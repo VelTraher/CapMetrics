@@ -1,25 +1,28 @@
-> **Game compatibility** — Capitalism Lab 13.0.10 is the latest game version supported by CapMetrics 1.26. It cannot calculate metrics from reports exported by 13.0.13 or later. Future CapMetrics releases will support only Capitalism Lab 13.0.13.
+**[Download CapMetrics 2.0 · HTML](https://github.com/VelTraher/CapMetrics/releases/download/v2.0/CapMetrics-v2.0.html)** · [Full QHD gallery](https://github.com/VelTraher/CapMetrics/blob/v2.0/images/2.0/Gallery.md) · [Changelog](https://github.com/VelTraher/CapMetrics/blob/v2.0/CHANGELOG.md)
 
-**[Download CapMetrics 1.26](https://github.com/VelTraher/CapMetrics/releases/download/v1.26/CapMetrics-v1.26.html)** and open it in Chrome or Edge. Select **Open folder** and choose the CSV export folder for one game.
+CapMetrics 2.0 brings your Capitalism Lab exports together in one local dashboard. Explore 13 modules in English or Russian, with light and dark themes. No installation or account is required.
 
-### Test an investment strategy
+[![Market capitalization and monthly performance of 65 companies](https://raw.githubusercontent.com/VelTraher/CapMetrics/v2.0/images/2.0/features/01-market-map.png)](https://github.com/VelTraher/CapMetrics/blob/v2.0/images/2.0/features/01-market-map.png)
 
-Open **Investments** to explore the market map, screen stocks and compare returns, dividends and valuations. In **Portfolio**, choose a purchase date and starting capital, then compare your holdings with the top 5, top 10 and the whole market. You can reinvest dividends, collect them as cash or track price changes alone.
+### Open your first report
 
-If a company disappears from a later Corporations report, the simulation sells its shares at the last known price and keeps the proceeds in cash. See **Company exit log** for the quote date and sale amount.
+1. In [Capitalism Lab 13.0.13 or later](https://capitalism2.com/forum/viewtopic.php?t=10838), open **Insight**, select **all companies**, enable **monthly exports** and click **Export Now**.
+2. Open the downloaded HTML in desktop Chrome or Edge. Click **Select EXPORT** and choose the entire `EXPORT` folder for your game version.
+3. Pick a game, choose **Standard** or **Extended**, then click **Start analysis**. You can skip the artwork step.
 
-### Compare growth over different periods
+### What changed since 1.26
 
-Choose the start and end of your history in the header, then set the base date for comparison. Use **Compare** to see how total growth and compound annual growth rate (CAGR) change with the starting date. A warning symbol flags a low starting value that can make a percentage increase look unusually large.
+- **Company, Compare and Market** connect financial statements to competitors. Investigate cash flow, compare product ranges and see whether the largest companies are outgrowing the rest of the market.
+- **Firms, Products, Logistics and Technology** let you trace a shortage back through production and freight, inspect individual firms and track research projects.
+- **Investments, Forecasts and Finance** let you test a portfolio with dividends, check forecasts against later reports and compare banks and insurers.
+- **People, Nation and Politics** link executives and shareholders to companies, cities, budgets and elections.
 
-### Pick up where you left off
+[![A four-stock portfolio compared with the market, including changes in allocation](https://raw.githubusercontent.com/VelTraher/CapMetrics/v2.0/images/2.0/features/08-portfolio.png)](https://github.com/VelTraher/CapMetrics/blob/v2.0/images/2.0/features/08-portfolio.png)
 
-Reopen the same HTML file in the same browser to restore your last game from the local cache. After exporting more reports, select **Refresh**. CapMetrics reads new and changed CSVs and removes deleted reports from the dashboard. **Disconnect folder** clears the cache without deleting your CSVs.
+### Keep a longer history
 
-### Check the timeline after loading an earlier save
+**Standard** uses the reports in your game folder. **Extended** saves closed months, prices and report snapshots in a separate writable folder outside `EXPORT`. Keep CapMetrics open with **Auto-sync** enabled, or select **Check now** every 24 in-game months. Long histories can take more time and memory to process.
 
-Reports from a previous playthrough can remain in the export folder after you go back to an earlier save. If CapMetrics flags dates, review them before including them in your results. You can keep all reports, exclude flagged dates or cancel the import.
+Select the CapMetrics logo to reopen **My games**, connect an older archive or check gaps in **Audit**. When continuing from an earlier save, review the rollback date before merging. Your game data stays on your computer.
 
-To change your decision, open **Audit → Flagged dates**, select the dates to include and click **Apply**. You can restore cached dates without selecting the folder again.
-
-[View the changelog](https://github.com/VelTraher/CapMetrics/blob/main/CHANGELOG.md)
+[Getting started](https://github.com/VelTraher/CapMetrics/blob/v2.0/README.md#quick-start) · [Report an issue](https://github.com/VelTraher/CapMetrics/issues) · [Previous release for Capitalism Lab 13.0.10](https://github.com/VelTraher/CapMetrics/releases/tag/v1.26)

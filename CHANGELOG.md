@@ -2,6 +2,17 @@
 
 Changes to the dashboard, report imports and calculations since version 1.10.
 
+## 2.0 · Insight exports and a game library
+
+- Open the entire `EXPORT` folder from [Capitalism Lab 13.0.13 or later](https://capitalism2.com/forum/viewtopic.php?t=10838). The setup guide lets you choose a game, connect optional artwork and check report coverage.
+- Use Standard mode to read the current export or Extended mode to retain closed months, stock prices, balance sheets and cash flow snapshots. Connect older archives and check rollback dates before merging.
+- Reopen cached reports from the game library. Check for new exports automatically or refresh manually. Removing a game from the library leaves its original export on disk.
+- Explore company statements, cash flows, ratios, competitors, market rankings and indices. Compare forecast scenarios with actual results and test a portfolio with dividends.
+- Inspect individual firms, check supply and demand, follow production chains and find loss-making freight routes. Compare research and advertising activity.
+- Review banks, insurers, people, cities, budgets and elections. Use Audit to investigate gaps and reconcile figures.
+- Switch between English and Russian, choose a light or dark theme and arrange the modules in the top bar.
+- Large reports now load in bounded chunks. A stalled file read reports the file name and leaves the last confirmed history available for a retry.
+
 ## 1.26 · Investments, date comparisons and faster refreshes
 
 - Capitalism Lab 13.0.10 is the latest game version supported by CapMetrics 1.26. It cannot calculate metrics from reports exported by 13.0.13 or later. Future CapMetrics releases will support only Capitalism Lab 13.0.13.
