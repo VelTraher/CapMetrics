@@ -4,14 +4,67 @@ Changes to the dashboard, report imports and calculations since version 1.10.
 
 ## 2.0 · Insight exports and a game library
 
-- Open the entire `EXPORT` folder from [Capitalism Lab 13.0.13 or later](https://capitalism2.com/forum/viewtopic.php?t=10838). The setup guide lets you choose a game, connect optional artwork and check report coverage.
-- Use Standard mode to read the current export or Extended mode to retain closed months, stock prices, balance sheets and cash flow snapshots. Connect older archives and check rollback dates before merging.
-- Reopen cached reports from the game library. Check for new exports automatically or refresh manually. Removing a game from the library leaves its original export on disk.
-- Explore company statements, cash flows, ratios, competitors, market rankings and indices. Compare forecast scenarios with actual results and test a portfolio with dividends.
-- Inspect individual firms, check supply and demand, follow production chains and find loss-making freight routes. Compare research and advertising activity.
-- Review banks, insurers, people, cities, budgets and elections. Use Audit to investigate gaps and reconcile figures.
-- Switch between English and Russian, choose a light or dark theme and arrange the modules in the top bar.
-- Large reports now load in bounded chunks. A stalled file read reports the file name and leaves the last confirmed history available for a retry.
+[Download CapMetrics 2.0](https://github.com/VelTraher/CapMetrics/releases/download/v2.0/CapMetrics-v2.0.html) · [Quick start](README.md#quick-start) · [QHD gallery](images/2.0/Gallery.md)
+
+CapMetrics 2.0 brings 13 modules together in one local dashboard. Start with a change in profit, find the firms behind it, then check whether prices, demand or freight costs changed in the same period.
+
+### Game setup and artwork
+
+- Open the entire `EXPORT` folder from [Capitalism Lab 13.0.13 or later](https://capitalism2.com/forum/viewtopic.php?t=10838). The setup guide helps you choose a game, check which reports it contains and decide how much history to keep.
+- I test with all DLC enabled. In Insight, I set **Automatic export** to **Every Month**, select **All Companies** and check all seven groups under **What to export**. Available reports depend on your game and export settings.
+- Select **Open Insight** in the game once to create the artwork folder. CapMetrics can find company logos, portraits and product images under `EXPORT/Insight Tool/img`. You can also select `img` separately or add graphics later.
+
+### My games and file management
+
+- Select the CapMetrics logo to return to **My games**. Search by company, folder or date, mark favorites and sort games by name, date or size.
+- Preview a company’s results and last export before opening a game. The history view shows which months come from the current export, your journal or an archive, and where gaps remain.
+- Reopen a cached report when the original folder is unavailable. Remove a game and its cached data from the library without deleting the original files on disk.
+
+### History, synchronization and Audit
+
+- **Standard** reads the current game export. **Extended** saves closed months, stock prices, balance sheets and cash flow statements in a writable history folder outside `EXPORT`.
+- **Auto-sync** checks for new exports while CapMetrics is open. If you prefer manual updates in Extended mode, use **Check now** every 24 in-game months. A new journal can only preserve periods still available in your files.
+- Connect older archives to extend a timeline. If you resume from an earlier save, review the rollback date before merging. You can use the save date to separate the old timeline from the new one.
+- Open **Audit** to investigate missing periods, compare totals across reports and review dates affected by a rollback.
+
+### Menus, charts and report periods
+
+- Open the module grid to see every section. Use the pencil to rearrange the top bar or hide modules. Collapse either sidebar to give charts more room, or keep both open to switch sections and companies quickly.
+- Choose a monthly, quarterly or annual report independently of the chart range and comparison date. A first export can show a starting balance before there is enough history for a trend.
+- Select a metric to explore its history. Switch between lines and bars, expand a chart or inspect the values and changes behind a point.
+- Pin a company in the header or use Back and Forward to retrace your steps. Choose the price ticker’s source, period and speed. Hover to pause it or select an item to investigate a price change.
+- Switch between English and Russian, choose a light or dark theme and adjust the layout for Full HD or QHD.
+
+### Companies, competitors and investments
+
+- **Company** connects the income statement, balance sheet and cash flows. See why profit and cash moved in different directions, break down return on equity and review shareholders and trading partners.
+- **Compare** puts rivals side by side, reveals where their product ranges overlap and lets you exclude your own company from a market benchmark.
+- **Market** maps changes in company value, tracks ranking shifts and compares the top five and top ten with smaller competitors.
+- **Investments** lets you build a virtual portfolio across purchase dates, keep dividends as cash or reinvest them, and compare returns with market indices.
+- **Forecasts** lets you save scenarios in the Journal and check your assumptions against actual results as they arrive.
+
+### Firms, products and supply chains
+
+- **Firms** ranks industries, firm types and cities by performance. Move from a sector average to its leading firms, find similar operations in the register or open the archive for monthly results from closed firms.
+- **Products** compares city prices, supply, demand and market shares. Trace a production chain and see which brands and retailers compete for sales. Monthly totals include discontinued products, which you can review separately.
+- **Logistics** shows which routes lose money, what they carry and how much capacity goes unused. Check where production depends on a single supplier.
+- **Technology** tracks research projects and competing technology levels alongside advertising spending, media and digital services.
+
+### Finance, people and public life
+
+- **Finance** compares banks and insurers, follows lending and deposits, and highlights upcoming debt payments.
+- **People** connects executives and shareholders to their careers, wealth, ownership stakes and portfolios.
+- **Nation** puts national trends in context with city budgets, employment, wages, rents and housing demand.
+- **Politics** tracks party funds, election results, the share of cities won and mayoral approval.
+
+### Performance and optimization
+
+- **Opening a game.** CapMetrics loads detailed firm and product data as you need it. Reading large reports in smaller batches reduces peak memory use.
+- **Reopening reports.** The browser caches processed data for repeat visits. CapMetrics can release unused data from memory and load it again when you return to a module.
+- **Price ticker.** The ticker reuses monthly summaries to prepare price changes without scanning the full sales history each time.
+- **Refreshing a long game.** CapMetrics checks for changes before reloading reports. If a file stalls during synchronization, it identifies the file and keeps the last confirmed history available for a retry.
+
+Long games in Extended mode can still take more time and memory to process. Keep your exports and history folder when moving to another browser or computer.
 
 ## 1.26 · Investments, date comparisons and faster refreshes
 
