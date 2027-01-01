@@ -8,7 +8,11 @@ CapMetrics is a local dashboard for Capitalism Lab. Follow the money from sales 
 
 ## Quick start
 
-1. In [Capitalism Lab 13.0.13 or later](https://capitalism2.com/forum/viewtopic.php?t=10838), open **Insight**, select **all companies**, enable **monthly exports** and click **Export Now**.
+> **My test setup**
+>
+> I test CapMetrics with all Capitalism Lab DLC enabled. In Insight, I set **Automatic export** to **Every Month**, select **All Companies** and check all seven boxes under **What to export**. Some reports may be unavailable if your game or export settings differ.
+
+1. In [Capitalism Lab 13.0.13 or later](https://capitalism2.com/forum/viewtopic.php?t=10838), open **Insight**, choose your export settings and click **Export Now**.
 2. Open **CapMetrics-v2.0.html** in desktop Chrome or Edge. Click **Select EXPORT** and choose the entire `Documents\My Games\Capitalism Lab\EXPORT` folder. For the beta, use the corresponding game folder.
 3. Pick a game. Game artwork is optional. Choose **Standard** for a first look or **Extended** to keep a longer history.
 4. Check the company and export date, then click **Start analysis**. Select the CapMetrics logo to return to the game library.
@@ -59,7 +63,9 @@ Your reports stay on your computer. Analysis works offline. The optional update 
 
 ## По-русски
 
-1. В [Capitalism Lab 13.0.13 или новее](https://capitalism2.com/forum/viewtopic.php?t=10838) открой **Insight**, выбери все компании, включи ежемесячный экспорт и нажми **Export Now**.
+Я тестирую CapMetrics со всеми дополнениями к игре и настройками экспорта из шага 1.
+
+1. В [Capitalism Lab 13.0.13 или новее](https://capitalism2.com/forum/viewtopic.php?t=10838) открой **Insight**. Выбери **Every Month** и **All Companies**, отметь все 7 пунктов в **What to export** и нажми **Export Now**.
 2. [Скачай CapMetrics 2.0](https://github.com/VelTraher/CapMetrics/releases/download/v2.0/CapMetrics-v2.0.html), открой HTML в Chrome или Edge и выбери **EN → Русский** в верхней панели.
 3. Нажми **«Выбрать EXPORT»** и укажи папку `Документы\My Games\Capitalism Lab\EXPORT` целиком. Выбери партию. Графику можно пропустить.
 4. Для просмотра выбери **«Стандартный»**, для накопления истории — **«Расширенный»** и отдельную папку вне `EXPORT`. Нажми **«Начать анализ»**. Без автосинхронизации нажимай **«Проверить сейчас»** каждые 24 игровых месяца.
